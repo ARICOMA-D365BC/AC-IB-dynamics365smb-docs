@@ -5,9 +5,9 @@
   <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
-    <title>Spooler | Microsoft Docs </title>
+    <title>Spooler Setup | Microsoft Docs </title>
     <meta name="viewport" content="width=device-width">
-    <meta name="title" content="Spooler | Microsoft Docs ">
+    <meta name="title" content="Spooler Setup | Microsoft Docs ">
     <meta name="generator" content="docfx 2.59.4.0">
     
     <link rel="shortcut icon" href="../favicon.ico">
@@ -67,75 +67,267 @@
         <div class="article row grid-right">
           <div class="col-md-10">
             <article class="content wrap" id="_content" data-uid="">
-<h1 id="spooleru-setup">Spooleru Setup</h1>
+<h1 id="spooler-setup">Spooler Setup</h1>
 
-<p>Spooler is used for communication of the Business Central system with external systems or data sources.</p>
+<blockquote>
+<p>Update 16.10.2026</p>
+</blockquote>
+<p>Spooler is used for communication of the Business Central system with external systems or data sources. This page describes how to set it up. For working with the Spooler buffers and archives, see <a href="spooler.html">Spooler</a>.</p>
+<p>The Spooler is set up in the following order:</p>
+<ol>
+<li><a href="#basic-spooler-settings">Spooler Setup</a> - turn the Spooler on and set the global behavior.</li>
+<li><a href="#credentials">Credentials</a> - define how the Spooler authenticates against external systems (only if the target system requires it).</li>
+<li><a href="#destination-systems">Destination Systems</a> - define the systems the Spooler communicates with.</li>
+<li><a href="#spooler-agents">Spooler Agents</a> - define the agents that receive, process and send messages.</li>
+<li><a href="#spooler-tasks">Spooler Tasks</a> - define what is done with a message and, for outgoing tasks, where it is sent.</li>
+</ol>
 <h2 id="basic-spooler-settings">Basic Spooler settings</h2>
 <p>To set up a spooler, follow these steps:</p>
 <ol>
 <li>Choose the <img src="media/ui-search/search_small.png" alt="Lightbulb that opens the Tell Me feature." title="Tell me what you want to do"> icon, enter <strong>Spooler Setup</strong> and then choose the related link.</li>
 <li>The <strong>Spooler Setup</strong> page opens, where there are setting and information fields:
 <ul>
-<li><strong>Source System</strong>, which refers to the source system - how the system is identified in communication.</li>
-<li><strong>Unprocessed In Task</strong> and <strong>Unprocessed Out Task</strong> number of pending taks in In Buffer or Out Buffer.</li>
-<li><strong>Calculate IN Buffer Doc. Size</strong> a <strong>Calculate OUT Buffer Doc. Size</strong> determine whether to count the sizes of documents displayed in IN and OUT Buffers.</li>
-<li><strong>Archive IN Buffer on Process</strong> and <strong>Archive IN Buffer on Expirate</strong> determine when and if IN Buffer entries should be archived.</li>
-<li><strong>Archive OUT Buffer on Processg</strong> and <strong>Archive Iou Buffer on Expirate</strong> determine when and if OUT Buffer entries should be archived.</li>
-<li><strong>Dont Search IN Msg in Archiv</strong> determines whether to search for incoming message by unique GUID (Document ID) in archived entries.</li>
-<li><strong>Dont Search Resp. in Archive</strong> determines whether to search for an answer by the unique GUID (Document ID) in the archived entries.</li>
-<li><strong>Maximal Entries in Bufffer</strong> limits the number of items. If 0 is entered, it is an unlimited number of entries in Buffers.</li>
-<li><strong>Certificate Pfx</strong> – if you enter *, the field shows that an electronic signature is stored there.</li>
-<li>The <strong>Pfx Certificate Path</strong> field is used if the certificate is not stored directly in the database.</li>
-<li><strong>Pfx certificate password</strong> - filled in if used.</li>
-<li><strong>Do not enable electronic signing</strong> is used to turn the use of electronic signatures on or off. Unchecked means do not use an electronic signature.</li>
+<li><strong>Enabled</strong> turns the Spooler functionality on. Until it is checked, agents and tasks cannot be created or changed - the system shows an error that the Spooler is not active.</li>
+<li><strong>Source System</strong> identifies this system in communication. The value must be an ID from the <strong>Destination Systems</strong> page.</li>
+<li><strong>Unprocessed In Tasks</strong> and <strong>Unprocessed Out Tasks</strong> show the number of pending tasks in the IN Buffer and OUT Buffer.</li>
+<li><strong>Calculate IN Buffer Doc. Size</strong> and <strong>Calculate OUT Buffer Doc. Size</strong> determine whether to calculate the size of documents displayed in the IN and OUT Buffers.</li>
+<li><strong>Archive IN Buffer on Process</strong> and <strong>Archive IN Buffer on Expirate</strong> determine when and if IN Buffer entries are archived.</li>
+<li><strong>Archive OUT Buffer on Process</strong> and <strong>Archive OUT Buffer on Expirate</strong> determine when and if OUT Buffer entries are archived.</li>
+<li><strong>Dont Search IN Msg in Archive</strong> determines whether an incoming message is searched by its unique GUID (Document ID) in archived entries.</li>
+<li><strong>Dont Search Resp. in Archive</strong> determines whether a response is searched by its unique GUID (Document ID) in archived entries.</li>
+<li><strong>Maximal Entries in Buffer</strong> limits the number of entries displayed on the combined pages <strong>IN Buffer Entries</strong> and <strong>OUT Buffer Entries</strong>, which show the buffer together with its archive. The default is 50. The value 0 does not mean unlimited - no entries are displayed.</li>
+<li><strong>Spooler Agent Starter Interval (s)</strong> is the interval in seconds in which the Agent Starter checks and starts agents. The default is 60 seconds. See <a href="#starting-agents">Starting agents</a>.</li>
+<li><strong>Spooler Agent Starter On Job Queue</strong> runs the Agent Starter from the Job Queue.</li>
+<li><strong>Start Spooler Agents In All Companies</strong> makes the Agent Starter start the agents in all companies, not only in the company where it runs.</li>
+<li><strong>Default E-Mail Scenario</strong> is the e-mail scenario used for sending e-mails from the Spooler. It must be filled in if you use outgoing tasks with the <strong>E-Mail</strong> interaction method. The field is not displayed by default - add it using personalization.</li>
+<li><strong>Disable Spooler Monitor</strong> turns off writing to the <strong>Spooler Monitor Line</strong> table (the list of running agents in the Spooler Monitor). If the Spooler runs in more companies, it can reduce locking of this table.</li>
 </ul>
 </li>
 </ol>
 <p><img src="media/spooler-setup.png" alt="Spooleru Setup"></p>
 <ol start="3">
-<li>To import an electronic signature, use <strong>the Pfx Certificate</strong> and the <strong>Impote...</strong> function.</li>
-<li>You can also view, export or delete your signature using <strong>Export, Delete and View</strong> features.</li>
 <li>You can then close the page.</li>
+</ol>
+<h2 id="starting-agents">Starting agents</h2>
+<p>How and when an agent is started is determined by its <strong>Start Type</strong> (see <a href="#spooler-agents">Spooler Agents</a>). Agents that are started automatically are started by the <strong>Spooler Agent Starter</strong>. To use it:</p>
+<ol>
+<li>On the <strong>Spooler Setup</strong> page, check <strong>Spooler Agent Starter On Job Queue</strong>. The system creates a Job Queue Entry for the Spooler Agent Starter codeunit that runs every day. The number of minutes between runs is calculated from <strong>Spooler Agent Starter Interval (s)</strong> (rounded up to whole minutes, at least 1 minute).</li>
+<li>If you uncheck <strong>Spooler Agent Starter On Job Queue</strong>, the Job Queue Entry is unscheduled and removed.</li>
+<li>On the <strong>Agents</strong> page, set the agents that the Agent Starter should start (see <strong>Start Type</strong> below).</li>
+</ol>
+<p>The Agent Starter starts agents in the current company, or in all companies if <strong>Start Spooler Agents In All Companies</strong> is checked. For each running agent and Agent Starter, the <strong>Spooler Monitor</strong> page shows a heartbeat; <strong>Global Spooler Agents</strong> shows the agents of all companies in one list.</p>
+<h2 id="credentials">Credentials</h2>
+<p>If the external system requires authentication, define the credentials once on the <strong>Spooler Credentials</strong> page and then refer to them by their code. The Spooler adds the authorization to the outgoing HTTP request (the <code>Authorization</code> header).</p>
+<h3 id="spooler-credentials">Spooler Credentials</h3>
+<ol>
+<li>Choose the <img src="media/ui-search/search_small.png" alt="Lightbulb that opens the Tell Me feature." title="Tell me what you want to do"> icon, enter <strong>Spooler Credentials</strong> and then choose the related link.</li>
+<li>Create a line and fill in the following fields:
+<ul>
+<li><strong>Code</strong> identifies the credentials. You use this code in other settings (see below).</li>
+<li><strong>Type</strong> determines the authentication method. The fields that are not used by the selected type are disabled.</li>
+<li><strong>Description</strong> is a free text description.</li>
+</ul>
+</li>
+<li>Fill in the fields according to the selected <strong>Type</strong>:</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Fields</th>
+<th>How the Spooler authenticates</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Basic</strong></td>
+<td><strong>User Name</strong>, <strong>Password</strong></td>
+<td>HTTP Basic authentication (user name and password).</td>
+</tr>
+<tr>
+<td><strong>AAD OAuth2</strong></td>
+<td><strong>Application/Client ID</strong>, <strong>Client Secret</strong>, <strong>Authorization URL</strong>, <strong>Redirect URL</strong>, <strong>Scope</strong></td>
+<td>OAuth 2.0 with the application registered in Microsoft Entra ID (Azure AD). The Spooler sends the access token as a Bearer token.</td>
+</tr>
+<tr>
+<td><strong>OAuth2 Application</strong></td>
+<td><strong>OAuth 2.0 Application</strong></td>
+<td>OAuth 2.0 with an application defined on the <strong>Spooler OAuth 2.0 Applications</strong> page (see below). The Spooler sends the access token as a Bearer token.</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>The <strong>Client Secret</strong> is stored securely and displayed masked.</li>
+<li>The <strong>Authorization URL</strong> must use HTTPS.</li>
+</ul>
+<ol>
+<li><p>For the OAuth 2.0 types, acquire the access token using the actions on the page:</p>
+<ul>
+<li><strong>Sign In</strong> opens the authorization page where you select the account and acquires the access token (type <strong>AAD OAuth2</strong>).</li>
+<li><strong>Log In</strong> opens the authorization page with a login prompt and acquires the access token (type <strong>AAD OAuth2</strong>).</li>
+<li><strong>Get Access Token</strong> gets a new access token (types <strong>AAD OAuth2</strong> and <strong>OAuth2 Application</strong>).</li>
+</ul>
+<p>After the token has been acquired, the system shows a confirmation message.</p>
+</li>
+</ol>
+<p>The credentials are used in these places:</p>
+<ul>
+<li>In the <strong>Interaction Parametr</strong> of outgoing tasks with the <strong>Spooler API</strong>, <strong>Spooler OData WS</strong> and <strong>Spooler SOAP WS</strong> interaction methods - as the second value of the parameter (<code>URL,Credential</code>). The credentials are optional; if they are not specified, the request is sent without authorization. See <a href="#interaction-parameters">Interaction parameters</a>.</li>
+<li>In the settings of Exchange mailboxes for receiving e-mails (only the types <strong>AAD OAuth2</strong> and <strong>OAuth2 Application</strong> are allowed there).</li>
+</ul>
+<h3 id="spooler-oauth-20-applications">Spooler OAuth 2.0 Applications</h3>
+<p>Use the OAuth 2.0 applications if the authorization should not be tied to a single registered application stored directly in the credentials, or if more users authorize against the same application.</p>
+<ol>
+<li>Choose the <img src="media/ui-search/search_small.png" alt="Lightbulb that opens the Tell Me feature." title="Tell me what you want to do"> icon, enter <strong>Spooler OAuth 2.0 Applications</strong> and then choose the related link. The list shows the <strong>Code</strong>, <strong>Description</strong> and the number of <strong>User Connections</strong>.</li>
+<li>Open or create an application. The <strong>Spooler OAuth 2.0 Application</strong> card has these fields:
+<ul>
+<li><strong>General</strong>: <strong>Code</strong>, <strong>Description</strong>, <strong>Application / Client ID</strong>, <strong>Client Secret</strong>, <strong>User Connections</strong> (the number of users authorized for the application), <strong>Grant Type</strong>, <strong>No UI Grant Type</strong> (the grant type used when no user interface is available), <strong>Redirect URL</strong> and <strong>Scope</strong>.</li>
+<li><strong>Password Credentials</strong>: <strong>User Name</strong> and <strong>Password</strong>, if the selected grant type requires them.</li>
+<li><strong>Endpoints</strong>: <strong>Authorization URL</strong>, <strong>Access Token URL</strong> and <strong>Auth. URL Parameters</strong>.</li>
+</ul>
+</li>
+<li>Use <strong>Request Access Token</strong> to open the authorization page of the service and acquire the token. Use <strong>Refresh Access Token</strong> to refresh the access and refresh tokens.</li>
+<li>The <strong>Spooler OAuth 2.0 Application Users</strong> page shows the users that authorized the application: <strong>User ID</strong>, <strong>User Interface</strong>, <strong>Status</strong> and <strong>Authorization Time</strong>.</li>
+</ol>
+<p>After that, create a line on the <strong>Spooler Credentials</strong> page with the type <strong>OAuth2 Application</strong> and select the application in the <strong>OAuth 2.0 Application</strong> field.</p>
+<h2 id="destination-systems">Destination Systems</h2>
+<p>Destination systems define the systems the Spooler communicates with.</p>
+<ol>
+<li><p>Choose the <img src="media/ui-search/search_small.png" alt="Lightbulb that opens the Tell Me feature." title="Tell me what you want to do"> icon, enter <strong>Destination Systems</strong> and then choose the related link.</p>
+</li>
+<li><p>Create a line and fill in the following fields:</p>
+<ul>
+<li><strong>ID</strong> and <strong>Description</strong> identify the destination system.</li>
+<li><strong>Database Name</strong> and <strong>Company Name</strong> specify the database and company of the target system, if they are relevant for the communication. (The <strong>Server Name</strong> field is hidden by default.)</li>
+<li><strong>Default Interaction Parametr</strong> is the parameter that is copied to the tasks when you select this destination system in the task destinations. See <a href="#interaction-parameters">Interaction parameters</a>.</li>
+</ul>
+<div class="NOTE">
+<h5>Note</h5>
+<p>The credentials for sending are taken from the interaction parameter (see <a href="#interaction-parameters">Interaction parameters</a>). Enter the credential code into the <strong>Default Interaction Parametr</strong> as the second value (<code>URL,Credential</code>).</p>
+</div>
+</li>
 </ol>
 <h2 id="spooler-agents">Spooler Agents</h2>
 <p>To set up spooler agents, follow these steps:</p>
 <ol>
-<li>Choose the <img src="media/ui-search/search_small.png" alt="Lightbulb that opens the Tell Me feature." title="Tell me what you want to do"> icon, enter <strong>Agents</strong> and then choose the related link.
-The <strong>Agents</strong> page opens, where you must fill in the following fields:
+<li><p>Choose the <img src="media/ui-search/search_small.png" alt="Lightbulb that opens the Tell Me feature." title="Tell me what you want to do"> icon, enter <strong>Agents</strong> and then choose the related link.
+The <strong>Spooler Agents</strong> page opens, where you fill in the following fields:</p>
 <ul>
-<li>The <strong>Agent ID and Description</strong> fields are used to differentiate between agents.</li>
-<li><strong>Type</strong> distinguishes agents
+<li><p>The <strong>Agent ID</strong> and <strong>Description</strong> fields are used to differentiate between agents.</p>
+</li>
+<li><p><strong>Type</strong> distinguishes agents:</p>
 <ul>
-<li>IN - used for incoming communications. It receives messages from the surroundings and stores them in the IN Buffer.</li>
-<li>OUT - passes through the OUT Buffer and sends messages to the surroundings.</li>
-<li>Procesing - passes through task in IN Buffer, processes IN Buffer task and stores them in out buffer.</li>
+<li><strong>In</strong> - used for incoming communications. It receives messages from the surroundings and stores them in the IN Buffer.</li>
+<li><strong>Out</strong> - passes through the OUT Buffer and sends messages to the surroundings.</li>
+<li><strong>Processing</strong> - passes through tasks in the IN Buffer, processes them and stores the results in the OUT Buffer.</li>
+</ul>
+<p>When you change the type, the interaction method, the interaction parameter, the default task and the error switching are cleared.</p>
+</li>
+<li><p><strong>Interaction Method</strong> is filled in only for <strong>In</strong> agents. See the list below. The <strong>CU Spooler Agent</strong> (<strong>Agent Codeunit ID</strong>) is filled in automatically according to the method, but it can be overridden with another codeunit.</p>
+</li>
+<li><p><strong>Interaction Parametr</strong> is the communication parameter of the selected interaction method (see the list below).</p>
+</li>
+<li><p><strong>Interaction Interval (s)</strong> is used for agents that activate themselves. It specifies the time interval in which the agent activates and performs its activity.</p>
+</li>
+<li><p><strong>Additional Iteraction Params</strong> shows the number of additional interaction parameters. Some agents may have multiple parameters, for example an HTTP agent can collect data from multiple addresses. You can set the additional parameters using the <strong>Additional Interaction Parameters</strong> action. For each additional parameter, you can set its own <strong>Default Task ID</strong> and <strong>Default Source System ID</strong>.</p>
+</li>
+<li><p><strong>Default Task ID</strong> is used for <strong>In</strong> agents. If the Spooler task is not found by the XML header, the default task is used.</p>
+</li>
+<li><p><strong>Default Source System ID</strong> is the source system that is used for incoming messages if it is not determined from the message.</p>
+</li>
+<li><p><strong>Auto Expirate Handling</strong> specifies what happens when an entry is not processed after the number of attempts set in <strong>Expirate After</strong> on the task. The value <strong>Alternate Task</strong> changes the task of the entry to the <strong>Next Task ID</strong> of the current task (see <a href="#spooler-tasks">Spooler Tasks</a>).</p>
+</li>
+<li><p><strong>Switch Agent After Number of Errors</strong> is only for <strong>Out</strong> and <strong>Processing</strong> agents. If the agent fails to process the task (for example 5 times), the ID of the agent that will try to process the task next can be set in the <strong>Switch to Spooler Agent ID</strong> field. The agent must be of the same type.</p>
+</li>
+<li><p><strong>Log</strong> specifies whether and how the agent is logged to the application log. Values are <strong>Never</strong>, <strong>By Task</strong> and <strong>Always</strong>.</p>
+</li>
+<li><p><strong>Reply Only to XMLs</strong> specifies whether the agent replies only to XML messages.</p>
+</li>
+<li><p><strong>Process Max Entries in One Run</strong> limits the number of entries that the agent processes in one run.</p>
+</li>
+<li><p><strong>Log Run Time Greater Than (s)</strong> and <strong>Log Wait Time Greater Than (s)</strong> write an entry to the log if the agent runs, or waits, longer than the specified number of seconds.</p>
+</li>
+<li><p><strong>Debug Mode</strong> turns on the debug mode of the agent.</p>
+</li>
+<li><p><strong>Start Type</strong> determines how the agent is started:</p>
+<ul>
+<li><strong>Manually</strong> - the agent is started only manually. Suitable for testing and debugging.</li>
+<li><strong>NAS</strong> - the agent is started from the NAS service. Available only in on-premises environments, for example for the IN TCP Agent.</li>
+<li><strong>Task Scheduler Manually</strong> - the agent runs in the Task Scheduler under the user who started the agent. The <strong>Scheduled</strong> and <strong>Next Run Time</strong> fields show the status of the scheduling.</li>
+<li><strong>Task Scheduler Spooler Agent Starter</strong> - the agent runs in the Task Scheduler under the user under which the <a href="#starting-agents">Agent Starter</a> runs.</li>
+<li><strong>Background Manually</strong> - the agent runs in a background session under the user who started the agent. The processing codeunit must be adapted for it (older type of agent).</li>
+<li><strong>Background Spooler Agent Starter</strong> - the agent runs in a background session under the user under which the Agent Starter runs. The processing codeunit must be adapted for it (older type of agent).</li>
+<li><strong>Web Service</strong> - the agent is a web service (IN Agent).</li>
+<li><strong>API</strong> - the agent is a REST API web service.</li>
+</ul>
+<p>The value <strong>Web Service</strong> and <strong>API</strong> is set automatically for the agents with the corresponding interaction method.</p>
+<p>For the agents that run in the Task Scheduler:</p>
+<ul>
+<li><strong>Task Scheduler Calendar</strong> is used when the next run of the agent is planned. The calendar can skip some times or days, so the agent runs, for example, only during working hours.</li>
+<li><strong>Task Scheduler Timeout</strong> sets the timeout of the scheduled item (it is used in the system function <code>TaskScheduler.CreateTask</code>). If it is not set on the agent, the default of 1 hour is used.</li>
+</ul>
+<p>The check boxes <strong>Task Scheduler</strong>, <strong>Run In Background</strong> and <strong>Start By Spooler Agent Starter</strong> (hidden by default) are kept for backward compatibility and for migration from older systems. They are set by the <strong>Start Type</strong> and the other way round; the <strong>Start Type</strong> is what the code follows.</p>
+</li>
+<li><p>The fields <strong>Status</strong>, <strong>Start Time</strong>, <strong>Last Heartbeat</strong>, <strong>Session ID</strong>, <strong>Server Instance ID</strong>, <strong>Running as User ID</strong>, <strong>Client Type</strong> and <strong>User Session Started</strong> show the current state of the agent and cannot be edited.</p>
+</li>
+</ul>
+<p>For <strong>In</strong> agents, the <strong>Interaction Method</strong> is one of:</p>
+<table>
+<thead>
+<tr>
+<th>Interaction Method</th>
+<th>Interaction Parametr</th>
+<th>Agent codeunit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>HTTP</strong></td>
+<td>The URL the agent reads messages from.</td>
+<td>INAgent-HTTP</td>
+</tr>
+<tr>
+<td><strong>E-Mail</strong></td>
+<td>The code of the Exchange mailbox (see <a href="exchange-shared-mailboxes-setup.html">Exchange shared mailboxes - Setup</a>).</td>
+<td>INAgentExchangeMailbox</td>
+</tr>
+<tr>
+<td><strong>Spooler API</strong></td>
+<td>Not used. The external system calls the Spooler API (the page <strong>inSpoolerAgentAPI</strong>).</td>
+<td>Not needed</td>
+</tr>
+<tr>
+<td><strong>Spooler SOAP WS</strong></td>
+<td>Not used. The external system calls the Spooler SOAP web service.</td>
+<td>SpoolerWebService</td>
+</tr>
+<tr>
+<td><strong>Spooler OData WS</strong></td>
+<td>Not used. The external system calls the Spooler OData web service.</td>
+<td>SpoolerWebService</td>
+</tr>
+<tr>
+<td><strong>Web Service</strong></td>
+<td>Not used by the default agents.</td>
+<td>None is set.</td>
+</tr>
+</tbody>
+</table>
+<p>The agents with the <strong>Spooler API</strong>, <strong>Spooler SOAP WS</strong> and <strong>Spooler OData WS</strong> methods are passive - they do not start themselves, they wait for the call from the external system. The <strong>Web Service URL</strong> field on the <strong>Spooler Agents</strong> page shows the address that the external system calls. The interaction parameter is not used by the default agents, but it can be used by agents developed for a specific customer.</p>
+<p>The <strong>Web Service</strong> method is used, for example, for debugging or for verifying that an agent works. The operator must know exactly what they are doing. For agents started by the Task Scheduler, it means that the agent runs once in the user session.</p>
+</li>
+<li><p>After filling in the fields, the page can be closed.</p>
+</li>
+<li><p>If a user needs to run the agent manually, they can do so in the <strong>Functions</strong> group:</p>
+<ul>
+<li><strong>Run Spooler Agent</strong> starts the agent according to its start type.</li>
+<li><strong>Run Spooler Agent Here</strong> runs the agent in the current session, after a confirmation.</li>
+<li><strong>Stop Spooler Agent</strong> stops the agent.</li>
+<li><strong>Show Last Error</strong> shows the error message of the last run.</li>
 </ul>
 </li>
-<li><strong>CU Agent</strong> is set automatically, but can be overridden to another.</li>
-<li><strong>Interaction Interval (s)</strong> is used for active agents. Specifies the time interval in which it activates and performs the activity.</li>
-<li><strong>Additional Iteration Parameters</strong> are basically used by active agents. Some agents may have multiple parameters. For example, a disk agent can collect data from multiple directories.</li>
-<li>For IN Agents, the <strong>Default Task ID</strong> field is used. If the Spooler job is not found by XML header, the default job is taken.</li>
-<li><strong>Switch Agent After Number of Errors</strong> is only for OUT Agents and Process Agents. If the agent fails to process the task (eg 5 errors), the ID of the new agent that will try to process the task can be set in the Change to agent field.</li>
-<li><strong>Log</strong> specifies whether and how it is written to the application log. Values can be Never, By Task, and Always.</li>
-<li><strong>Reply only to XML</strong> is for IN TCP Agents and shows whether to reply only to XML</li>
-<li><strong>Interaction Method and Interaction Parameter</strong> is only for IN Agents. The communication parameter is set according to the selected type of communication:
-<ul>
-<li>TCP – port [comma] Timeout</li>
-<li>MSMQ – Name MSMQ</li>
-<li>Pipe – Name named PIPE</li>
-<li>HTTP – address http</li>
-<li>Disk – path [comma] filter file</li>
-</ul>
+<li><p>The <strong>Tasks</strong> action opens the spooler tasks of the selected agent.</p>
 </li>
-</ul>
-</li>
-</ol>
-<p>For disk and HTTP (timer) In agent, it is possible to set the default task ID for each Interaction parameter in order to distinguish what type of task the received message will be subsequently processed.</p>
-<p>All agents are either passive or active. The active agent activates itself and performs some activity. The passive agent waits for a stimulus from the outside, for some interruption of the system, and then reacts to this change.</p>
-<p>The passive agent runs alone on the application server. IN Agent TCP and IN Agent MSMQ are passive agents.</p>
-<ol start="2">
-<li>After filling in the fields, the page can be closed.</li>
-<li>If a user needs to run the agent manually, they can do so in the <strong>Process</strong> group with <strong>Run Agent</strong> feature.</li>
 </ol>
 <h2 id="spooler-tasks">Spooler Tasks</h2>
 <ol>
@@ -143,50 +335,129 @@ The <strong>Agents</strong> page opens, where you must fill in the following fie
 <li>On the <strong>Spooler Tasks</strong> page, you can create a row for a new task that contains the following fields:</li>
 </ol>
 <ul>
-<li>The <strong>Task ID</strong> field indicates the spooler job.</li>
-<li>The <strong>Type</strong> field determines whether the job is for IN Buffer (In) or out Buffer (Out).</li>
-<li><strong>Interaction type</strong> field is used only for OUT tasks. The type of communication is similar to that of agents, ie. Disk, MSMQ, Pipe, HTTP, TCP and E-mail.</li>
+<li>The <strong>Task ID</strong> field indicates the spooler task.</li>
+<li>The <strong>Type</strong> field determines whether the task is for the IN Buffer (<strong>In</strong>) or the OUT Buffer (<strong>Out</strong>). When you change the type, the interaction method is cleared.</li>
+<li>The <strong>Interaction Method</strong> field is used only for <strong>Out</strong> tasks. For the methods <strong>E-Mail</strong>, <strong>Spooler SOAP WS</strong>, <strong>Spooler OData WS</strong> and <strong>Spooler API</strong>, the <strong>Processing Codeunit ID</strong> is filled in automatically.</li>
 <li><strong>Description</strong> is used to describe the task.</li>
-<li>The <strong>Default priority</strong> field indicates the order in which tasks are processed.</li>
-<li>The <strong>Agent ID</strong> field determines which agent will handle the spooler task. For IN tasks it will be a Process Agent and for OUT jobs it will be an OUT agent.</li>
-<li>The <strong>XDR</strong> field shows the existence of the XML document schema (*).</li>
-<li>The <strong>Processing codeunit ID</strong> field indicates which codeunitu the agent runs over the Buffer entry. For OUT tasks, the field is filled in automatically when selecting the type of communication</li>
-<li>The <strong>Process Type</strong> and <strong>Document Type</strong> fields recognize the task. It is used to find the task according to the header of the XML document in Buffer.</li>
-<li>The <strong>Destination System</strong> field can be filled in only for OUT tasks if the target system is not specified directly from the XML document header.</li>
-<li>The <strong>Last Document Number</strong> field uses the system internally, is not set and is used only for OUT jobs.</li>
-<li>In the <strong>Expirate After</strong> field, a duration (Duration variable) is entered.</li>
-<li>The <strong>Log</strong> field determines whether and how it is written to the application log. Values can be Never, By Task, and Always.</li>
-<li>The <strong>Answer Type</strong> fields are used only by IN jobs.
+<li>The <strong>Default Priority</strong> field indicates the order in which tasks are processed.</li>
+<li>The <strong>Agent ID</strong> field determines which agent will handle the spooler task. For <strong>In</strong> tasks it will be a <strong>Processing</strong> agent and for <strong>Out</strong> tasks an <strong>Out</strong> agent.</li>
+<li>The <strong>Processing Codeunit ID</strong> field indicates which codeunit the agent runs over the buffer entry.</li>
+<li>The <strong>Process Type</strong> and <strong>Document Type</strong> fields recognize the task. They are used to find the task according to the header of the XML document in the buffer.</li>
+<li>The <strong>Default Destination System</strong> field can be filled in only for <strong>Out</strong> tasks if the destination system is not specified directly in the XML document header.</li>
+<li>The <strong>Last Document No.</strong> field is used by the system internally, is not set manually and is used only for <strong>Out</strong> tasks.</li>
+<li><strong>Next Task ID</strong> is used together with <strong>Auto Expirate Handling</strong> = <strong>Alternate Task</strong> on the agent. If an entry in the IN or OUT Buffer cannot be processed, after the number of attempts set in <strong>Expirate After</strong> the task of the entry is changed to the <strong>Next Task ID</strong>. If <strong>Next Task ID</strong> is empty, the entry expires. It is useful, for example, when something arrives in the IN Buffer but it cannot be determined which task it belongs to - a chain of tasks can be defined that try to process it one after another.</li>
+<li>In the <strong>Expirate After</strong> field, the number of unsuccessful attempts after which the entry expires (or is passed to the <strong>Next Task ID</strong>) is entered.</li>
+<li>The <strong>Log</strong> field determines whether and how the task is written to the application log. Values are <strong>Never</strong>, <strong>Always</strong> and <strong>Errors Only</strong>. <strong>Maximum Error Logs</strong> limits the number of the error log entries.</li>
+<li>The <strong>Answer Type</strong> field is used only by <strong>In</strong> tasks:
 <ul>
-<li>Confirmation - the task is inserted into the IN Buffer.</li>
-<li>Result – the job is inserted into the IN Buffer and processing starts immediately.</li>
+<li><strong>Confirmation</strong> - the task is inserted into the IN Buffer.</li>
+<li><strong>Result</strong> - the task is inserted into the IN Buffer and processing starts immediately.</li>
 </ul>
 </li>
-<li>The <strong>XSL Template</strong> field is used to display the document in HTML.</li>
-<li>Use <strong>Wait after numbers of errors</strong> and <strong>Wait after Error</strong> fields to specify how many errors to wait for how long to try to process again.</li>
-<li><strong>On Insert Codeunit ID</strong> – allows you to run codeunita when inserted into buffer.</li>
-<li><strong>Do not force send order</strong> field – If this field is checked, the job items do not participate in the calculation to enforce the sending sequence (check only on jobs where it is explicitly undesirable to enforce the sending sequence. For example, for sending documents by E-Mail (here it does not have to be true that if one document is not sent (for example, because of the size), then the sending of others will not pass).</li>
-<li>The <strong>Electronically Sign</strong> field is for OUT jobs only. Specifies whether the job is automatically signed when inserted into Buffer.</li>
-<li>The <strong>XML Encoding</strong> field specifies how the XML document will be encoded.</li>
-<li>The <strong>Dont Archive on Expirate and Dont Archive on Process</strong> fields determine when and whether Buffer entries should be archived. These fields have a higher priority than the fields in the spooler settings.</li>
-<li>Use the <strong>Dont Search IN Msg in archive</strong> and <strong>Dont Search for a Response in Archive</strong> fields to secure communications. See the description of spooler settings.</li>
+<li>Use the <strong>Wait After Number of Errors</strong> and <strong>Wait After Error</strong> fields to specify after how many errors the Spooler waits and for how long before it tries to process the entry again.</li>
+<li><strong>On Insert Codeunit ID</strong> allows you to run a codeunit when an entry is inserted into the buffer.</li>
+<li><strong>Dont force sending order</strong> - if this field is checked, the task entries do not participate in the calculation that enforces the sending sequence. Check it only for tasks where enforcing the sequence is explicitly undesirable, for example for sending documents by e-mail (it does not have to be true that if one document is not sent, for example because of its size, the sending of the others must stop).</li>
+<li>The <strong>XML Encoding</strong> field specifies how the XML document is encoded (<strong>UTF-8</strong>, <strong>UTF-16</strong> or <strong>Windows-1250</strong>).</li>
+<li>The <strong>Dont Archive on Process</strong> and <strong>Dont Archive on Expirate</strong> fields (hidden by default) determine when and whether the buffer entries are archived. These fields have a higher priority than the fields in the spooler setup.</li>
+<li>Use the <strong>Dont Search IN Msg in Archive</strong>, <strong>Dont Search Resp. in Archive</strong>, <strong>Dont Search IN Msg</strong> and <strong>Dont Search Resp</strong> fields to secure communications. See the description of the spooler setup.</li>
 </ul>
-<p>The spooler target tasks appear on the Spooler task form on the Task - Target Systems button. Applies only to OUT jobs.</p>
-<p>Here it is filled in with whom I communicate (field ID of the target system) and with what parameter (field Interaction parameter).</p>
-<p>According to the selected type of communication, they set the parameters:</p>
+<h3 id="task-destinations">Task destinations</h3>
+<p>The destinations of the task are available on the <strong>Spooler Tasks</strong> page in the <strong>Task</strong> group, using the <strong>Destination Systems</strong> action. This applies only to <strong>Out</strong> tasks. The <strong>Spooler Task Destinations</strong> page opens, where you specify with whom the task communicates and with what parameter:</p>
 <ul>
-<li>TCP – IP address [comma] port [comma] Timeout</li>
-<li>MSMQ – Name MSMQ</li>
-<li>Pipe – Name named PIPE</li>
-<li>Disk – path [comma] extension</li>
-<li>HTTP – address http</li>
-<li>E-mail – email address</li>
+<li><strong>Destination System ID</strong> is the ID of the destination system from the <strong>Destination Systems</strong> page. When you select it, the <strong>Default Interaction Parametr</strong> of the destination system is copied to the line.</li>
+<li><strong>Interaction Parametr</strong> is the parameter of the communication. You can change it for the task. See <a href="#interaction-parameters">Interaction parameters</a>.</li>
+<li><strong>Agent ID</strong> is the agent that sends the messages to this destination, if it differs from the agent set on the task. It is used when one task sends to many destination systems (for example to 40 different ones): each destination system, or a group of destination systems, can be served by a separate agent, which increases the throughput of the Spooler. It is used in installations with a very high Spooler traffic.</li>
 </ul>
-<p>For the E-mail communication type, the e-mail applies: When inserting a task into the OUT Buffer, it is possible to reconfigure (override) the communication parameter for a specific task in the OUT Buffer. It is also possible to fill in the table T4002916 OUT Buffer Document to send multiple attachment files in one e-mail from one OUT Buffer entry.</p>
-<p>On the Spooler Tasks form, you can use the Function button to export, import, view, or delete XDR and XSL templates for individual tasks.</p>
+<h4 id="interaction-parameters">Interaction parameters</h4>
+<p>The format of the parameter depends on the interaction method of the task:</p>
+<table>
+<thead>
+<tr>
+<th>Interaction Method</th>
+<th>Interaction Parametr</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Spooler API</strong></td>
+<td><code>URL,Credential</code></td>
+</tr>
+<tr>
+<td><strong>Spooler OData WS</strong></td>
+<td><code>URL,Credential</code></td>
+</tr>
+<tr>
+<td><strong>Spooler SOAP WS</strong></td>
+<td><code>URL,Credential</code></td>
+</tr>
+<tr>
+<td><strong>E-Mail</strong></td>
+<td>The e-mail address of the recipient.</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>URL</strong> is the address of the target service and it is mandatory.</li>
+<li><strong>Credential</strong> is the <strong>Code</strong> of the credentials from the <strong>Spooler Credentials</strong> page and it is optional. Without it, the request is sent without authorization.</li>
+<li>For the <strong>E-Mail</strong> method, the e-mail is sent using the <strong>Default E-Mail Scenario</strong> from the <strong>Spooler Setup</strong>. The default processing codeunit of the task (<code>SendOUT-E-Mail</code>) accepts one e-mail address. If you need more recipients, set the <strong>Processing Codeunit ID</strong> of the task manually to the codeunit <code>SendOUT-E-MailWithBody</code>, which accepts several addresses separated by a semicolon. It is not assigned automatically.</li>
+</ul>
+<p>Example of a parameter of a task that sends to the Spooler API of another Business Central environment using OAuth 2.0 credentials with the code <strong>API-CLIENT</strong> (see <a href="#url-of-the-receiving-spooler-agent">URL of the receiving Spooler agent</a>):</p>
+<pre><code>https://api.businesscentral.dynamics.com/v2.0/&lt;tenant&gt;/&lt;environment&gt;/api/ac/spooler/v2.0/companies(&lt;company id&gt;)/agents(&lt;agent id&gt;)/Microsoft.NAV.sendMessageBase64WithFileName,API-CLIENT
+</code></pre>
+<p>When inserting a task into the OUT Buffer, it is possible to override the interaction parameter for a specific entry - if the parameter is filled in on the OUT Buffer entry, it is used instead of the parameter on the task destination. For e-mails, it is also possible to fill in the <strong>OUT Buffer Document</strong> table to send multiple attachments in one e-mail from one OUT Buffer entry.</p>
+<h4 id="url-of-the-receiving-spooler-agent">URL of the receiving Spooler agent</h4>
+<p>The methods <strong>Spooler API</strong>, <strong>Spooler OData WS</strong> and <strong>Spooler SOAP WS</strong> send the message to a Business Central that has a Spooler <strong>In</strong> agent with the same interaction method. The <strong>URL</strong> in the interaction parameter is the address of this receiving agent.</p>
+<p>The easiest way to get the address is to copy it from the receiving system: open the <strong>Spooler Agents</strong> page there, select the <strong>In</strong> agent and copy the value of the <strong>Web Service URL</strong> field. The address is generated for the current company and agent, so it already contains the correct company and agent. The address has the following format:</p>
+<table>
+<thead>
+<tr>
+<th>Interaction Method</th>
+<th>Address</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Spooler API</strong></td>
+<td><code>&lt;API base URL&gt;/ac/spooler/v2.0/companies(&lt;company id&gt;)/agents(&lt;agent id&gt;)/Microsoft.NAV.sendMessageBase64WithFileName</code></td>
+</tr>
+<tr>
+<td><strong>Spooler OData WS</strong></td>
+<td><code>&lt;OData base URL&gt;/spooler_SendMessageBase64WithFileName?company=&lt;company id&gt;</code></td>
+</tr>
+<tr>
+<td><strong>Spooler SOAP WS</strong></td>
+<td>The SOAP address of the web service <strong>spooler</strong>.</td>
+</tr>
+</tbody>
+</table>
+<p><code>&lt;company id&gt;</code> is the system ID of the company in the receiving system and <code>&lt;agent id&gt;</code> is the system ID of the agent (GUID in lower case, without braces).</p>
+<div class="NOTE">
+<h5>Note</h5>
+<p><strong>Business Central online.</strong> The API base URL has the format <code>https://api.businesscentral.dynamics.com/v2.0/&lt;tenant&gt;/&lt;environment&gt;/api</code>, where <code>&lt;tenant&gt;</code> is the ID (or domain name) of the tenant and <code>&lt;environment&gt;</code> is the name of the environment of the <strong>receiving</strong> system. Take it from the <strong>Web Service URL</strong> field of the receiving agent.</p>
+<ul>
+<li>Online Business Central does not accept Basic authentication with a user name and password. Use credentials with the type <strong>AAD OAuth2</strong> or <strong>OAuth2 Application</strong> (see <a href="#credentials">Credentials</a>). The application must be registered in the tenant of the receiving system and authorized in Business Central (page <strong>Microsoft Entra Applications</strong>) with the permission set <strong>Aricoma Spooler Usage</strong>. As the <strong>Scope</strong> use <code>https://api.businesscentral.dynamics.com/.default</code>.</li>
+<li>In the <strong>sending</strong> system, the extension must be allowed to send HTTP requests (<strong>Extension Management</strong> &gt; the extension &gt; <strong>Configure</strong> &gt; <strong>Allow HttpClient Requests</strong>). Otherwise the sending fails with the error <em>HTTP communication is blocked</em>.</li>
+<li>For <strong>Spooler OData WS</strong> and <strong>Spooler SOAP WS</strong>, the codeunit <strong>Spooler Web Service</strong> (52068356) must be published manually in the receiving system on the <strong>Web Services</strong> page with the service name <code>spooler</code>. The <strong>Spooler API</strong> needs no publishing - the API page (52068376) is published automatically.</li>
+</ul>
+</div>
+<div class="NOTE">
+<h5>Note</h5>
+<p><strong>Business Central on-premises.</strong> The address consists of the server, the port and the name of the server instance, for example <code>https://&lt;server&gt;:&lt;port&gt;/&lt;instance&gt;/api/ac/spooler/v2.0/companies(&lt;company id&gt;)/agents(&lt;agent id&gt;)/Microsoft.NAV.sendMessageBase64WithFileName</code>. The server and port are taken from the configuration of the server instance (the API and OData services must be enabled).</p>
+<ul>
+<li>If the server is reached under another address than the one the server knows (for example through a reverse proxy or a public name), replace the server part of the copied address with the address that is reachable from the <strong>sending</strong> system. The sending system must be able to reach the address (firewall) and must trust its HTTPS certificate.</li>
+<li>Use credentials of the type <strong>Basic</strong> (a user of the receiving system with the permission set <strong>Aricoma Spooler Usage</strong> and its password or web service access key, according to the authentication of the server instance), or <strong>AAD OAuth2</strong> / <strong>OAuth2 Application</strong> if the server instance uses Microsoft Entra ID authentication.</li>
+<li>For <strong>Spooler OData WS</strong> and <strong>Spooler SOAP WS</strong>, the codeunit <strong>Spooler Web Service</strong> (52068356) must be published manually on the <strong>Web Services</strong> page with the service name <code>spooler</code>. The <strong>Spooler API</strong> is published automatically. The SOAP address then has the format <code>https://&lt;server&gt;:&lt;soap port&gt;/&lt;instance&gt;/WS/&lt;company name&gt;/Codeunit/spooler</code>.</li>
+</ul>
+</div>
 <ol start="3">
 <li>After filling in the fields, the page can be closed.</li>
 </ol>
+<h2 id="permissions">Permissions</h2>
+<p>The Spooler contains two permission sets:</p>
+<ul>
+<li><strong>Aricoma Spooler Setup</strong> (<code>SPOOLER_SETUP_ach</code>) - for the users who set up the Spooler. It allows changing the setup, agents, tasks, destination systems, credentials and OAuth 2.0 applications. It includes <strong>Aricoma Spooler Usage</strong>.</li>
+<li><strong>Aricoma Spooler Usage</strong> (<code>SPOOLER_USAGE_ach</code>) - for the users who work with the Spooler. It allows reading the setup and working with the buffers and archives.</li>
+</ul>
 <h2 id="see-also">See also</h2>
 <p><a href="spooler.html">Spooler</a>
 <a href="productivity-pack.html">Productivity Pack</a><br>
