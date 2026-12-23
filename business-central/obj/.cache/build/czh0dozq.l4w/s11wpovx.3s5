@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html>
+  
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <title>ARICOMA SOLUTIONS - SK eFaktura </title>
+    <meta name="viewport" content="width=device-width">
+    <meta name="title" content="ARICOMA SOLUTIONS - SK eFaktura ">
+    <meta name="generator" content="docfx 2.59.4.0">
+    
+    <link rel="shortcut icon" href="../favicon.ico">
+    <link rel="stylesheet" href="../styles/docfx.vendor.css">
+    <link rel="stylesheet" href="../styles/docfx.css">
+    <link rel="stylesheet" href="../styles/main.css">
+    <meta property="docfx:navrel" content="../TOC.html">
+    <meta property="docfx:tocrel" content="TOC.html">
+    
+    
+    
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+        
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+              
+              <a class="navbar-brand" href="../index.html">
+                <img id="logo" class="png" src="../logo.png" alt="">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search" autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+        
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div role="main" class="container body-content hide-when-search">
+        
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="">
+<h1 id="sk-efaktura" sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="11">SK eFaktura</h1>
+
+<blockquote sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="13">
+<p sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="13">Updated 23.12.2026</p>
+</blockquote>
+<p sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="15">From 1 January 2027, entities in Slovakia are required to issue and receive electronic invoices. SK Legislative Pack extends the <strong sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="15">E-Documents</strong> module in Business Central with the Slovak e-invoice requirements in the <strong sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="15">Peppol BIS Billing 3.0</strong> format and with an integration to the <strong sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="15">Flowis</strong> e-mail/access point provider, which delivers and receives documents through the <strong sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="15">Peppol</strong> network.</p>
+<h2 id="benefits" sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="17">Benefits</h2>
+<ul sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="19">
+<li sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="19">Automatic sending of the e-invoice immediately after the document is posted.</li>
+<li sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="20">Slovak e-invoice requirements, including advance tax documents and VAT in a foreign currency.</li>
+<li sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="21">Delivery status overview directly in Business Central.</li>
+<li sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="22">Receiving vendor e-invoices and creating purchase documents.</li>
+</ul>
+<h2 id="supported-documents" sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="24">Supported documents</h2>
+<table sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="26">
+<thead>
+<tr sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="26">
+<th sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="26">Direction</th>
+<th sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="26">Documents</th>
+</tr>
+</thead>
+<tbody>
+<tr sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="28">
+<td sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="28">Sending</td>
+<td sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="28">Sales invoice, sales credit memo, service invoice, sales advance tax document, sales advance credit memo, self-billing purchase invoice and credit memo (BC 29)</td>
+</tr>
+<tr sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="29">
+<td sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="29">Receiving</td>
+<td sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="29">Purchase invoice, purchase credit memo</td>
+</tr>
+</tbody>
+</table>
+<p sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="31">Before first use, you must complete the setup described on the page <a href="sk-efaktura-setup.html" sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="31">SK eFaktura - setup</a>.</p>
+<h2 id="sending-a-document" sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="33">Sending a document</h2>
+<p sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="35">Create and post sales documents in the usual way. After posting (using either <strong sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="35">Post</strong> or <strong sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="35">Post and Send</strong>), an electronic document is created automatically, the XML is generated, and it is sent to the Flowis service.</p>
+<p sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="37">The following fields are available on invoices and credit memos:</p>
+<table sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="39">
+<thead>
+<tr sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="39">
+<th sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="39">Field</th>
+<th sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="39">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="41">
+<td sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="41"><strong sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="41">Peppol Document Type</strong></td>
+<td sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="41">Document type according to the <a href="https://docs.peppol.eu/poacc/billing/3.0/codelist/UNCL1001-inv/" sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="41">UNCL1001</a> code list. It is prefilled with the default value (for example, 380 for an invoice). Change it only for specific documents.</td>
+</tr>
+<tr sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="42">
+<td sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="42"><strong sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="42">Do Not Send SK eFaktura</strong></td>
+<td sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="42">Excludes the document from electronic invoicing (for example, internal corrections).</td>
+</tr>
+</tbody>
+</table>
+<p sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="44"><img src="media/sk-efaktura-sales-invoice.png" sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="44" alt="Sales invoice with SK eFaktura fields" title="Sales invoice - Peppol Document Type and Do Not Send SK eFaktura"></p>
+<div class="WARNING" sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="46">
+<h5>Warning</h5>
+<p sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="47">Do not use the <strong sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="47">Do Not Send SK eFaktura</strong> toggle on VAT documents that are subject to mandatory e-invoicing. The document would not be sent, which is in conflict with Slovak legislation.</p>
+</div>
+<p sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="49">Correct a posted invoice using the standard actions <strong sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="49">Correct</strong>, <strong sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="49">Cancel</strong>, or <strong sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="49">Create Corrective Credit Memo</strong>. The resulting credit memo is sent in the same way as an invoice.</p>
+<h3 id="electronic-document-status" sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="51">Electronic document status</h3>
+<p sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="53">Open the electronic document from the action bar of the posted document or from the <strong sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="53">Electronic Documents</strong> list. The card shows:</p>
+<ul sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="55">
+<li sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="55">The document <strong sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="55">Status</strong> in Business Central - <em sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="55">In Progress</em>, <em sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="55">Processed</em>, <em sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="55">Error</em>.</li>
+<li sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="56">The status with respect to the service in the information pane - for example <em sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="56">Exported</em>, <em sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="56">Sent</em>, <em sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="56">Approved</em>, <em sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="56">Sending error</em>.</li>
+<li sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="57"><strong sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="57">Document Logs</strong> (XML creation and sending) and <strong sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="57">Integration Logs</strong> (communication with the Flowis service).</li>
+</ul>
+<p sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="59"><img src="media/sk-efaktura-edocument.png" sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="59" alt="Electronic document card" title="Electronic document card"></p>
+<p sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="61">The delivery confirmation is retrieved automatically by a job queue entry. You can retrieve it manually using the <strong sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="61">Get Approval</strong> action.</p>
+<p sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="63">If you run sending again on a posted document that has already been sent successfully, the system does not send it a second time and displays a warning.</p>
+<h2 id="advances" sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="65">Advances</h2>
+<ul sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="67">
+<li sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="67">An advance tax document is created and sent after the advance payment is posted (with automatic VAT posting enabled). If you do not use automatic posting, post the tax document manually.</li>
+<li sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="68">The final invoice with the advances deducted is sent after the sales invoice with attached advances is posted. The XML contains a reference to the advance tax documents.</li>
+<li sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="69">Create the advance credit memo on the lines of the sales advance invoice using the <strong sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="69">Post Tax Credit Memo</strong> action.</li>
+</ul>
+<div class="NOTE" sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="71">
+<h5>Note</h5>
+<p sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="72">Electronic documents do not support the <strong sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="72">Close Advance</strong> function; do not use it for an advance credit memo. Purchase advances and the refund of an overpaid purchase advance are not supported.</p>
+</div>
+<h2 id="e-invoice-issue-date" sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="74">E-invoice issue date</h2>
+<p sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="76">The Financial Administration of the Slovak Republic requires that the issue date of an electronic invoice match the day it is sent.</p>
+<ul sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="78">
+<li sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="78"><strong sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="78">Tax document for a received payment and credit memo for an advance</strong> - the issue date in the XML is always the sending day. The taxable supply date and the posting date do not change.</li>
+<li sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="79"><strong sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="79">Invoices and credit memos</strong> - governed by the <strong sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="79">Sales Invoice Issue Date</strong> setting (document date or sending date).</li>
+<li sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="80">You can see the date actually sent on the electronic document in the <strong sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="80">Issue Date of Sent Document</strong> field. If it differs from the sending day, a warning is shown on the document. The warning does not block sending.</li>
+</ul>
+<h2 id="self-billing" sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="82">Self-billing</h2>
+<p sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="84">From Business Central version 29, you can send self-billing documents. Create a self-billing invoice as a purchase invoice for a vendor with the self-billing agreement enabled, and a credit memo as a purchase credit memo (manually or using the <strong sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="84">Correct</strong> action). The document type (389 and 261 respectively) is filled in automatically.</p>
+<p sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="86">On a credit memo, always specify a reference to the original self-billing invoice. The vendor must have receiving of self-billing documents active with their access point provider.</p>
+<h2 id="receiving-documents" sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="88">Receiving documents</h2>
+<p sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="90">Received documents are downloaded from the Flowis service automatically at the configured interval, or manually using the <strong sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="90">Receive</strong> action on the electronic document service. You can find them in the <strong sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="90">Electronic Documents</strong> list (filter <strong sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="90">Incoming</strong>).</p>
+<p sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="92">Further processing follows the standard behavior based on the service setup and the vendor card - a purchase invoice is created from the electronic document, or the document is matched to a purchase order. See the article <a href="https://learn.microsoft.com/en-us/dynamics365/business-central/finance-how-use-edocuments-purchase" sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="92">Use electronic documents in purchasing</a> for the procedure.</p>
+<ul sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="94">
+<li sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="94"><strong sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="94">Unknown vendor</strong> - the vendor is searched for by the vendor number stated in the XML, the GLN, and the VAT registration number (the <strong sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="94">VAT Registration No.</strong> field). Only if the XML contains neither a VAT registration number nor a GLN does the search use the IBAN, phone number, and finally the name and address. The company registration number (IČO) is not used in the search. If the vendor does not exist, the system does not create it. Create a vendor card with the VAT registration number from the invoice and run the <strong sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="94">Reprocess Document</strong> action on the electronic document.</li>
+<li sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="95"><strong sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="95">Lines without items</strong> - the account is looked up first in <strong sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="95">Text-to-Account Mapping</strong> for the given vendor, then in the mapping without a vendor, and finally the default debit account from Purchases &amp; Payables Setup is used (for credit memos and negative lines, the credit account).</li>
+<li sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="96"><strong sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="96">Matching to an order</strong> - an item line can be matched only to a quantity that has been received and not yet invoiced. Post the receipt before matching.</li>
+</ul>
+<div class="NOTE" sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="98">
+<h5>Note</h5>
+<p sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="99">Tax documents for a received payment and self-billing documents cannot be received electronically. Check their receipt directly in the access point provider's portal.</p>
+</div>
+<h2 id="troubleshooting" sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="101">Troubleshooting</h2>
+<p sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="103">An <strong sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="103">export error</strong> means the XML was not created - the cause is almost always missing data in the setup or master data (see details in the error messages and Document Logs). With a <strong sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="103">sending error</strong>, the XML was created but the Flowis service or the Peppol network rejected it (see details in Integration Logs).</p>
+<p sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="105">Do not cancel the posted document. Fix the cause, run the <strong sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="105">Recreate Document</strong> action on the electronic document card, and then the <strong sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="105">Send Document</strong> action (the workflow is not triggered on re-creation).</p>
+<p sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="107">If the error message does not make clear which data is missing, download the XML from Document Logs and check it in a Peppol validator (for example <a href="https://epostak.sk/peppol-validator" sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="107">https://epostak.sk/peppol-validator</a>).</p>
+<table sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="109">
+<thead>
+<tr sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="109">
+<th sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="109">Symptom</th>
+<th sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="109">Solution</th>
+</tr>
+</thead>
+<tbody>
+<tr sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="111">
+<td sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="111">The electronic document was not created after posting</td>
+<td sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="111">Check the customer's sending profile, the <strong sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="111">Do Not Send SK eFaktura</strong> toggle on the document, and the filter in General Ledger Setup.</td>
+</tr>
+<tr sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="112">
+<td sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="112">Tax category or exemption reason is missing</td>
+<td sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="112">Fill in the <strong sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="112">Tax Category</strong> and <strong sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="112">VAT Clause</strong> in VAT Posting Setup.</td>
+</tr>
+<tr sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="113">
+<td sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="113">The XML contains an invalid unit of measure code</td>
+<td sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="113">Fill in the <strong sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="113">International Standard Code</strong> on the unit of measure.</td>
+</tr>
+<tr sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="114">
+<td sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="114">Recipient not found in the Peppol network</td>
+<td sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="114">Check the customer's <strong sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="114">Tax ID</strong> (10 digits without the SK prefix), or enable the fallback delivery by e-mail.</td>
+</tr>
+<tr sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="115">
+<td sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="115">Error caused by empty contact details</td>
+<td sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="115">Fill in the e-mail, phone number, and contact person in Company Information.</td>
+</tr>
+<tr sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="116">
+<td sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="116">Connection check fails or returns 403</td>
+<td sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="116">Check that the account ID and credentials belong to the selected environment (test/production) and to the company's VAT registration number. Then use <strong sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="116">Refresh Access Token</strong> and <strong sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="116">Verify Connection</strong>.</td>
+</tr>
+<tr sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="117">
+<td sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="117">422 invalid_xml after an update</td>
+<td sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="117">Update the data exchange definitions using the <strong sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="117">Import Configuration</strong> action.</td>
+</tr>
+<tr sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="118">
+<td sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="118">The sending or receiving job queue entry ends with an error</td>
+<td sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="118">The jobs must run under a user with the appropriate license and permissions.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="limitations" sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="120">Limitations</h2>
+<ul sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="122">
+<li sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="122">E-invoice attachments can only be in PDF, XLSX, CSV, PNG, JPEG, or ODS format. The total XML size must not exceed 2 MB (attachments approx. up to 1.4 MB).</li>
+<li sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="123">A standalone text line cannot be sent as an invoice line. Text lines can be carried over into the note of the adjacent item line (the <strong sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="123">Merge Line Notes</strong> field in Flowis E-Postar Setup).</li>
+<li sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="124">Lines with the same item are merged into a single line in the XML.</li>
+<li sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="125">Batch export is not supported in the Peppol network. For deferred sending, modify the workflow so that it only exports the document, and then send the document manually using the <strong sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="125">Send Document</strong> action on the electronic document card.</li>
+</ul>
+<h2 id="see-also" sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="127">See also</h2>
+<p sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="129"><a href="sk-efaktura-setup.html" sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="129">SK eFaktura - setup</a><br>
+<a href="sk-legislative-pack.html" sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="130">SK Legislative Pack</a><br>
+<a href="solutions.html" sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="131">ARICOMA Solutions</a><br>
+<a href="https://learn.microsoft.com/en-us/dynamics365/business-central/finance-edocuments-overview" sourcefile="Solutions/sk-efaktura.md" sourcestartlinenumber="132">Electronic documents overview (Microsoft Learn)</a></p>
+</article>
+          </div>
+          
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <div class="contribution">
+                <ul class="nav">
+                  <li>
+                    <a href="https://github.com/ARICOMA-D365BC/AC-IB-dynamics365smb-docs/blob/master/business-central/Solutions/sk-efaktura.md/#L1" class="contribution-link">Improve this document</a>
+                  </li>
+                </ul>
+              </div>
+              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>In this article</h5>
+                <div></div>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+            
+           <span><a href="https://www.aricoma.com/docs/en-us/dynamics365/business-central/Solutions/solutions.html"><strong>ENGLISH</strong><strong>/</strong><a href="https://www.aricoma.com/docs/cs-cz/dynamics365/business-central/Solutions/solutions.html"><strong>CZECH</strong></a></a></span>
+          </div>
+        </div>
+      </footer>
+    </div>
+    
+    <script type="text/javascript" src="../styles/docfx.vendor.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+  </body>
+</html>

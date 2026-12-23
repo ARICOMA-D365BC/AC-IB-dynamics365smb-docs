@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html>
+  
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <title>Attribute Tool </title>
+    <meta name="viewport" content="width=device-width">
+    <meta name="title" content="Attribute Tool ">
+    <meta name="generator" content="docfx 2.59.4.0">
+    
+    <link rel="shortcut icon" href="../favicon.ico">
+    <link rel="stylesheet" href="../styles/docfx.vendor.css">
+    <link rel="stylesheet" href="../styles/docfx.css">
+    <link rel="stylesheet" href="../styles/main.css">
+    <meta property="docfx:navrel" content="../TOC.html">
+    <meta property="docfx:tocrel" content="TOC.html">
+    
+    
+    
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+        
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+              
+              <a class="navbar-brand" href="../index.html">
+                <img id="logo" class="png" src="../logo.png" alt="">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search" autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+        
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div role="main" class="container body-content hide-when-search">
+        
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="">
+
+
+<blockquote sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="9">
+<p sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="9">Updated: 22.12.2026</p>
+</blockquote>
+<h1 id="attribute-tool" sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="11">Attribute Tool</h1>
+<p sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="13">The <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="13">Attribute Tool</strong> module is an extension for bulk work with item attributes. Instead of entering attributes on each item separately, you can add, edit, or delete them for all items on a single page. The tool also includes export and import of attributes to and from an Excel file. It works not only with item attributes but also with <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="13">item category</strong> attributes, and attribute values can be <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="13">synchronized automatically with fields on the item card</strong>.</p>
+<p sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="15">The functionality is available on the <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="15">Attribute Tool</strong> page, from which the individual attribute functions are started. The page also provides the <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="15">Item Details</strong>, <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="15">Picture</strong>, and <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="15">Item Attributes</strong> information panes for the currently selected line.</p>
+<div class="NOTE" sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="17">
+<h5>Note</h5>
+<p sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="18">The <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="18">Attribute Tool</strong> page works with data loaded into a temporary table. Changes are written to the attributes only after you select the <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="18">Write Data</strong> icon.</p>
+</div>
+<p sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="20">Attribute Tool is also available in the ARICOMA modules navigation menu, where the <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="20">Attribute Tool</strong> section contains a link to the <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="20">Attribute Tool</strong> page and a <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="20">Reports</strong> subsection with the <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="20">Export Attributes</strong> report.</p>
+<h2 id="creating-new-attributes" sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="22">Creating new attributes</h2>
+<ol sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="24">
+<li sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="24">Select the <img src="media/ui-search/search_small.png" sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="24" alt="Lightbulb that opens the Tell Me feature" title="Tell me what you want to do"> icon, enter <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="24">Attribute Tool</strong>, and then select the related link.</li>
+<li sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="25">On the <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="25">Attribute Tool</strong> page, select the <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="25">New</strong> icon.</li>
+<li sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="26">In the <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="26">Target Type for New Lines</strong> field, select whether the new lines belong to an <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="26">Item</strong> or an <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="26">Item Category</strong>.</li>
+<li sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="27">Enter the <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="27">Item No.</strong> (for an item category, the category code), the <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="27">Attribute Name</strong>, and the <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="27">Attribute Value</strong>. The unit of measure is filled in from the attribute definition.</li>
+<li sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="28">The value <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="28">Create</strong> is added automatically to the <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="28">Action</strong> field.</li>
+<li sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="29">Now select the <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="29">Write Data</strong> icon.</li>
+</ol>
+<p sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="31"><img src="media/createnew.png" sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="31" alt="Create New"></p>
+<p sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="33">To verify, you can open the <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="33">Items</strong> page (or <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="33">Item Categories</strong>) and check the attributes you entered.</p>
+<div class="NOTE" sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="35">
+<h5>Note</h5>
+<p sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="36">If you do not select the target type, the system does not add the new line and displays an error. After data is loaded, the target type is set automatically according to the loaded records.</p>
+</div>
+<h2 id="editing-existing-attributes" sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="38">Editing existing attributes</h2>
+<p sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="40">Once attributes have been created, you can edit or delete them.
+First, however, you need to display the existing attributes as follows (item attributes and item category attributes are loaded separately):</p>
+<ol sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="43">
+<li sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="43">Select the <img src="media/ui-search/search_small.png" sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="43" alt="Lightbulb that opens the Tell Me feature" title="Tell me what you want to do"> icon, enter <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="43">Attribute Tool</strong>, and then select the related link.</li>
+<li sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="44">On the <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="44">Attribute Tool</strong> page, select the <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="44">Load Item Data</strong> icon. You can now filter which item attributes to load by item or by attribute name.</li>
+<li sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="45">After filtering, select <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="45">OK</strong>.</li>
+</ol>
+<p sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="47"><img src="media/filterattributes.png" sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="47" alt="Filter Attributes"></p>
+<p sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="49">You can edit the displayed data freely. If you want to change the value of an item attribute, change the value in the <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="49">Attribute Value</strong> field and the system automatically changes the value of the action field to <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="49">Modify</strong>. If you want to delete the attribute, change the value of the action field to <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="49">Delete</strong>. You can set the action for selected lines in bulk using the <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="49">Set to Modify</strong> and <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="49">Set to Delete</strong> icons. Once all your changes are made, select the <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="49">Write Data</strong> icon to apply the changes to the item data.</p>
+<div class="NOTE" sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="51">
+<h5>Note</h5>
+<p sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="52">If you do not select the <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="52">Write Data</strong> icon, the data remains unchanged. Loading data using the <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="52">Load Item Data</strong> or <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="52">Load Item Category Data</strong> icon automatically overwrites the data already on the page, and it is not applied to the item attributes.</p>
+</div>
+<p sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="54"><img src="media/changes.png" sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="54" alt="Changes"></p>
+<p sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="56">If you want to delete several item attributes in bulk, select the <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="56">Three dots</strong> on one of the records and then select <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="56">Select more</strong>. This lets you select multiple records by selecting the <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="56">Circle</strong> in front of each record. Once you have selected all the required records, select the <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="56">Set to Delete</strong> icon, which sets the action field of the selected records to <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="56">Delete</strong>. To apply the changes, select the <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="56">Write Data</strong> icon again.</p>
+<p sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="58"><img src="media/settodelete.png" sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="58" alt="Set To Delete"></p>
+<h2 id="item-category-attributes" sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="60">Item category attributes</h2>
+<p sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="62">In addition to item attributes, you can manage <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="62">item category</strong> attributes in the same way.</p>
+<ol sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="64">
+<li sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="64">On the <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="64">Attribute Management</strong> page, select the <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="64">Load Item Category Data</strong> icon.</li>
+<li sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="65">Enter filters by <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="65">Code</strong>, <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="65">Description</strong>, or <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="65">Parent Category</strong>, and optionally by <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="65">Attribute Name</strong> and <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="65">Attribute Value</strong>.</li>
+<li sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="66">Select <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="66">OK</strong>.</li>
+</ol>
+<p sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="68">The page displays the attributes entered for the selected item categories. In this case, the <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="68">Item No.</strong> field contains the item category code. You edit the displayed data the same way as for items: changing a value sets the action to <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="68">Modify</strong>, the <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="68">Delete</strong> action or the <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="68">Set to Delete</strong> icon removes the attribute, and you add new attributes using the <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="68">New</strong> icon with the target type <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="68">Item Category</strong>. The changes are again confirmed with the <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="68">Write Data</strong> icon.</p>
+<div class="NOTE" sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="70">
+<h5>Note</h5>
+<p sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="71">On a single <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="71">Attribute Management</strong> page, you can work with either items or item categories. The target type is set automatically after data is loaded and cannot be changed while data is loaded on the page.</p>
+</div>
+<h2 id="editing-attributes-in-excel" sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="73">Editing attributes in Excel</h2>
+<p sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="75">Another way to edit attributes is by using Excel.</p>
+<p sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="77">As described in the previous section, you can again filter and load the data in Business Central. You can export this data to an Excel file using the <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="77">Export Data</strong> icon. Alternatively, you can select <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="77">Export Data</strong> without filtering and loading data first, which gives you an Excel file with the layout for attribute management.</p>
+<p sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="79"><img src="media/excelattributes.png" sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="79" alt="Excel Attributes"></p>
+<p sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="81">In the Excel file, you can edit the values as needed, then select the <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="81">Import Item Attribute Data</strong> icon in Business Central (for item categories, the <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="81">Import Item Category Attribute Data</strong> icon) and upload the Excel file. After the upload, the data is displayed in Business Central. The value of the <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="81">Action</strong> field is determined by the value you entered in Excel. If you did not enter one, it is set according to the changes made to the given attribute. For example, if you enter the item number and the name of an existing item attribute but enter an attribute value different from the current one, the field value is automatically changed to <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="81">Modify</strong>.</p>
+<p sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="83">During import, the system validates the lines. If the item number, item category, or attribute does not exist in Business Central, the <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="83">Action</strong> field is set to <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="83">Item No. does not exist</strong>, <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="83">Item category does not exist</strong>, or <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="83">Attribute does not exist</strong>. Such lines must be corrected or removed before writing.</p>
+<p sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="85">You can review and edit the imported data. After the review, select the <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="85">Write Data</strong> icon and the data is written to the item (or item category).</p>
+<p sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="87">The export of attributes to Excel is also available as the <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="87">Export Attributes</strong> report in the ARICOMA modules navigation menu.</p>
+<p sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="89"><img src="media/importedattributes.png" sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="89" alt="Imported Attributes"></p>
+<h2 id="translating-attribute-values" sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="91">Translating attribute values</h2>
+<p sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="93">On the <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="93">Item Attribute Values</strong> page, the <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="93">Translate Value</strong> action is available. It displays the text values of the selected attribute on the <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="93">Item Attribute Value Translations</strong> page, where you can add their translations. Only values of type text and option are displayed; numeric and date values are not displayed.</p>
+<h2 id="synchronizing-attributes-with-fields-on-the-item-card" sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="95">Synchronizing attributes with fields on the item card</h2>
+<p sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="97">The values of selected attributes can be transferred to specific fields on the item card (for example, a field added by an extension) and vice versa. This way, a change is entered in one place only. Synchronization works <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="97">in one direction (either way)</strong> as well as <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="97">bidirectionally</strong>.</p>
+<h3 id="setting-up-synchronization" sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="99">Setting up synchronization</h3>
+<ol sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="101">
+<li sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="101">Select the <img src="media/ui-search/search_small.png" sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="101" alt="Lightbulb that opens the Tell Me feature" title="Tell me what you want to do"> icon, enter <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="101">Item Attribute Sync Setup</strong>, and then select the related link.</li>
+<li sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="102">Add a line for each attribute that you want to synchronize.</li>
+<li sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="103">In the <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="103">Item Attribute ID</strong> field, select the item attribute. The <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="103">Item Attribute Name</strong> is filled in automatically.</li>
+<li sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="104">In the <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="104">Field No.</strong> field, select a field on the item card (the Item table). The <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="104">Field Name</strong> is filled in automatically. The <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="104">Table No.</strong> field is set automatically; synchronization works only with the Item table.</li>
+<li sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="105">In the <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="105">Sync Direction</strong> field, select where the value is transferred:
+<ul sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="106">
+<li sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="106"><strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="106">Attribute to Field</strong> – the attribute value is written to the field on the item card.</li>
+<li sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="107"><strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="107">Field to Attribute</strong> – the value of the field on the item card is written to the item attribute.</li>
+<li sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="108"><strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="108">Bidirectional</strong> – the value is transferred in both directions.</li>
+</ul>
+</li>
+<li sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="109">Depending on the direction, adjust the other fields on the line if needed:</li>
+</ol>
+<table sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="111">
+<thead>
+<tr sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="111">
+<th sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="111">Field</th>
+<th sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="111">Applies to</th>
+<th sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="111">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="113">
+<td sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="113"><strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="113">Missing Option Value</strong></td>
+<td sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="113">Field to Attribute, attribute of type Option</td>
+<td sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="113">Determines what happens when the field value does not exist among the attribute values: <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="113">Error</strong> (an error is displayed), <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="113">Skip</strong> (the item is not changed), <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="113">Create</strong> (the value is created for the attribute). For attributes of other types, the missing value is always created.</td>
+</tr>
+<tr sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="114">
+<td sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="114"><strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="114">Batch Sync Source</strong></td>
+<td sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="114">Bidirectional</td>
+<td sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="114">Determines which side is correct during bulk synchronization: <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="114">Attribute</strong> (the field is overwritten), or <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="114">Field</strong> (the attribute is overwritten).</td>
+</tr>
+<tr sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="115">
+<td sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="115"><strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="115">On Attribute Removal</strong></td>
+<td sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="115">Attribute to Field, Bidirectional</td>
+<td sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="115">When the attribute is removed from an item, the field value is cleared. The value <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="115">Keep Value</strong> leaves the field unchanged.</td>
+</tr>
+<tr sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="116">
+<td sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="116"><strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="116">Disable Immediate Sync</strong></td>
+<td sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="116">Field to Attribute, Bidirectional</td>
+<td sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="116">A change to the field on the item card is not transferred to the attribute immediately, but only during bulk synchronization.</td>
+</tr>
+</tbody>
+</table>
+<p sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="118"><img src="media/attribut-tool-synchro.png" sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="118" alt="Item Attribute Sync Setup"></p>
+<div class="NOTE" sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="120">
+<h5>Note</h5>
+<p sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="121">One field can be populated from one attribute, and one attribute can be populated from one field. The system also checks that the attribute type matches the field type. For example, a decimal number cannot be written to an integer field. If this is not satisfied, an error is displayed when the line is entered.</p>
+</div>
+<p sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="123">You can select fields of type text, code, boolean, option (including enum types), integer, decimal, and date. FlowFields, FlowFilters, binary fields, and fields marked as removed cannot be selected. Option values are matched by the name or caption of the value.</p>
+<h3 id="from-attribute-to-field" sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="125">From attribute to field</h3>
+<p sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="127">When an attribute value is added or changed on an item, the value is written immediately to the configured field on the item card. Numbers and dates are taken from the numeric value and the date value, so the user's regional settings do not matter. The value is written to the field only if it differs from the existing one. Removing the attribute clears the field (numeric fields are set to zero), unless <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="127">Keep Value</strong> is set on the line.</p>
+<h3 id="from-field-to-attribute" sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="129">From field to attribute</h3>
+<p sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="131">When a field on the item card is changed, the value is written immediately to the item attribute. When a new item is created, all configured fields are transferred; when an item is edited, only the fields that changed are transferred.</p>
+<ul sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="133">
+<li sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="133">If the field is empty, the attribute is removed from the item. An empty field means empty text, zero, an empty date, and the first option value.</li>
+<li sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="134">If the field contains a value, the item receives the corresponding attribute value. If no such value exists, it is created (for an attribute of type Option, according to the <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="134">Missing Option Value</strong> setting).</li>
+<li sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="135">Existing attribute values are not renamed, because they may be used by other items. If the value changes on an item, a different value is assigned.</li>
+<li sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="136">Blocked attributes are skipped.</li>
+</ul>
+<div class="NOTE" sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="138">
+<h5>Note</h5>
+<p sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="139">Immediate synchronization from field to attribute runs on every item change, but it is skipped for users without the Attribute Tool permission set. It also occurs for writes from code and from import. The synchronization write itself does not trigger further synchronization, so no loop arises on bidirectional lines.</p>
+</div>
+<h3 id="bulk-and-manual-synchronization" sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="141">Bulk and manual synchronization</h3>
+<ul sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="143">
+<li sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="143"><strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="143">On the item card</strong> – the <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="143">Synchronize Item Attributes</strong> action synchronizes a single item according to the setup of each line. The <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="143">Fill Attributes from Fields</strong> action writes field values to attributes. It is displayed only if at least one line has the direction <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="143">Field to Attribute</strong> or <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="143">Bidirectional</strong>.</li>
+<li sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="144"><strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="144">In bulk</strong> – the <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="144">Bulk Synchronize All Items</strong> action on the <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="144">Item Attribute Sync Setup</strong> page goes through all items according to the line setup. For bidirectional lines, <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="144">Batch Sync Source</strong> decides.</li>
+<li sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="145"><strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="145">Using a report</strong> – the <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="145">Synchronize Item Attributes</strong> report lets you restrict items by filters on item number, item category, type, vendor number, or manufacturer code. In the <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="145">Direction</strong> field, select <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="145">By Setup</strong>, or only one direction (attribute to field, field to attribute). When a specific direction is selected, all lines that write in that direction are processed, including bidirectional ones. The report requires at least one setup line.</li>
+<li sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="146"><strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="146">Periodically</strong> – the <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="146">Schedule Periodic Synchronization</strong> action creates a job queue entry that synchronizes all items according to the setup every night (between 3:00 and 4:59). After it is created, the job queue entry can be displayed right away. In the <strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="146">Parameter</strong> field of the entry, you can restrict the direction with the value <code sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="146">ATTR2FIELD</code> (attribute to field) or <code sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="146">FIELD2ATTR</code> (field to attribute). An empty parameter means the direction according to the line setup, and any other value causes an error.</li>
+</ul>
+<p sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="148">An error on one item does not stop bulk synchronization. The item is processed separately and the error is logged. When finished, the number of processed items is displayed, and if there were errors, you can display their list with the item number, attribute, field, and the value that could not be written.</p>
+<div class="NOTE" sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="150">
+<h5>Note</h5>
+<p sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="151">Synchronization applies only to item attributes. Item category attributes are not synchronized with fields.</p>
+</div>
+<p sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="153"><strong sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="153">See also</strong></p>
+<p sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="155"><a href="https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-work-item-attributes" sourcefile="Solutions/attribute-tool.md" sourcestartlinenumber="155">Work with item attributes</a></p>
+</article>
+          </div>
+          
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <div class="contribution">
+                <ul class="nav">
+                  <li>
+                    <a href="https://github.com/ARICOMA-D365BC/AC-IB-dynamics365smb-docs/blob/master/business-central/Solutions/attribute-tool.md/#L1" class="contribution-link">Improve this document</a>
+                  </li>
+                </ul>
+              </div>
+              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>In this article</h5>
+                <div></div>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+            
+           <span><a href="https://www.aricoma.com/docs/en-us/dynamics365/business-central/Solutions/solutions.html"><strong>ENGLISH</strong><strong>/</strong><a href="https://www.aricoma.com/docs/cs-cz/dynamics365/business-central/Solutions/solutions.html"><strong>CZECH</strong></a></a></span>
+          </div>
+        </div>
+      </footer>
+    </div>
+    
+    <script type="text/javascript" src="../styles/docfx.vendor.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+  </body>
+</html>

@@ -70,7 +70,7 @@
 <h1 id="analytics-suite--setup">Analytics Suite – Setup</h1>
 
 <blockquote>
-<p>Updated: 30.04.2026</p>
+<p>Updated: 09.11.2026</p>
 </blockquote>
 <p>The <strong>Analytics Suite</strong> module enhances data analysis and key performance indicators visualization capabilities within Dynamics 365 Business Central. To ensure proper functionality, follow these setup steps:</p>
 <ul>
@@ -88,23 +88,128 @@
 <li>Follow the installation wizard to complete the setup.
 <img src="media/analytics-suite-app-install2.png" alt="Installation wizard"></li>
 </ol>
+<p>Together with <strong>Analytics Suite</strong>, the dependent <strong>Monetization</strong> extension (Aricoma Systems a.s.) is installed automatically. It validates the subscription.</p>
+<div class="NOTE">
+<h5>Note</h5>
+<p>In a SaaS production environment, the purchased Analytics Suite subscription is validated when the module is activated and every time data is loaded. Without a valid subscription, the error <em>You have not purchased an Aricoma Analytics Suite. The required functionality cannot be used!</em> is displayed. In Sandbox environments and On-Premises installations, the subscription is not validated.</p>
+</div>
+<h3 id="activate-the-product-in-a-production-environment">Activate the product in a production environment</h3>
+<p>In a production environment, the Analytics Suite product must be activated after installation:</p>
+<ol>
+<li><p>Select the icon <img src="media/ui-search/search_small.png" alt="Lightbulb icon to open Tell Me" title="Tell me what you want to do">, type <strong>Purchase of an ARICOMA product</strong>, and then select the related link.</p>
+</li>
+<li><p>The <strong>Purchase of an ARICOMA product</strong> page opens. It is also available from the <strong>ARICOMA Subscription List</strong> page.</p>
+</li>
+<li><p>Select the line with the <strong>Analytics Suite</strong> extension (add-on <strong>Analytics Suite</strong>). The <strong>Extension Installed</strong> field must be selected.</p>
+</li>
+<li><p>Run the <strong>Buy Product</strong> action and follow the wizard.</p>
+<p><img src="media/analytics-suite-buy-product.png" alt="Purchase of the Analytics Suite product"></p>
+</li>
+</ol>
+<p>The subscription status is shown by the <strong>Purchased</strong> and <strong>Trial</strong> fields. During the trial period, the <strong>Trial</strong> field is selected. After the purchase is completed, the <strong>Purchased</strong> field is selected. For details on subscription management, see <a href="monetization.html">Monetization</a>.</p>
+<h2 id="configure-analytics-suite-in-business-central">Configure Analytics Suite in Business Central</h2>
+<p>The module is configured on the following pages:</p>
+<table>
+<thead>
+<tr>
+<th>Page</th>
+<th>Fields</th>
+<th>Scope</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Analytics Suite Setup</strong></td>
+<td><strong>Enabled</strong>, <strong>Historical Data Cutoff Date</strong></td>
+<td>Shared by all companies</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><strong>Company Information</strong></td>
+<td><strong>Include In Analytics Suite</strong></td>
+<td>Per company</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><strong>(Financial Report) Row Definitions</strong></td>
+<td><strong>Include In Analytics Suite</strong></td>
+<td>Per row definition</td>
+<td>Only for financial report analyses</td>
+</tr>
+</tbody>
+</table>
+<h3 id="activate-the-module">Activate the module</h3>
+<ol>
+<li><p>Select the icon <img src="media/ui-search/search_small.png" alt="Lightbulb icon to open Tell Me" title="Tell me what you want to do">, type <strong>Analytics Suite Setup</strong>, and then select the related link.</p>
+</li>
+<li><p>On the <strong>Analytics Suite Setup</strong> page, on the <strong>General</strong> FastTab, fill in the fields:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Enabled</strong></td>
+<td>Activates the Analytics Suite functionality. Until the module is enabled, a company cannot be included in Analytics Suite on the <strong>Company Information</strong> page and the Power BI app loads no data.</td>
+</tr>
+<tr>
+<td><strong>Historical Data Cutoff Date</strong></td>
+<td>Optional. G/L entries, item ledger entries and value entries posted up to and including this date are exported in aggregated form only – grouped by month and global dimensions. Entries posted after this date are exported with full detail. If the field is left blank, all data is exported in detail. Use the field to reduce the data volume and speed up loading for databases with a long history.</td>
+</tr>
+</tbody>
+</table>
+<p><img src="media/analytics-suite-setup-bc.png" alt="Analytics Suite setup"></p>
+</li>
+</ol>
+<div class="NOTE">
+<h5>Note</h5>
+<p>The settings on the <strong>Analytics Suite Setup</strong> page are shared by all companies in the environment – you only need to set them once.</p>
+</div>
+<h3 id="include-companies">Include companies</h3>
+<ol>
+<li><p>Select the icon <img src="media/ui-search/search_small.png" alt="Lightbulb icon to open Tell Me" title="Tell me what you want to do">, type <strong>Company Information</strong>, and then select the related link.</p>
+</li>
+<li><p>On the <strong>Company Information</strong> page, in the <strong>Aricoma Analytics Suite</strong> group, select the <strong>Include In Analytics Suite</strong> field.</p>
+</li>
+<li><p>Repeat steps 1–2 in every other company you want to analyze in Analytics Suite.</p>
+<p><img src="media/analytics-suite-company-information.png" alt="Enable Analytics Suite"></p>
+</li>
+</ol>
 <div class="IMPORTANT">
 <h5>Important</h5>
-<p>Once the module is installed, the following permission sets are available:</p>
-<pre><code>|Set Name           |Description                                    |
-|-                    |-                                        |
-| ANALYTICSSUITE_ACC  | Access to module functionality, not to data |
-</code></pre>
+<p>The <strong>Include In Analytics Suite</strong> field can be selected only after the module is enabled. Otherwise, the error <em>You cannot run this action if the Aricoma Analytics Suite extension is not enabled!</em> is displayed.</p>
 </div>
-<h2 id="configure-analytics-suite-in-business-central">Configure Analytics Suite in Business Central</h2>
+<h3 id="include-financial-reports">Include financial reports</h3>
+<p>Only financial report row definitions that are explicitly marked are exported to Analytics Suite.</p>
 <ol>
-<li>Select the icon <img src="media/ui-search/search_small.png" alt="Lightbulb icon to open Tell Me" title="Tell me what you want to do">, type <strong>Analytics Suite Setup</strong>, and then select the related link.</li>
-<li>On the <strong>Analytics Suite Setup</strong> page, activate the module by checking the <strong>Enabled</strong> checkbox.
-<img src="media/analytics-suite-setup-bc.png" alt="Analytics Suite setup"></li>
-<li>Select the icon <img src="media/ui-search/search_small.png" alt="Lightbulb icon to open Tell Me" title="Tell me what you want to do">, type <strong>Company Information</strong>, and then select the related link.</li>
-<li>On the <strong>Company Information</strong> page (and for other companies you want to analyze in Analytics Suite), enable the option <strong>Include in Analytics Suite</strong>.
-<img src="media/analytics-suite-company-information.png" alt="Enable Analytics Suite"></li>
+<li><p>Select the icon <img src="media/ui-search/search_small.png" alt="Lightbulb icon to open Tell Me" title="Tell me what you want to do">, type <strong>Row Definitions</strong>, and then select the related link.</p>
+</li>
+<li><p>On the <strong>(Financial Report) Row Definitions</strong> page, select the <strong>Include In Analytics Suite</strong> field for every row definition you want to analyze in Power BI.</p>
+</li>
+<li><p>Repeat the procedure in every company included in Analytics Suite.</p>
+<p><img src="media/analytics-suite-row-definitions.png" alt="Include financial reports in Analytics Suite"></p>
+</li>
 </ol>
+<h3 id="permission-sets">Permission sets</h3>
+<p>Once the module is installed, the following permission set is available:</p>
+<table>
+<thead>
+<tr>
+<th>Set Name</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ANALYTICSSUITE_ACC</strong></td>
+<td>Access to module functionality (the setup page and the Analytics Suite API pages), not to data. The user or application that Power BI connects with also needs permissions to read Business Central data.</td>
+</tr>
+</tbody>
+</table>
 <h2 id="connect-the-power-bi-application-to-your-data">Connect the Power BI application to your data</h2>
 <p>To display reports and dashboards correctly, you need to link the Power BI application to your Business Central environment:</p>
 <ol>
