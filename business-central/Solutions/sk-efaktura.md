@@ -1,6 +1,6 @@
 ---
 title: ARICOMA SOLUTIONS - SK eFaktura
-description: Slovenská elektronická fakturace (SK eFaktura) v rámci SK Legislative Pack - odesílání a příjem e-faktur přes síť Peppol.
+description: Slovak electronic invoicing (SK eFaktura) as part of SK Legislative Pack - sending and receiving e-invoices through the Peppol network.
 author: simik
 date: 16/12/2026
 reviewer: janousek
@@ -10,123 +10,123 @@ ms.search.keywords: Slovak, SK, e-invoicing, eFaktura, Peppol, Flowis, E-Documen
 
 # SK eFaktura
 
-> Aktualizace 23.12.2026
+> Updated 23.12.2026
 
-Od 1. 1. 2027 musí subjekty na Slovensku povinně vystavovat a přijímat elektronické faktury. SK Legislative Pack rozšiřuje modul **E-Documents** v Business Central o slovenské náležitosti e-faktury ve formátu **Peppol BIS Billing 3.0** a o integraci s e-poštárem **Flowis**, který doklady doručuje a přijímá prostřednictvím sítě **Peppol**.
+From 1 January 2027, entities in Slovakia are required to issue and receive electronic invoices. SK Legislative Pack extends the **E-Documents** module in Business Central with the Slovak e-invoice requirements in the **Peppol BIS Billing 3.0** format and with an integration to the **Flowis** e-mail/access point provider, which delivers and receives documents through the **Peppol** network.
 
-## Přínosy
+## Benefits
 
-- Automatické odeslání e-faktury hned po zaúčtování dokladu.
-- Slovenské náležitosti e-faktury včetně zálohových daňových dokladů a DPH v cizí měně.
-- Přehled o stavu doručení přímo v Business Central.
-- Příjem dodavatelských e-faktur a vytvoření nákupních dokladů.
+- Automatic sending of the e-invoice immediately after the document is posted.
+- Slovak e-invoice requirements, including advance tax documents and VAT in a foreign currency.
+- Delivery status overview directly in Business Central.
+- Receiving vendor e-invoices and creating purchase documents.
 
-## Podporované doklady
+## Supported documents
 
-|Směr|Doklady|
+|Direction|Documents|
 |-|-|
-|Odesílání|Prodejní faktura, prodejní dobropis, servisní faktura, prodejní zálohový daňový doklad, prodejní zálohový dobropis, samofakturační nákupní faktura a dobropis (BC 29)|
-|Příjem|Nákupní faktura, nákupní dobropis|
+|Sending|Sales invoice, sales credit memo, service invoice, sales advance tax document, sales advance credit memo, self-billing purchase invoice and credit memo (BC 29)|
+|Receiving|Purchase invoice, purchase credit memo|
 
-Před prvním použitím je nutné provést nastavení podle stránky [SK eFaktura - nastavení](sk-efaktura-setup.md).
+Before first use, you must complete the setup described on the page [SK eFaktura - setup](sk-efaktura-setup.md).
 
-## Odeslání dokladu
+## Sending a document
 
-Prodejní doklady vytvářejte a účtujte obvyklým způsobem. Po zaúčtování (akcí **Účtovat** i **Účtovat a odeslat**) se automaticky vytvoří elektronický dokument, vygeneruje se XML a odešle se do služby Flowis.
+Create and post sales documents in the usual way. After posting (using either **Post** or **Post and Send**), an electronic document is created automatically, the XML is generated, and it is sent to the Flowis service.
 
-Na fakturách a dobropisech jsou k dispozici tato pole:
+The following fields are available on invoices and credit memos:
 
-|Pole|Popis|
+|Field|Description|
 |-|-|
-|**Typ dokladu Peppol**|Typ dokladu podle číselníku [UNCL1001](https://docs.peppol.eu/poacc/billing/3.0/codelist/UNCL1001-inv/). Předvyplní se výchozí hodnotou (např. 380 pro fakturu). Změňte jej jen u specifických dokladů.|
-|**Neodesílat SK eFakturu**|Vyřadí doklad z elektronické fakturace (například interní opravy).|
+|**Peppol Document Type**|Document type according to the [UNCL1001](https://docs.peppol.eu/poacc/billing/3.0/codelist/UNCL1001-inv/) code list. It is prefilled with the default value (for example, 380 for an invoice). Change it only for specific documents.|
+|**Do Not Send SK eFaktura**|Excludes the document from electronic invoicing (for example, internal corrections).|
 
-![Prodejní faktura s poli SK eFaktury](media/sk-efaktura-sales-invoice.png "Prodejní faktura - Typ dokladu Peppol a Neodesílat SK eFakturu")
+![Sales invoice with SK eFaktura fields](media/sk-efaktura-sales-invoice.png "Sales invoice - Peppol Document Type and Do Not Send SK eFaktura")
 
 > [!WARNING]
-> Přepínač **Neodesílat SK eFakturu** nepoužívejte u dokladů s DPH, které podléhají povinné e-fakturaci. Doklad by nebyl odeslán, což je v rozporu se slovenskou legislativou.
+> Do not use the **Do Not Send SK eFaktura** toggle on VAT documents that are subject to mandatory e-invoicing. The document would not be sent, which is in conflict with Slovak legislation.
 
-Opravu zaúčtované faktury proveďte standardními akcemi **Opravit**, **Storno** nebo **Vytvořit opravný dobropis**. Vzniklý dobropis se odešle stejně jako faktura.
+Correct a posted invoice using the standard actions **Correct**, **Cancel**, or **Create Corrective Credit Memo**. The resulting credit memo is sent in the same way as an invoice.
 
-### Stav elektronického dokumentu
+### Electronic document status
 
-Elektronický dokument otevřete z panelu akcí zaúčtovaného dokladu nebo ze seznamu **Elektronické dokumenty**. Na kartě sledujete:
+Open the electronic document from the action bar of the posted document or from the **Electronic Documents** list. The card shows:
 
-- **Stav** dokumentu v Business Central - *Probíhá*, *Zpracovaný*, *Chyba*.
-- Stav vůči službě v informačním panelu - například *Exportováno*, *Odesláno*, *Schváleno*, *Chyba odeslání*.
-- **Protokoly dokladu** (vznik XML a odeslání) a **Protokoly integrace** (komunikace se službou Flowis).
+- The document **Status** in Business Central - *In Progress*, *Processed*, *Error*.
+- The status with respect to the service in the information pane - for example *Exported*, *Sent*, *Approved*, *Sending error*.
+- **Document Logs** (XML creation and sending) and **Integration Logs** (communication with the Flowis service).
 
-![Karta elektronického dokumentu](media/sk-efaktura-edocument.png "Karta elektronického dokumentu")
+![Electronic document card](media/sk-efaktura-edocument.png "Electronic document card")
 
-Potvrzení o doručení se načítá automaticky frontou úloh. Ručně jej můžete načíst akcí **Získat schválení**.
+The delivery confirmation is retrieved automatically by a job queue entry. You can retrieve it manually using the **Get Approval** action.
 
-Pokud na zaúčtovaném dokladu spustíte znovu odeslání a doklad již byl úspěšně odeslán, systém jej podruhé neodešle a zobrazí upozornění.
+If you run sending again on a posted document that has already been sent successfully, the system does not send it a second time and displays a warning.
 
-## Zálohy
+## Advances
 
-- Zálohový daňový doklad se vytvoří a odešle po zaúčtování platby zálohy (při zapnutém automatickém účtování DPH). Pokud automatické účtování nepoužíváte, zaúčtujte daňový doklad ručně.
-- Konečná faktura s odpočtem záloh se odešle po zaúčtování prodejní faktury s připojenými zálohami. XML obsahuje odkaz na zálohové daňové doklady.
-- Dobropis zálohy vytvořte na položkách prodejní zálohové faktury akcí **Účtovat daňový dobropis**.
-
-> [!NOTE]
-> Funkce **Uzavřít zálohu** elektronické dokumenty nepodporuje, pro dobropis zálohy ji nepoužívejte. Nákupní zálohy a vrácení přeplatku nákupní zálohy nejsou podporovány.
-
-## Datum vystavení e-faktury
-
-Finanční správa SR požaduje, aby datum vystavení elektronické faktury odpovídalo dni jejího odeslání.
-
-- **Daňový doklad k přijaté platbě a dobropis k záloze** - datum vystavení v XML je vždy den odeslání. Datum zdanitelného plnění ani datum zaúčtování se nemění.
-- **Faktury a dobropisy** - řídí se nastavením **Datum vystavení prodejní faktury** (datum dokumentu, nebo datum odeslání).
-- Skutečně odeslané datum vidíte na elektronickém dokumentu v poli **Datum vystavení odeslaného dokladu**. Pokud se liší od dne odeslání, zobrazí se na dokumentu varování. Varování odeslání neblokuje.
-
-## Samofakturace
-
-Od Business Central verze 29 lze odesílat samofakturační doklady. Samofakturační fakturu vytvoříte jako nákupní fakturu u dodavatele se zapnutou smlouvou o samofakturaci, dobropis jako nákupní dobropis (ručně nebo akcí **Opravit**). Typ dokladu (389, resp. 261) se doplní automaticky.
-
-U dobropisu vždy uveďte odkaz na původní samofakturační fakturu. Dodavatel musí mít u svého e-poštára aktivní příjem samofakturačních dokladů.
-
-## Příjem dokladů
-
-Přijaté doklady se stahují ze služby Flowis automaticky v nastaveném intervalu, nebo ručně akcí **Přijmout** na službě elektronických dokumentů. Najdete je v seznamu **Elektronické dokumenty** (filtr **Vstupní**).
-
-Další zpracování probíhá standardně podle nastavení služby a karty dodavatele - z elektronického dokumentu se vytvoří nákupní faktura nebo se doklad spáruje s nákupní objednávkou. Postup najdete v článku [Použití elektronických dokumentů v nákupu](https://learn.microsoft.com/cs-cz/dynamics365/business-central/finance-how-use-edocuments-purchase).
-
-- **Neznámý dodavatel** - dodavatel se hledá podle čísla dodavatele uvedeného v XML, GLN a IČ DPH (pole **DIČ**). Jen pokud XML neobsahuje IČ DPH ani GLN, hledá se podle IBAN, telefonu a nakonec názvu a adresy. IČO se při hledání nepoužívá. Pokud dodavatel neexistuje, systém jej nezaloží. Založte kartu dodavatele s IČ DPH podle faktury a na elektronickém dokumentu spusťte akci **Znovu zpracovat dokument**.
-- **Řádky bez zboží** - účet se hledá nejprve v **Mapování textu na účet** pro daného dodavatele, pak v mapování bez dodavatele a nakonec se použije výchozí účet MD z Nastavení nákupů a závazků (u dobropisů a záporných řádků účet Dal).
-- **Párování s objednávkou** - řádek zboží lze spárovat jen s množstvím, které je přijato a dosud nefakturováno. Příjemku proto zaúčtujte před párováním.
+- An advance tax document is created and sent after the advance payment is posted (with automatic VAT posting enabled). If you do not use automatic posting, post the tax document manually.
+- The final invoice with the advances deducted is sent after the sales invoice with attached advances is posted. The XML contains a reference to the advance tax documents.
+- Create the advance credit memo on the lines of the sales advance invoice using the **Post Tax Credit Memo** action.
 
 > [!NOTE]
-> Elektronicky nelze přijímat daňové doklady k přijaté platbě a samofakturační doklady. Jejich příjem kontrolujte přímo v portálu e-poštára.
+> Electronic documents do not support the **Close Advance** function; do not use it for an advance credit memo. Purchase advances and the refund of an overpaid purchase advance are not supported.
 
-## Řešení problémů
+## E-invoice issue date
 
-Při **chybě exportu** se XML nevytvořilo - příčinou je téměř vždy chybějící údaj v nastavení nebo kmenových datech (detail v Chybových zprávách a Protokolech dokladu). Při **chybě odeslání** XML vzniklo, ale služba Flowis nebo síť Peppol jej odmítla (detail v Protokolech integrace).
+The Financial Administration of the Slovak Republic requires that the issue date of an electronic invoice match the day it is sent.
 
-Zaúčtovaný doklad nestornujte. Opravte příčinu, na kartě elektronického dokumentu spusťte akci **Znovu vytvořit dokument** a poté akci **Odeslat dokument** (workflow se při opětovném vytvoření nespouští).
+- **Tax document for a received payment and credit memo for an advance** - the issue date in the XML is always the sending day. The taxable supply date and the posting date do not change.
+- **Invoices and credit memos** - governed by the **Sales Invoice Issue Date** setting (document date or sending date).
+- You can see the date actually sent on the electronic document in the **Issue Date of Sent Document** field. If it differs from the sending day, a warning is shown on the document. The warning does not block sending.
 
-Pokud z chybové zprávy není zřejmé, který údaj chybí, stáhněte XML z Protokolů dokladu a zkontrolujte jej ve validátoru Peppol (např. <https://epostak.sk/peppol-validator>).
+## Self-billing
 
-|Příznak|Řešení|
+From Business Central version 29, you can send self-billing documents. Create a self-billing invoice as a purchase invoice for a vendor with the self-billing agreement enabled, and a credit memo as a purchase credit memo (manually or using the **Correct** action). The document type (389 and 261 respectively) is filled in automatically.
+
+On a credit memo, always specify a reference to the original self-billing invoice. The vendor must have receiving of self-billing documents active with their access point provider.
+
+## Receiving documents
+
+Received documents are downloaded from the Flowis service automatically at the configured interval, or manually using the **Receive** action on the electronic document service. You can find them in the **Electronic Documents** list (filter **Incoming**).
+
+Further processing follows the standard behavior based on the service setup and the vendor card - a purchase invoice is created from the electronic document, or the document is matched to a purchase order. See the article [Use electronic documents in purchasing](https://learn.microsoft.com/en-us/dynamics365/business-central/finance-how-use-edocuments-purchase) for the procedure.
+
+- **Unknown vendor** - the vendor is searched for by the vendor number stated in the XML, the GLN, and the VAT registration number (the **VAT Registration No.** field). Only if the XML contains neither a VAT registration number nor a GLN does the search use the IBAN, phone number, and finally the name and address. The company registration number (IČO) is not used in the search. If the vendor does not exist, the system does not create it. Create a vendor card with the VAT registration number from the invoice and run the **Reprocess Document** action on the electronic document.
+- **Lines without items** - the account is looked up first in **Text-to-Account Mapping** for the given vendor, then in the mapping without a vendor, and finally the default debit account from Purchases & Payables Setup is used (for credit memos and negative lines, the credit account).
+- **Matching to an order** - an item line can be matched only to a quantity that has been received and not yet invoiced. Post the receipt before matching.
+
+> [!NOTE]
+> Tax documents for a received payment and self-billing documents cannot be received electronically. Check their receipt directly in the access point provider's portal.
+
+## Troubleshooting
+
+An **export error** means the XML was not created - the cause is almost always missing data in the setup or master data (see details in the error messages and Document Logs). With a **sending error**, the XML was created but the Flowis service or the Peppol network rejected it (see details in Integration Logs).
+
+Do not cancel the posted document. Fix the cause, run the **Recreate Document** action on the electronic document card, and then the **Send Document** action (the workflow is not triggered on re-creation).
+
+If the error message does not make clear which data is missing, download the XML from Document Logs and check it in a Peppol validator (for example <https://epostak.sk/peppol-validator>).
+
+|Symptom|Solution|
 |-|-|
-|Elektronický dokument po zaúčtování nevznikl|Zkontrolujte profil odesílání zákazníka, přepínač **Neodesílat SK eFakturu** na dokladu a filtr v Nastavení financí.|
-|Chybí kategorie daně nebo důvod osvobození|Doplňte **Kategorii daně** a **Doložku DPH** v Nastavení účtování DPH.|
-|V XML je neplatný kód měrné jednotky|Doplňte **Mezinárodní standardní kód** u měrné jednotky.|
-|Příjemce nenalezen v síti Peppol|Zkontrolujte **Daňové IČ** zákazníka (10 číslic bez prefixu SK), případně zapněte záložní doručení e-mailem.|
-|Chyba kvůli prázdným kontaktním údajům|Vyplňte e-mail, telefon a kontaktní osobu v Informacích o společnosti.|
-|Ověření připojení selže nebo vrací 403|Zkontrolujte, že ID účtu a přihlašovací údaje patří ke zvolenému prostředí (test/produkce) a k DIČ společnosti. Pak použijte **Obnovit přístupový token** a **Ověřit připojení**.|
-|422 invalid_xml po aktualizaci|Aktualizujte definice výměny dat akcí **Importovat konfiguraci**.|
-|Fronta úloh pro odeslání nebo příjem končí chybou|Úlohy musí běžet pod uživatelem s odpovídající licencí a oprávněními.|
+|The electronic document was not created after posting|Check the customer's sending profile, the **Do Not Send SK eFaktura** toggle on the document, and the filter in General Ledger Setup.|
+|Tax category or exemption reason is missing|Fill in the **Tax Category** and **VAT Clause** in VAT Posting Setup.|
+|The XML contains an invalid unit of measure code|Fill in the **International Standard Code** on the unit of measure.|
+|Recipient not found in the Peppol network|Check the customer's **Tax ID** (10 digits without the SK prefix), or enable the fallback delivery by e-mail.|
+|Error caused by empty contact details|Fill in the e-mail, phone number, and contact person in Company Information.|
+|Connection check fails or returns 403|Check that the account ID and credentials belong to the selected environment (test/production) and to the company's VAT registration number. Then use **Refresh Access Token** and **Verify Connection**.|
+|422 invalid_xml after an update|Update the data exchange definitions using the **Import Configuration** action.|
+|The sending or receiving job queue entry ends with an error|The jobs must run under a user with the appropriate license and permissions.|
 
-## Omezení
+## Limitations
 
-- Přílohy e-faktury mohou být pouze ve formátu PDF, XLSX, CSV, PNG, JPEG nebo ODS. Celková velikost XML nesmí překročit 2 MB (přílohy cca do 1,4 MB).
-- Samostatný textový řádek nelze odeslat jako řádek faktury. Textové řádky lze přenést do poznámky sousední položky (pole **Sloučit poznámky k řádkům** v Nastavení E-Postar Flowis).
-- Řádky se stejným zbožím se v XML sloučí do jednoho řádku.
-- Dávkový export není v síti Peppol podporován. Pro odložené odeslání upravte workflow tak, aby doklad pouze exportoval, a doklad pak odešlete ručně akcí **Odeslat dokument** na kartě elektronického dokumentu.
+- E-invoice attachments can only be in PDF, XLSX, CSV, PNG, JPEG, or ODS format. The total XML size must not exceed 2 MB (attachments approx. up to 1.4 MB).
+- A standalone text line cannot be sent as an invoice line. Text lines can be carried over into the note of the adjacent item line (the **Merge Line Notes** field in Flowis E-Postar Setup).
+- Lines with the same item are merged into a single line in the XML.
+- Batch export is not supported in the Peppol network. For deferred sending, modify the workflow so that it only exports the document, and then send the document manually using the **Send Document** action on the electronic document card.
 
-## Viz také
+## See also
 
-[SK eFaktura - nastavení](sk-efaktura-setup.md)  
+[SK eFaktura - setup](sk-efaktura-setup.md)  
 [SK Legislative Pack](sk-legislative-pack.md)  
-[ARICOMA Řešení](solutions.md)  
-[Elektronické dokumenty - přehled (Microsoft Learn)](https://learn.microsoft.com/cs-cz/dynamics365/business-central/finance-edocuments-overview)
+[ARICOMA Solutions](solutions.md)  
+[Electronic documents overview (Microsoft Learn)](https://learn.microsoft.com/en-us/dynamics365/business-central/finance-edocuments-overview)
