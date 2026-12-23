@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html>
+  
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <title>Spooler | Microsoft Docs </title>
+    <meta name="viewport" content="width=device-width">
+    <meta name="title" content="Spooler | Microsoft Docs ">
+    <meta name="generator" content="docfx 2.59.4.0">
+    
+    <link rel="shortcut icon" href="../favicon.ico">
+    <link rel="stylesheet" href="../styles/docfx.vendor.css">
+    <link rel="stylesheet" href="../styles/docfx.css">
+    <link rel="stylesheet" href="../styles/main.css">
+    <meta property="docfx:navrel" content="../TOC.html">
+    <meta property="docfx:tocrel" content="TOC.html">
+    
+    
+    
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+        
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+              
+              <a class="navbar-brand" href="../index.html">
+                <img id="logo" class="png" src="../logo.png" alt="">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search" autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+        
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div role="main" class="container body-content hide-when-search">
+        
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="">
+<h1 id="spooler" sourcefile="Solutions/spooler.md" sourcestartlinenumber="14">Spooler</h1>
+
+<blockquote sourcefile="Solutions/spooler.md" sourcestartlinenumber="16">
+<p sourcefile="Solutions/spooler.md" sourcestartlinenumber="16">Update 16.10.2026</p>
+</blockquote>
+<p sourcefile="Solutions/spooler.md" sourcestartlinenumber="18">Spooler is used for communication of the Microsoft Dynamics Business Central system with external systems or data sources.</p>
+<p sourcefile="Solutions/spooler.md" sourcestartlinenumber="20">It has two basic functions:</p>
+<ul sourcefile="Solutions/spooler.md" sourcestartlinenumber="22">
+<li sourcefile="Solutions/spooler.md" sourcestartlinenumber="22">Repository of unprocessed tasks and an archive of communication documents.</li>
+<li sourcefile="Solutions/spooler.md" sourcestartlinenumber="23">A tool for various types of communications and for processing incoming documents.</li>
+</ul>
+<p sourcefile="Solutions/spooler.md" sourcestartlinenumber="25">Communication can take place both from Business Central to an external system or vice versa from an external system to Business Central. The Spooler supports the following interaction methods: HTTP, E-Mail, Web Service, Spooler API, Spooler SOAP Web Service and Spooler OData Web Service. The supported methods are extended continuously.</p>
+<p sourcefile="Solutions/spooler.md" sourcestartlinenumber="27">This module has a multifaceted use - in data synchronization between systems (catalogues, system settings within holdings), in query communication with external systems (e.g. for B2B or B2C systems), for archiving and processing of automatic electronic documents (order systems, electronic deliveries, invoicing, confirmations).</p>
+<p sourcefile="Solutions/spooler.md" sourcestartlinenumber="29">In addition to the function of a general communication tool, in cooperation with the Electronic Invoicing module, it allows to provide fully paperless invoicing to customers, which is also recognized by state control authorities.</p>
+<p sourcefile="Solutions/spooler.md" sourcestartlinenumber="31">This module is built separately and does not interfere with other modules.</p>
+<div class="NOTE" sourcefile="Solutions/spooler.md" sourcestartlinenumber="33">
+<h5>Note</h5>
+<p sourcefile="Solutions/spooler.md" sourcestartlinenumber="34">The Spooler works only if it is enabled on the <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="34">Spooler Setup</strong> page (the <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="34">Enabled</strong> field). Otherwise, the functions of the buffers and agents show an error that the Spooler is not active. This applies, for example, to changing agents and tasks (including their type, interaction method and start type), starting and stopping agents, showing and exporting documents of the buffers, the <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="34">Run Task</strong>, <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="34">Expire</strong>, <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="34">Move to Archive</strong>, <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="34">Insert Task</strong> and <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="34">Export Document</strong> actions on the OUT Buffer, and inserting and archiving of entries by the Spooler. The setup is described in <a href="spooler-setup.html" sourcefile="Solutions/spooler.md" sourcestartlinenumber="34">Spooler - Setup</a>.</p>
+</div>
+<h2 id="opening-the-spooler-pages" sourcefile="Solutions/spooler.md" sourcestartlinenumber="36">Opening the Spooler pages</h2>
+<p sourcefile="Solutions/spooler.md" sourcestartlinenumber="38">The Spooler pages are available using the search (choose the <img src="media/ui-search/search_small.png" sourcefile="Solutions/spooler.md" sourcestartlinenumber="38" alt="Lightbulb that opens the Tell Me feature." title="Tell me what you want to do"> icon and enter the page name), and also from the <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="38">ARICOMA Modules</strong> role center, in the <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="38">Spooler</strong> group:</p>
+<ul sourcefile="Solutions/spooler.md" sourcestartlinenumber="40">
+<li sourcefile="Solutions/spooler.md" sourcestartlinenumber="40"><strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="40">IN Buffer</strong>, <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="40">OUT Buffer</strong> and <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="40">Spooler Monitor</strong>,</li>
+<li sourcefile="Solutions/spooler.md" sourcestartlinenumber="41"><strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="41">Setup</strong> - Spooler Setup, Spooler Agents, Spooler Tasks, Spooler Credentials, Destination Systems and Exchange Mailboxes,</li>
+<li sourcefile="Solutions/spooler.md" sourcestartlinenumber="42"><strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="42">Archive</strong> - Spooler Log Entries, Archived IN Buffer and Archived OUT Buffer.</li>
+</ul>
+<h2 id="in-buffer-and-out-buffer" sourcefile="Solutions/spooler.md" sourcestartlinenumber="44">IN Buffer and OUT Buffer</h2>
+<p sourcefile="Solutions/spooler.md" sourcestartlinenumber="46">The main part of the spooler are two tables in which individual records of communication, including files, are stored.</p>
+<p sourcefile="Solutions/spooler.md" sourcestartlinenumber="48">The interface of both tables is almost the same. Each record in the IN Buffer and OUT Buffer is identified by the <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="48">Entry No.</strong> and also has a unique <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="48">Document ID</strong> (hidden by default). The record also shows the <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="48">Process Type</strong> and <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="48">Document Type</strong>, the task that is being processed (the <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="48">Task ID</strong> field) and the agent that processes it (the <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="48">Agent ID</strong> field). The status of the record is indicated by the <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="48">Processed</strong> field. It takes the values <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="48">No</strong>, <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="48">Yes</strong>, <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="48">Expirate</strong> and <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="48">Delayed</strong>. The value <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="48">Delayed</strong> means that the entry was postponed (for example because of a rename, a commit or an error). Delayed entries are not processed automatically by any agent, but you can process them manually using <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="48">Run Task</strong> - which also helps to debug the problem.</p>
+<p sourcefile="Solutions/spooler.md" sourcestartlinenumber="50">Other fields (most of them hidden by default, you can add them using personalization):</p>
+<ul sourcefile="Solutions/spooler.md" sourcestartlinenumber="52">
+<li sourcefile="Solutions/spooler.md" sourcestartlinenumber="52"><strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="52">Source System ID</strong> - where the record comes from (in the IN Buffer it is always shown), <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="52">Destination System ID</strong> - where the record goes to, and <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="52">Response System ID</strong>.</li>
+<li sourcefile="Solutions/spooler.md" sourcestartlinenumber="53"><strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="53">Response to Document ID</strong> - the record this record is a response to.</li>
+<li sourcefile="Solutions/spooler.md" sourcestartlinenumber="54"><strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="54">No. of Errors</strong>, <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="54">Last Error Date</strong> and <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="54">Error Message</strong> - the processing errors of the record.</li>
+<li sourcefile="Solutions/spooler.md" sourcestartlinenumber="55"><strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="55">Receiving Date</strong> (IN Buffer) or <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="55">Insert Date</strong> (OUT Buffer), <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="55">Create Date</strong>, <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="55">Processing start Date</strong>, <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="55">Processing Date</strong> and <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="55">Processing Time</strong>.</li>
+<li sourcefile="Solutions/spooler.md" sourcestartlinenumber="56"><strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="56">Expire Date</strong> and <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="56">Expire ID</strong> - when and by whom the record was expired. <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="56">Insert ID</strong> - who inserted the record.</li>
+<li sourcefile="Solutions/spooler.md" sourcestartlinenumber="57"><strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="57">Non XML</strong>, <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="57">Document Size</strong>, <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="57">Source Host</strong> (IN Buffer) and <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="57">Interaction Parametr</strong> (OUT Buffer).</li>
+<li sourcefile="Solutions/spooler.md" sourcestartlinenumber="58"><strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="58">Replace Entry No.</strong> - the record that this record replaces (see <a href="#manually-insert-a-task-into-the-in-or-out-buffer" sourcefile="Solutions/spooler.md" sourcestartlinenumber="58">Manually insert a task</a>).</li>
+<li sourcefile="Solutions/spooler.md" sourcestartlinenumber="59"><strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="59">Comment</strong>.</li>
+</ul>
+<p sourcefile="Solutions/spooler.md" sourcestartlinenumber="61">If the communication is an e-mail, the buffer lines also show the <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="61">Subject</strong>, <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="61">Recipients</strong>, <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="61">CC Recipients</strong> (and <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="61">BCC Recipients</strong> in the OUT Buffer), the <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="61">File Name</strong> of the attachment and the <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="61">Attachment No.</strong>. Use <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="61">Show Attachment</strong> to open the attachment (IN Buffer).</p>
+<h3 id="searching-and-marking-records" sourcefile="Solutions/spooler.md" sourcestartlinenumber="63">Searching and marking records</h3>
+<p sourcefile="Solutions/spooler.md" sourcestartlinenumber="65">Both buffers have the <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="65">Searching</strong> section at the top of the page:</p>
+<ul sourcefile="Solutions/spooler.md" sourcestartlinenumber="67">
+<li sourcefile="Solutions/spooler.md" sourcestartlinenumber="67"><strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="67">Find Text in Document</strong> is the text that is searched for in the content of the documents. Enter the text and use the actions in the <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="67">Find</strong> group: <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="67">Find All</strong>, <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="67">Find First</strong>, <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="67">Find Previous</strong>, <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="67">Find Next</strong> and <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="67">Find Last</strong> (shortcuts F5, F1, F2, F3 and F4).</li>
+<li sourcefile="Solutions/spooler.md" sourcestartlinenumber="68"><strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="68">Maximum number of records</strong> limits the number of records that are searched.</li>
+<li sourcefile="Solutions/spooler.md" sourcestartlinenumber="69">The found records can be marked using <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="69">Mark</strong> and shown using <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="69">Marked only</strong>.</li>
+</ul>
+<h3 id="not-sending-out-buffer-entry" sourcefile="Solutions/spooler.md" sourcestartlinenumber="71">Not sending OUT Buffer entry</h3>
+<p sourcefile="Solutions/spooler.md" sourcestartlinenumber="73">When sending documents from the OUT Buffer, the OUT Agent tries to keep the sending sequence as follows:</p>
+<ul sourcefile="Solutions/spooler.md" sourcestartlinenumber="75">
+<li sourcefile="Solutions/spooler.md" sourcestartlinenumber="75">If an entry fails to be sent, no other entries heading to the same destination will be sent in that run. The destination is determined by the <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="75">Destination System ID</strong> and the <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="75">Interaction Parametr</strong> of the entry, regardless of the task. The <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="75">Interaction Parametr</strong> is taken from the OUT Buffer entry; if it is empty, the parameter from the task destination is used.</li>
+<li sourcefile="Solutions/spooler.md" sourcestartlinenumber="76">Entries that have <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="76">Dont force sending order</strong> set are not part of this calculation. The value is taken from the <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="76">Dont force sending order</strong> field of the spooler task.</li>
+</ul>
+<p sourcefile="Solutions/spooler.md" sourcestartlinenumber="78">Holding the sending sequence in a spooler has 2 basic reasons:</p>
+<ol sourcefile="Solutions/spooler.md" sourcestartlinenumber="80">
+<li sourcefile="Solutions/spooler.md" sourcestartlinenumber="80">It keeps the sequence of documents to be sent.</li>
+<li sourcefile="Solutions/spooler.md" sourcestartlinenumber="81">It saves time for the application server in case of a malfunction of the connection - if it is necessary to send a larger number of documents to one place (for example, one URL) and the connection is not working, the attempt to send may take several seconds and it is undesirable for this attempt to be repeated with each item - in extreme cases it can stop the Application Server for several hours.</li>
+</ol>
+<p sourcefile="Solutions/spooler.md" sourcestartlinenumber="83">It is a good idea to use <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="83">Dont force sending order</strong> on the task only after careful consideration, for example for sending e-mails.</p>
+<h3 id="communication-of-in-and-out-buffer" sourcefile="Solutions/spooler.md" sourcestartlinenumber="85">Communication of IN and OUT Buffer</h3>
+<p sourcefile="Solutions/spooler.md" sourcestartlinenumber="87">To view the communication tasks between the OUT Buffer and the IN Buffer, proceed as follows:</p>
+<ol sourcefile="Solutions/spooler.md" sourcestartlinenumber="89">
+<li sourcefile="Solutions/spooler.md" sourcestartlinenumber="89">Choose the <img src="media/ui-search/search_small.png" sourcefile="Solutions/spooler.md" sourcestartlinenumber="89" alt="Lightbulb that opens the Tell Me feature." title="Tell me what you want to do"> icon, enter <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="89">IN Buffer</strong> and then choose the related link.</li>
+<li sourcefile="Solutions/spooler.md" sourcestartlinenumber="90">The <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="90">IN Buffer</strong> page opens. In the <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="90">Entry</strong> group, you will find the following functions:
+<ul sourcefile="Solutions/spooler.md" sourcestartlinenumber="91">
+<li sourcefile="Solutions/spooler.md" sourcestartlinenumber="91"><strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="91">Electronic Documents Entries</strong></li>
+<li sourcefile="Solutions/spooler.md" sourcestartlinenumber="92"><strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="92">OUT Buffer - Response</strong></li>
+<li sourcefile="Solutions/spooler.md" sourcestartlinenumber="93"><strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="93">OUT Buffer - Response (incl. Archive)</strong></li>
+<li sourcefile="Solutions/spooler.md" sourcestartlinenumber="94"><strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="94">OUT Buffer - Query</strong></li>
+<li sourcefile="Solutions/spooler.md" sourcestartlinenumber="95"><strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="95">OUT Buffer - Query (incl. Archive)</strong></li>
+</ul>
+</li>
+<li sourcefile="Solutions/spooler.md" sourcestartlinenumber="96">For the OUT Buffer, the options are similar - the <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="96">Entry</strong> group contains <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="96">Electronic Documents Entries</strong>, <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="96">Additional Documents</strong>, <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="96">IN Buffer - Response</strong>, <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="96">IN Buffer - Response (incl. Archive)</strong>, <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="96">IN Buffer - Query</strong> and <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="96">IN Buffer - Query (incl. Archive)</strong>.</li>
+<li sourcefile="Solutions/spooler.md" sourcestartlinenumber="97">The displayed rows are sorted by <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="97">Entry No.</strong>. The key on the <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="97">Document ID</strong> is used for finding related entries and for tasks with an immediate response.</li>
+</ol>
+<h4 id="electronic-documents-entries" sourcefile="Solutions/spooler.md" sourcestartlinenumber="99">Electronic Documents Entries</h4>
+<p sourcefile="Solutions/spooler.md" sourcestartlinenumber="101">The <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="101">Electronic Documents Entries</strong> page shows the electronic documents (for example invoices) that are linked to the buffer entry. For each entry it shows the <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="101">Entry Type</strong>, <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="101">Buffer Entry No.</strong>, <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="101">Source Type</strong>, <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="101">Document Type</strong>, <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="101">Source No.</strong>, <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="101">Document No.</strong>, <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="101">Posting Date</strong>, <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="101">Document Date</strong>, <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="101">Registration No.</strong>, <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="101">VAT Registration No.</strong>, the address of the partner (<strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="101">Address</strong>, <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="101">Address 2</strong>, <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="101">City</strong>, <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="101">Post Code</strong>), <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="101">Amount</strong> and <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="101">Amount incl. VAT</strong>. Use <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="101">Show Document from Buffer</strong> to display the document of the selected line.</p>
+<h4 id="additional-documents" sourcefile="Solutions/spooler.md" sourcestartlinenumber="103">Additional Documents</h4>
+<p sourcefile="Solutions/spooler.md" sourcestartlinenumber="105">In the OUT Buffer, use <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="105">Additional Documents</strong> to see the additional documents (attachments) of the entry. They are additional documents to the one document (blob) of the entry and should be processed together with it, for example as multiple attachments of one e-mail. Customer-specific modifications may handle them differently. The <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="105">OUT Buffer Documents</strong> page shows the <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="105">Document Name</strong>; use <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="105">Show</strong> to display the document and <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="105">Export Document</strong> to save it.</p>
+<h3 id="export-a-communication-document" sourcefile="Solutions/spooler.md" sourcestartlinenumber="107">Export a communication document</h3>
+<p sourcefile="Solutions/spooler.md" sourcestartlinenumber="109">It is possible to export a document from the IN Buffer, OUT Buffer and their archives. To export a document, follow these steps:</p>
+<ol sourcefile="Solutions/spooler.md" sourcestartlinenumber="111">
+<li sourcefile="Solutions/spooler.md" sourcestartlinenumber="111">Choose the <img src="media/ui-search/search_small.png" sourcefile="Solutions/spooler.md" sourcestartlinenumber="111" alt="Lightbulb that opens the Tell Me feature." title="Tell me what you want to do"> icon, enter <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="111">OUT Buffer</strong> and then choose the related link.</li>
+<li sourcefile="Solutions/spooler.md" sourcestartlinenumber="112">The <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="112">OUT Buffer</strong> page opens, where you can use the <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="112">Export Document</strong> function in the <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="112">Functions</strong> group. The document is saved to a file.</li>
+</ol>
+<h3 id="functions-on-buffer-records" sourcefile="Solutions/spooler.md" sourcestartlinenumber="114">Functions on buffer records</h3>
+<p sourcefile="Solutions/spooler.md" sourcestartlinenumber="116">In the <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="116">Functions</strong> group of the <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="116">IN Buffer</strong> and <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="116">OUT Buffer</strong> pages, you will find the following functions. <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="116">Expire</strong> and <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="116">Move to Archive</strong> work with all selected records:</p>
+<ul sourcefile="Solutions/spooler.md" sourcestartlinenumber="118">
+<li sourcefile="Solutions/spooler.md" sourcestartlinenumber="118"><strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="118">Run Task</strong> (shortcut F9) runs the task manually. It is available for records with <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="118">Processed</strong> = <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="118">No</strong> or <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="118">Delayed</strong> (see <a href="#raw-record" sourcefile="Solutions/spooler.md" sourcestartlinenumber="118">Raw record</a>).</li>
+<li sourcefile="Solutions/spooler.md" sourcestartlinenumber="119"><strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="119">Expire</strong> expires the selected records after a confirmation. You can enter a comment. It is available only for records with <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="119">Processed</strong> = <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="119">No</strong>. The expired record gets <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="119">Processed</strong> = <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="119">Expirate</strong> and the date and user of the expiration are recorded.</li>
+<li sourcefile="Solutions/spooler.md" sourcestartlinenumber="120"><strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="120">Change Comment</strong> changes the comment of the record.</li>
+<li sourcefile="Solutions/spooler.md" sourcestartlinenumber="121"><strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="121">Move to Archive</strong> moves the selected records to the archive after a confirmation.</li>
+<li sourcefile="Solutions/spooler.md" sourcestartlinenumber="122"><strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="122">Insert Task</strong> inserts a new record to the buffer (see <a href="#manually-insert-a-task-into-the-in-or-out-buffer" sourcefile="Solutions/spooler.md" sourcestartlinenumber="122">Manually insert a task</a>).</li>
+<li sourcefile="Solutions/spooler.md" sourcestartlinenumber="123"><strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="123">Update Task</strong> (IN Buffer and OUT Buffer) finds the task for the selected records again according to the <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="123">Process Type</strong> and <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="123">Document Type</strong>. It is not intended for regular use. It is a tool for changing the task of entries, for example after correcting a wrong setup of the spooler tasks (the entries took wrong tasks and the correct ones must be set).</li>
+<li sourcefile="Solutions/spooler.md" sourcestartlinenumber="124"><strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="124">Export Document</strong> exports the document of the record.</li>
+</ul>
+<h3 id="raw-record" sourcefile="Solutions/spooler.md" sourcestartlinenumber="126">Raw record</h3>
+<p sourcefile="Solutions/spooler.md" sourcestartlinenumber="128">If the given record is in the state <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="128">Processed</strong> = <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="128">No</strong> (or <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="128">Delayed</strong>), it is possible to run the task manually from the form, in both the IN Buffer and the OUT Buffer.</p>
+<ol sourcefile="Solutions/spooler.md" sourcestartlinenumber="130">
+<li sourcefile="Solutions/spooler.md" sourcestartlinenumber="130">Choose the <img src="media/ui-search/search_small.png" sourcefile="Solutions/spooler.md" sourcestartlinenumber="130" alt="Lightbulb that opens the Tell Me feature." title="Tell me what you want to do"> icon, enter <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="130">IN Buffer</strong> (or <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="130">OUT Buffer</strong>) and then choose the related link.</li>
+<li sourcefile="Solutions/spooler.md" sourcestartlinenumber="131">The page opens, where you can use the <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="131">Run Task</strong> function.</li>
+</ol>
+<p sourcefile="Solutions/spooler.md" sourcestartlinenumber="133">The program then allows you to view an error due to which the task did not process. The errors of the processing are also available in the <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="133">Error Message</strong> field of the record and on the <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="133">Spooler Log Entries</strong> page (see <a href="#spooler-log" sourcefile="Solutions/spooler.md" sourcestartlinenumber="133">Spooler log</a>). If the task did not process after manual execution, there may be a problem with the application server (e.g. user rights).</p>
+<h3 id="manually-insert-a-task-into-the-in-or-out-buffer" sourcefile="Solutions/spooler.md" sourcestartlinenumber="135">Manually insert a task into the IN or OUT Buffer</h3>
+<p sourcefile="Solutions/spooler.md" sourcestartlinenumber="137">To insert a task into the IN or OUT Buffer, do the following:</p>
+<ol sourcefile="Solutions/spooler.md" sourcestartlinenumber="139">
+<li sourcefile="Solutions/spooler.md" sourcestartlinenumber="139">Choose the <img src="media/ui-search/search_small.png" sourcefile="Solutions/spooler.md" sourcestartlinenumber="139" alt="Lightbulb that opens the Tell Me feature." title="Tell me what you want to do"> icon, enter <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="139">IN Buffer</strong> (or <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="139">OUT Buffer</strong>) and then choose the related link.</li>
+<li sourcefile="Solutions/spooler.md" sourcestartlinenumber="140">The page opens, where you select the <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="140">Actions</strong> section, then <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="140">Functions</strong>, and finally the <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="140">Insert Task</strong> function.</li>
+<li sourcefile="Solutions/spooler.md" sourcestartlinenumber="141">On the <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="141">Insert In Buffer</strong> (<strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="141">Insert Out Buffer</strong>) page, fill in the following fields as needed:
+<ul sourcefile="Solutions/spooler.md" sourcestartlinenumber="142">
+<li sourcefile="Solutions/spooler.md" sourcestartlinenumber="142"><strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="142">Document</strong> where the document of the task is selected. If a spooler task is found according to the document header, the data in the form is automatically set, e.g. <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="142">Task ID</strong>, <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="142">Agent ID</strong>, <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="142">Process Type</strong>, <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="142">Document Type</strong>. If not, it must be set manually.</li>
+<li sourcefile="Solutions/spooler.md" sourcestartlinenumber="143"><strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="143">Non XML</strong> informs whether the document is not XML.</li>
+<li sourcefile="Solutions/spooler.md" sourcestartlinenumber="144"><strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="144">Replace Entry No.</strong> is the number of the record that is replaced by the new one. It is filled in automatically if you insert the task from a record with <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="144">Processed</strong> = <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="144">Expirate</strong>; in that case the <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="144">Task ID</strong>, <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="144">Priority</strong>, <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="144">Agent ID</strong>, <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="144">Process Type</strong> and <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="144">Source System ID</strong> are copied from that record.</li>
+<li sourcefile="Solutions/spooler.md" sourcestartlinenumber="145"><strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="145">Task ID</strong>, <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="145">Agent ID</strong>, <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="145">Process Type</strong> and <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="145">Document Type</strong> determine how the record will be processed.</li>
+<li sourcefile="Solutions/spooler.md" sourcestartlinenumber="146"><strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="146">Source System ID</strong> and <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="146">Destination System ID</strong> determine where the record comes from and where it goes to.</li>
+<li sourcefile="Solutions/spooler.md" sourcestartlinenumber="147">The <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="147">Priority</strong> field determines the order of processing.</li>
+<li sourcefile="Solutions/spooler.md" sourcestartlinenumber="148"><strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="148">Comment</strong> is a free text note of the record.</li>
+</ul>
+</li>
+</ol>
+<h2 id="spooler-log" sourcefile="Solutions/spooler.md" sourcestartlinenumber="150">Spooler log</h2>
+<p sourcefile="Solutions/spooler.md" sourcestartlinenumber="152">The <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="152">Spooler Log Entries</strong> page shows the history of the Spooler agents and is the main place for troubleshooting. To open it:</p>
+<ol sourcefile="Solutions/spooler.md" sourcestartlinenumber="154">
+<li sourcefile="Solutions/spooler.md" sourcestartlinenumber="154">Choose the <img src="media/ui-search/search_small.png" sourcefile="Solutions/spooler.md" sourcestartlinenumber="154" alt="Lightbulb that opens the Tell Me feature." title="Tell me what you want to do"> icon, enter <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="154">Spooler Log Entries</strong> and then choose the related link.</li>
+<li sourcefile="Solutions/spooler.md" sourcestartlinenumber="155">The page shows the entries with these fields: <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="155">Agent Type</strong>, <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="155">Agent ID</strong>, <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="155">Entry Type</strong>, <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="155">Buffer Entry No.</strong>, <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="155">Date and Time</strong>, <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="155">Error</strong>, <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="155">Description</strong>, <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="155">Error Text</strong>, <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="155">Error Code</strong>, <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="155">Server Instance ID</strong>, <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="155">Session ID</strong>, <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="155">Server Instance Name</strong>, <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="155">Server Computer Name</strong>, <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="155">User ID</strong>, <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="155">Client Type</strong> and <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="155">Client Computer Name</strong>.</li>
+<li sourcefile="Solutions/spooler.md" sourcestartlinenumber="156">The <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="156">Entry Type</strong> is one of:
+<ul sourcefile="Solutions/spooler.md" sourcestartlinenumber="157">
+<li sourcefile="Solutions/spooler.md" sourcestartlinenumber="157"><strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="157">Start</strong> - the agent was started.</li>
+<li sourcefile="Solutions/spooler.md" sourcestartlinenumber="158"><strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="158">Stop</strong> - the agent was stopped.</li>
+<li sourcefile="Solutions/spooler.md" sourcestartlinenumber="159"><strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="159">Process</strong> - a tick of the agent.</li>
+<li sourcefile="Solutions/spooler.md" sourcestartlinenumber="160"><strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="160">Pause</strong> - the agent was paused.</li>
+<li sourcefile="Solutions/spooler.md" sourcestartlinenumber="161"><strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="161">Restart</strong> - the agent was restarted.</li>
+<li sourcefile="Solutions/spooler.md" sourcestartlinenumber="162"><strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="162">Long Run Time</strong> - the processing took too long.</li>
+<li sourcefile="Solutions/spooler.md" sourcestartlinenumber="163"><strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="163">Long Waiting Time</strong> - the delay between the ticks was too long.</li>
+<li sourcefile="Solutions/spooler.md" sourcestartlinenumber="164"><strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="164">Error</strong> - a processing error.</li>
+</ul>
+</li>
+<li sourcefile="Solutions/spooler.md" sourcestartlinenumber="165">For the entries with an error, use <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="165">Show Error</strong> to display the error.</li>
+</ol>
+<p sourcefile="Solutions/spooler.md" sourcestartlinenumber="167">What is logged is determined by the <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="167">Log</strong> fields of the agents and tasks, and by the <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="167">Log Run Time Greater Than (s)</strong> and <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="167">Log Wait Time Greater Than (s)</strong> fields of the agents. The setting on the agent is applied first; if it is <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="167">By Task</strong>, the setting on the task is used instead. The log is used to monitor the Spooler run or to look for problems. See <a href="spooler-setup.html" sourcefile="Solutions/spooler.md" sourcestartlinenumber="167">Spooler - Setup</a>.</p>
+<h2 id="monitoring-the-agents" sourcefile="Solutions/spooler.md" sourcestartlinenumber="169">Monitoring the agents</h2>
+<p sourcefile="Solutions/spooler.md" sourcestartlinenumber="171">The <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="171">Spooler Monitor</strong> page shows the running Spooler agents and the Spooler Agent Starter: the server instance and session, the type, agent, company, status, first and last heartbeat, the user the agent runs under, the client type and whether the agent is scheduled. It often happens that the server instance is restarted while an agent is running and its line stays in the monitor. If there is no live session for the line, it is marked as crashed after some time. Use <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="171">Delete Crashes</strong> to remove the lines of the crashed agents. You can also start (<strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="171">Run Spooler Agent</strong>) and stop (<strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="171">Stop Spooler Agent</strong>) the agent from the page. The <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="171">Global Spooler Agents</strong> page shows the agents of all companies in one list.</p>
+<h2 id="archive---in-and-out-buffer" sourcefile="Solutions/spooler.md" sourcestartlinenumber="173">Archive - IN and OUT Buffer</h2>
+<p sourcefile="Solutions/spooler.md" sourcestartlinenumber="175">To view the IN or OUT Buffer archive items, do the following:</p>
+<ol sourcefile="Solutions/spooler.md" sourcestartlinenumber="177">
+<li sourcefile="Solutions/spooler.md" sourcestartlinenumber="177">Choose the <img src="media/ui-search/search_small.png" sourcefile="Solutions/spooler.md" sourcestartlinenumber="177" alt="Lightbulb that opens the Tell Me feature." title="Tell me what you want to do"> icon, enter <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="177">Archived IN Buffer</strong> (or <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="177">Archived OUT Buffer</strong>) and then choose the related link.</li>
+<li sourcefile="Solutions/spooler.md" sourcestartlinenumber="178">The archive pages have the same searching, marking and <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="178">Entry</strong> functions as the buffers. In the <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="178">Functions</strong> group, you can <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="178">Export Document</strong>, <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="178">Change Comment</strong> and, in the <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="178">Archived IN Buffer</strong>, <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="178">Show Attachment</strong>.</li>
+<li sourcefile="Solutions/spooler.md" sourcestartlinenumber="179">To return the selected records from the archive to the buffer, use <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="179">Move to IN Buffer</strong> (or <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="179">Move to OUT Buffer</strong>). The system asks for a confirmation first. There are no collisions of the <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="179">Entry No.</strong> - it is an auto-increment value in the buffer and it is carried over to the archive and back.</li>
+</ol>
+<p sourcefile="Solutions/spooler.md" sourcestartlinenumber="181">An entry will be moved to the archive automatically during processing if this is set in the spooler task (<strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="181">Dont Archive on Process</strong>, <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="181">Dont Archive on Expirate</strong>) or in the spooler settings (<strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="181">Archive IN Buffer on Process</strong> and <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="181">Archive IN Buffer on Expirate</strong>, <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="181">Archive OUT Buffer on Process</strong> and <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="181">Archive OUT Buffer on Expirate</strong>). The settings on the task take precedence.</p>
+<p sourcefile="Solutions/spooler.md" sourcestartlinenumber="183">Items can also be moved to the archive manually from the <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="183">IN Buffer</strong> or <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="183">OUT Buffer</strong> page using the <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="183">Move to Archive</strong> function.</p>
+<p sourcefile="Solutions/spooler.md" sourcestartlinenumber="185">Another way to get items into the archive is using the reports <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="185">Move IN Buffer to Archive</strong> and <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="185">Move OUT Buffer to Archive</strong>. In the report request page, set the <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="185">Older Than</strong> option - the report moves the entries older than the specified period.</p>
+<h2 id="permissions" sourcefile="Solutions/spooler.md" sourcestartlinenumber="187">Permissions</h2>
+<p sourcefile="Solutions/spooler.md" sourcestartlinenumber="189">To work with the Spooler (buffers, archives, logs), assign the permission set <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="189">Aricoma Spooler Usage</strong> to the user. To set up the Spooler, assign <strong sourcefile="Solutions/spooler.md" sourcestartlinenumber="189">Aricoma Spooler Setup</strong>. See <a href="spooler-setup.html" sourcefile="Solutions/spooler.md" sourcestartlinenumber="189">Spooler - Setup</a>.</p>
+<h2 id="see-also" sourcefile="Solutions/spooler.md" sourcestartlinenumber="191">See also</h2>
+<p sourcefile="Solutions/spooler.md" sourcestartlinenumber="192"><a href="spooler-setup.html" sourcefile="Solutions/spooler.md" sourcestartlinenumber="192">Spooler - Setup</a>
+<a href="productivity-pack.html" sourcefile="Solutions/spooler.md" sourcestartlinenumber="193">Productivity Pack</a><br>
+<a href="solutions.html" sourcefile="Solutions/spooler.md" sourcestartlinenumber="194">ARICOMA Solutions</a></p>
+</article>
+          </div>
+          
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <div class="contribution">
+                <ul class="nav">
+                  <li>
+                    <a href="https://github.com/ARICOMA-D365BC/AC-IB-dynamics365smb-docs/blob/master/business-central/Solutions/spooler.md/#L1" class="contribution-link">Improve this document</a>
+                  </li>
+                </ul>
+              </div>
+              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>In this article</h5>
+                <div></div>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+            
+           <span><a href="https://www.aricoma.com/docs/en-us/dynamics365/business-central/Solutions/solutions.html"><strong>ENGLISH</strong><strong>/</strong><a href="https://www.aricoma.com/docs/cs-cz/dynamics365/business-central/Solutions/solutions.html"><strong>CZECH</strong></a></a></span>
+          </div>
+        </div>
+      </footer>
+    </div>
+    
+    <script type="text/javascript" src="../styles/docfx.vendor.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+  </body>
+</html>

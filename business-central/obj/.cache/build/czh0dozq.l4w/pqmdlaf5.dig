@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html>
+  
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <title>Spooler Setup | Microsoft Docs </title>
+    <meta name="viewport" content="width=device-width">
+    <meta name="title" content="Spooler Setup | Microsoft Docs ">
+    <meta name="generator" content="docfx 2.59.4.0">
+    
+    <link rel="shortcut icon" href="../favicon.ico">
+    <link rel="stylesheet" href="../styles/docfx.vendor.css">
+    <link rel="stylesheet" href="../styles/docfx.css">
+    <link rel="stylesheet" href="../styles/main.css">
+    <meta property="docfx:navrel" content="../TOC.html">
+    <meta property="docfx:tocrel" content="TOC.html">
+    
+    
+    
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+        
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+              
+              <a class="navbar-brand" href="../index.html">
+                <img id="logo" class="png" src="../logo.png" alt="">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search" autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+        
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div role="main" class="container body-content hide-when-search">
+        
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="">
+<h1 id="spooler-setup" sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="14">Spooler Setup</h1>
+
+<blockquote sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="16">
+<p sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="16">Update 16.10.2026</p>
+</blockquote>
+<p sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="18">Spooler is used for communication of the Business Central system with external systems or data sources. This page describes how to set it up. For working with the Spooler buffers and archives, see <a href="spooler.html" sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="18">Spooler</a>.</p>
+<p sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="20">The Spooler is set up in the following order:</p>
+<ol sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="22">
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="22"><a href="#basic-spooler-settings" sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="22">Spooler Setup</a> - turn the Spooler on and set the global behavior.</li>
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="23"><a href="#credentials" sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="23">Credentials</a> - define how the Spooler authenticates against external systems (only if the target system requires it).</li>
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="24"><a href="#destination-systems" sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="24">Destination Systems</a> - define the systems the Spooler communicates with.</li>
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="25"><a href="#spooler-agents" sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="25">Spooler Agents</a> - define the agents that receive, process and send messages.</li>
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="26"><a href="#spooler-tasks" sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="26">Spooler Tasks</a> - define what is done with a message and, for outgoing tasks, where it is sent.</li>
+</ol>
+<h2 id="basic-spooler-settings" sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="28">Basic Spooler settings</h2>
+<p sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="30">To set up a spooler, follow these steps:</p>
+<ol sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="32">
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="32">Choose the <img src="media/ui-search/search_small.png" sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="32" alt="Lightbulb that opens the Tell Me feature." title="Tell me what you want to do"> icon, enter <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="32">Spooler Setup</strong> and then choose the related link.</li>
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="33">The <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="33">Spooler Setup</strong> page opens, where there are setting and information fields:
+<ul sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="34">
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="34"><strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="34">Enabled</strong> turns the Spooler functionality on. Until it is checked, agents and tasks cannot be created or changed - the system shows an error that the Spooler is not active.</li>
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="35"><strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="35">Source System</strong> identifies this system in communication. The value must be an ID from the <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="35">Destination Systems</strong> page.</li>
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="36"><strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="36">Unprocessed In Tasks</strong> and <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="36">Unprocessed Out Tasks</strong> show the number of pending tasks in the IN Buffer and OUT Buffer.</li>
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="37"><strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="37">Calculate IN Buffer Doc. Size</strong> and <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="37">Calculate OUT Buffer Doc. Size</strong> determine whether to calculate the size of documents displayed in the IN and OUT Buffers.</li>
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="38"><strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="38">Archive IN Buffer on Process</strong> and <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="38">Archive IN Buffer on Expirate</strong> determine when and if IN Buffer entries are archived.</li>
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="39"><strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="39">Archive OUT Buffer on Process</strong> and <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="39">Archive OUT Buffer on Expirate</strong> determine when and if OUT Buffer entries are archived.</li>
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="40"><strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="40">Dont Search IN Msg in Archive</strong> determines whether an incoming message is searched by its unique GUID (Document ID) in archived entries.</li>
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="41"><strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="41">Dont Search Resp. in Archive</strong> determines whether a response is searched by its unique GUID (Document ID) in archived entries.</li>
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="42"><strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="42">Maximal Entries in Buffer</strong> limits the number of entries displayed on the combined pages <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="42">IN Buffer Entries</strong> and <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="42">OUT Buffer Entries</strong>, which show the buffer together with its archive. The default is 50. The value 0 does not mean unlimited - no entries are displayed.</li>
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="43"><strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="43">Spooler Agent Starter Interval (s)</strong> is the interval in seconds in which the Agent Starter checks and starts agents. The default is 60 seconds. See <a href="#starting-agents" sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="43">Starting agents</a>.</li>
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="44"><strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="44">Spooler Agent Starter On Job Queue</strong> runs the Agent Starter from the Job Queue.</li>
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="45"><strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="45">Start Spooler Agents In All Companies</strong> makes the Agent Starter start the agents in all companies, not only in the company where it runs.</li>
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="46"><strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="46">Default E-Mail Scenario</strong> is the e-mail scenario used for sending e-mails from the Spooler. It must be filled in if you use outgoing tasks with the <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="46">E-Mail</strong> interaction method. The field is not displayed by default - add it using personalization.</li>
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="47"><strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="47">Disable Spooler Monitor</strong> turns off writing to the <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="47">Spooler Monitor Line</strong> table (the list of running agents in the Spooler Monitor). If the Spooler runs in more companies, it can reduce locking of this table.</li>
+</ul>
+</li>
+</ol>
+<p sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="49"><img src="media/spooler-setup.png" sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="49" alt="Spooleru Setup"></p>
+<ol start="3" sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="51">
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="51">You can then close the page.</li>
+</ol>
+<h2 id="starting-agents" sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="53">Starting agents</h2>
+<p sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="55">How and when an agent is started is determined by its <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="55">Start Type</strong> (see <a href="#spooler-agents" sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="55">Spooler Agents</a>). Agents that are started automatically are started by the <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="55">Spooler Agent Starter</strong>. To use it:</p>
+<ol sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="57">
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="57">On the <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="57">Spooler Setup</strong> page, check <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="57">Spooler Agent Starter On Job Queue</strong>. The system creates a Job Queue Entry for the Spooler Agent Starter codeunit that runs every day. The number of minutes between runs is calculated from <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="57">Spooler Agent Starter Interval (s)</strong> (rounded up to whole minutes, at least 1 minute).</li>
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="58">If you uncheck <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="58">Spooler Agent Starter On Job Queue</strong>, the Job Queue Entry is unscheduled and removed.</li>
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="59">On the <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="59">Agents</strong> page, set the agents that the Agent Starter should start (see <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="59">Start Type</strong> below).</li>
+</ol>
+<p sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="61">The Agent Starter starts agents in the current company, or in all companies if <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="61">Start Spooler Agents In All Companies</strong> is checked. For each running agent and Agent Starter, the <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="61">Spooler Monitor</strong> page shows a heartbeat; <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="61">Global Spooler Agents</strong> shows the agents of all companies in one list.</p>
+<h2 id="credentials" sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="63">Credentials</h2>
+<p sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="65">If the external system requires authentication, define the credentials once on the <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="65">Spooler Credentials</strong> page and then refer to them by their code. The Spooler adds the authorization to the outgoing HTTP request (the <code sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="65">Authorization</code> header).</p>
+<h3 id="spooler-credentials" sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="67">Spooler Credentials</h3>
+<ol sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="69">
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="69">Choose the <img src="media/ui-search/search_small.png" sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="69" alt="Lightbulb that opens the Tell Me feature." title="Tell me what you want to do"> icon, enter <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="69">Spooler Credentials</strong> and then choose the related link.</li>
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="70">Create a line and fill in the following fields:
+<ul sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="71">
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="71"><strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="71">Code</strong> identifies the credentials. You use this code in other settings (see below).</li>
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="72"><strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="72">Type</strong> determines the authentication method. The fields that are not used by the selected type are disabled.</li>
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="73"><strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="73">Description</strong> is a free text description.</li>
+</ul>
+</li>
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="74">Fill in the fields according to the selected <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="74">Type</strong>:</li>
+</ol>
+<table sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="76">
+<thead>
+<tr sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="76">
+<th sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="76">Type</th>
+<th sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="76">Fields</th>
+<th sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="76">How the Spooler authenticates</th>
+</tr>
+</thead>
+<tbody>
+<tr sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="78">
+<td sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="78"><strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="78">Basic</strong></td>
+<td sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="78"><strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="78">User Name</strong>, <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="78">Password</strong></td>
+<td sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="78">HTTP Basic authentication (user name and password).</td>
+</tr>
+<tr sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="79">
+<td sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="79"><strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="79">AAD OAuth2</strong></td>
+<td sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="79"><strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="79">Application/Client ID</strong>, <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="79">Client Secret</strong>, <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="79">Authorization URL</strong>, <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="79">Redirect URL</strong>, <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="79">Scope</strong></td>
+<td sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="79">OAuth 2.0 with the application registered in Microsoft Entra ID (Azure AD). The Spooler sends the access token as a Bearer token.</td>
+</tr>
+<tr sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="80">
+<td sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="80"><strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="80">OAuth2 Application</strong></td>
+<td sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="80"><strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="80">OAuth 2.0 Application</strong></td>
+<td sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="80">OAuth 2.0 with an application defined on the <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="80">Spooler OAuth 2.0 Applications</strong> page (see below). The Spooler sends the access token as a Bearer token.</td>
+</tr>
+</tbody>
+</table>
+<ul sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="82">
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="82">The <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="82">Client Secret</strong> is stored securely and displayed masked.</li>
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="83">The <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="83">Authorization URL</strong> must use HTTPS.</li>
+</ul>
+<ol sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="85">
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="85"><p sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="85">For the OAuth 2.0 types, acquire the access token using the actions on the page:</p>
+<ul sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="86">
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="86"><strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="86">Sign In</strong> opens the authorization page where you select the account and acquires the access token (type <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="86">AAD OAuth2</strong>).</li>
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="87"><strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="87">Log In</strong> opens the authorization page with a login prompt and acquires the access token (type <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="87">AAD OAuth2</strong>).</li>
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="88"><strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="88">Get Access Token</strong> gets a new access token (types <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="88">AAD OAuth2</strong> and <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="88">OAuth2 Application</strong>).</li>
+</ul>
+<p sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="90">After the token has been acquired, the system shows a confirmation message.</p>
+</li>
+</ol>
+<p sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="92">The credentials are used in these places:</p>
+<ul sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="94">
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="94">In the <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="94">Interaction Parametr</strong> of outgoing tasks with the <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="94">Spooler API</strong>, <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="94">Spooler OData WS</strong> and <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="94">Spooler SOAP WS</strong> interaction methods - as the second value of the parameter (<code sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="94">URL,Credential</code>). The credentials are optional; if they are not specified, the request is sent without authorization. See <a href="#interaction-parameters" sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="94">Interaction parameters</a>.</li>
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="95">In the settings of Exchange mailboxes for receiving e-mails (only the types <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="95">AAD OAuth2</strong> and <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="95">OAuth2 Application</strong> are allowed there).</li>
+</ul>
+<h3 id="spooler-oauth-20-applications" sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="97">Spooler OAuth 2.0 Applications</h3>
+<p sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="99">Use the OAuth 2.0 applications if the authorization should not be tied to a single registered application stored directly in the credentials, or if more users authorize against the same application.</p>
+<ol sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="101">
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="101">Choose the <img src="media/ui-search/search_small.png" sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="101" alt="Lightbulb that opens the Tell Me feature." title="Tell me what you want to do"> icon, enter <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="101">Spooler OAuth 2.0 Applications</strong> and then choose the related link. The list shows the <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="101">Code</strong>, <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="101">Description</strong> and the number of <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="101">User Connections</strong>.</li>
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="102">Open or create an application. The <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="102">Spooler OAuth 2.0 Application</strong> card has these fields:
+<ul sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="103">
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="103"><strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="103">General</strong>: <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="103">Code</strong>, <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="103">Description</strong>, <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="103">Application / Client ID</strong>, <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="103">Client Secret</strong>, <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="103">User Connections</strong> (the number of users authorized for the application), <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="103">Grant Type</strong>, <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="103">No UI Grant Type</strong> (the grant type used when no user interface is available), <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="103">Redirect URL</strong> and <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="103">Scope</strong>.</li>
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="104"><strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="104">Password Credentials</strong>: <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="104">User Name</strong> and <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="104">Password</strong>, if the selected grant type requires them.</li>
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="105"><strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="105">Endpoints</strong>: <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="105">Authorization URL</strong>, <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="105">Access Token URL</strong> and <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="105">Auth. URL Parameters</strong>.</li>
+</ul>
+</li>
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="106">Use <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="106">Request Access Token</strong> to open the authorization page of the service and acquire the token. Use <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="106">Refresh Access Token</strong> to refresh the access and refresh tokens.</li>
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="107">The <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="107">Spooler OAuth 2.0 Application Users</strong> page shows the users that authorized the application: <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="107">User ID</strong>, <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="107">User Interface</strong>, <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="107">Status</strong> and <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="107">Authorization Time</strong>.</li>
+</ol>
+<p sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="109">After that, create a line on the <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="109">Spooler Credentials</strong> page with the type <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="109">OAuth2 Application</strong> and select the application in the <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="109">OAuth 2.0 Application</strong> field.</p>
+<h2 id="destination-systems" sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="111">Destination Systems</h2>
+<p sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="113">Destination systems define the systems the Spooler communicates with.</p>
+<ol sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="115">
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="115"><p sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="115">Choose the <img src="media/ui-search/search_small.png" sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="115" alt="Lightbulb that opens the Tell Me feature." title="Tell me what you want to do"> icon, enter <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="115">Destination Systems</strong> and then choose the related link.</p>
+</li>
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="116"><p sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="116">Create a line and fill in the following fields:</p>
+<ul sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="117">
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="117"><strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="117">ID</strong> and <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="117">Description</strong> identify the destination system.</li>
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="118"><strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="118">Database Name</strong> and <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="118">Company Name</strong> specify the database and company of the target system, if they are relevant for the communication. (The <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="118">Server Name</strong> field is hidden by default.)</li>
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="119"><strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="119">Default Interaction Parametr</strong> is the parameter that is copied to the tasks when you select this destination system in the task destinations. See <a href="#interaction-parameters" sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="119">Interaction parameters</a>.</li>
+</ul>
+<div class="NOTE" sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="121">
+<h5>Note</h5>
+<p sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="122">The credentials for sending are taken from the interaction parameter (see <a href="#interaction-parameters" sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="122">Interaction parameters</a>). Enter the credential code into the <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="122">Default Interaction Parametr</strong> as the second value (<code sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="122">URL,Credential</code>).</p>
+</div>
+</li>
+</ol>
+<h2 id="spooler-agents" sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="124">Spooler Agents</h2>
+<p sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="126">To set up spooler agents, follow these steps:</p>
+<ol sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="128">
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="128"><p sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="128">Choose the <img src="media/ui-search/search_small.png" sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="128" alt="Lightbulb that opens the Tell Me feature." title="Tell me what you want to do"> icon, enter <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="128">Agents</strong> and then choose the related link.
+The <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="129">Spooler Agents</strong> page opens, where you fill in the following fields:</p>
+<ul sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="130">
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="130"><p sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="130">The <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="130">Agent ID</strong> and <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="130">Description</strong> fields are used to differentiate between agents.</p>
+</li>
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="131"><p sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="131"><strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="131">Type</strong> distinguishes agents:</p>
+<ul sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="132">
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="132"><strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="132">In</strong> - used for incoming communications. It receives messages from the surroundings and stores them in the IN Buffer.</li>
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="133"><strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="133">Out</strong> - passes through the OUT Buffer and sends messages to the surroundings.</li>
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="134"><strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="134">Processing</strong> - passes through tasks in the IN Buffer, processes them and stores the results in the OUT Buffer.</li>
+</ul>
+<p sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="136">When you change the type, the interaction method, the interaction parameter, the default task and the error switching are cleared.</p>
+</li>
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="137"><p sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="137"><strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="137">Interaction Method</strong> is filled in only for <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="137">In</strong> agents. See the list below. The <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="137">CU Spooler Agent</strong> (<strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="137">Agent Codeunit ID</strong>) is filled in automatically according to the method, but it can be overridden with another codeunit.</p>
+</li>
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="138"><p sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="138"><strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="138">Interaction Parametr</strong> is the communication parameter of the selected interaction method (see the list below).</p>
+</li>
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="139"><p sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="139"><strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="139">Interaction Interval (s)</strong> is used for agents that activate themselves. It specifies the time interval in which the agent activates and performs its activity.</p>
+</li>
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="140"><p sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="140"><strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="140">Additional Iteraction Params</strong> shows the number of additional interaction parameters. Some agents may have multiple parameters, for example an HTTP agent can collect data from multiple addresses. You can set the additional parameters using the <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="140">Additional Interaction Parameters</strong> action. For each additional parameter, you can set its own <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="140">Default Task ID</strong> and <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="140">Default Source System ID</strong>.</p>
+</li>
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="141"><p sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="141"><strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="141">Default Task ID</strong> is used for <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="141">In</strong> agents. If the Spooler task is not found by the XML header, the default task is used.</p>
+</li>
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="142"><p sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="142"><strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="142">Default Source System ID</strong> is the source system that is used for incoming messages if it is not determined from the message.</p>
+</li>
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="143"><p sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="143"><strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="143">Auto Expirate Handling</strong> specifies what happens when an entry is not processed after the number of attempts set in <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="143">Expirate After</strong> on the task. The value <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="143">Alternate Task</strong> changes the task of the entry to the <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="143">Next Task ID</strong> of the current task (see <a href="#spooler-tasks" sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="143">Spooler Tasks</a>).</p>
+</li>
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="144"><p sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="144"><strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="144">Switch Agent After Number of Errors</strong> is only for <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="144">Out</strong> and <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="144">Processing</strong> agents. If the agent fails to process the task (for example 5 times), the ID of the agent that will try to process the task next can be set in the <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="144">Switch to Spooler Agent ID</strong> field. The agent must be of the same type.</p>
+</li>
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="145"><p sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="145"><strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="145">Log</strong> specifies whether and how the agent is logged to the application log. Values are <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="145">Never</strong>, <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="145">By Task</strong> and <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="145">Always</strong>.</p>
+</li>
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="146"><p sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="146"><strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="146">Reply Only to XMLs</strong> specifies whether the agent replies only to XML messages.</p>
+</li>
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="147"><p sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="147"><strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="147">Process Max Entries in One Run</strong> limits the number of entries that the agent processes in one run.</p>
+</li>
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="148"><p sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="148"><strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="148">Log Run Time Greater Than (s)</strong> and <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="148">Log Wait Time Greater Than (s)</strong> write an entry to the log if the agent runs, or waits, longer than the specified number of seconds.</p>
+</li>
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="149"><p sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="149"><strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="149">Debug Mode</strong> turns on the debug mode of the agent.</p>
+</li>
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="150"><p sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="150"><strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="150">Start Type</strong> determines how the agent is started:</p>
+<ul sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="151">
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="151"><strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="151">Manually</strong> - the agent is started only manually. Suitable for testing and debugging.</li>
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="152"><strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="152">NAS</strong> - the agent is started from the NAS service. Available only in on-premises environments, for example for the IN TCP Agent.</li>
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="153"><strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="153">Task Scheduler Manually</strong> - the agent runs in the Task Scheduler under the user who started the agent. The <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="153">Scheduled</strong> and <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="153">Next Run Time</strong> fields show the status of the scheduling.</li>
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="154"><strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="154">Task Scheduler Spooler Agent Starter</strong> - the agent runs in the Task Scheduler under the user under which the <a href="#starting-agents" sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="154">Agent Starter</a> runs.</li>
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="155"><strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="155">Background Manually</strong> - the agent runs in a background session under the user who started the agent. The processing codeunit must be adapted for it (older type of agent).</li>
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="156"><strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="156">Background Spooler Agent Starter</strong> - the agent runs in a background session under the user under which the Agent Starter runs. The processing codeunit must be adapted for it (older type of agent).</li>
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="157"><strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="157">Web Service</strong> - the agent is a web service (IN Agent).</li>
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="158"><strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="158">API</strong> - the agent is a REST API web service.</li>
+</ul>
+<p sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="160">The value <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="160">Web Service</strong> and <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="160">API</strong> is set automatically for the agents with the corresponding interaction method.</p>
+<p sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="162">For the agents that run in the Task Scheduler:</p>
+<ul sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="163">
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="163"><strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="163">Task Scheduler Calendar</strong> is used when the next run of the agent is planned. The calendar can skip some times or days, so the agent runs, for example, only during working hours.</li>
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="164"><strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="164">Task Scheduler Timeout</strong> sets the timeout of the scheduled item (it is used in the system function <code sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="164">TaskScheduler.CreateTask</code>). If it is not set on the agent, the default of 1 hour is used.</li>
+</ul>
+<p sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="166">The check boxes <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="166">Task Scheduler</strong>, <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="166">Run In Background</strong> and <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="166">Start By Spooler Agent Starter</strong> (hidden by default) are kept for backward compatibility and for migration from older systems. They are set by the <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="166">Start Type</strong> and the other way round; the <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="166">Start Type</strong> is what the code follows.</p>
+</li>
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="167"><p sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="167">The fields <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="167">Status</strong>, <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="167">Start Time</strong>, <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="167">Last Heartbeat</strong>, <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="167">Session ID</strong>, <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="167">Server Instance ID</strong>, <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="167">Running as User ID</strong>, <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="167">Client Type</strong> and <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="167">User Session Started</strong> show the current state of the agent and cannot be edited.</p>
+</li>
+</ul>
+<p sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="169">For <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="169">In</strong> agents, the <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="169">Interaction Method</strong> is one of:</p>
+<table sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="171">
+<thead>
+<tr sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="171">
+<th sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="171">Interaction Method</th>
+<th sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="171">Interaction Parametr</th>
+<th sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="171">Agent codeunit</th>
+</tr>
+</thead>
+<tbody>
+<tr sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="173">
+<td sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="173"><strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="173">HTTP</strong></td>
+<td sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="173">The URL the agent reads messages from.</td>
+<td sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="173">INAgent-HTTP</td>
+</tr>
+<tr sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="174">
+<td sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="174"><strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="174">E-Mail</strong></td>
+<td sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="174">The code of the Exchange mailbox (see <a href="exchange-shared-mailboxes-setup.html" sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="174">Exchange shared mailboxes - Setup</a>).</td>
+<td sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="174">INAgentExchangeMailbox</td>
+</tr>
+<tr sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="175">
+<td sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="175"><strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="175">Spooler API</strong></td>
+<td sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="175">Not used. The external system calls the Spooler API (the page <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="175">inSpoolerAgentAPI</strong>).</td>
+<td sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="175">Not needed</td>
+</tr>
+<tr sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="176">
+<td sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="176"><strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="176">Spooler SOAP WS</strong></td>
+<td sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="176">Not used. The external system calls the Spooler SOAP web service.</td>
+<td sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="176">SpoolerWebService</td>
+</tr>
+<tr sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="177">
+<td sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="177"><strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="177">Spooler OData WS</strong></td>
+<td sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="177">Not used. The external system calls the Spooler OData web service.</td>
+<td sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="177">SpoolerWebService</td>
+</tr>
+<tr sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="178">
+<td sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="178"><strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="178">Web Service</strong></td>
+<td sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="178">Not used by the default agents.</td>
+<td sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="178">None is set.</td>
+</tr>
+</tbody>
+</table>
+<p sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="180">The agents with the <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="180">Spooler API</strong>, <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="180">Spooler SOAP WS</strong> and <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="180">Spooler OData WS</strong> methods are passive - they do not start themselves, they wait for the call from the external system. The <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="180">Web Service URL</strong> field on the <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="180">Spooler Agents</strong> page shows the address that the external system calls. The interaction parameter is not used by the default agents, but it can be used by agents developed for a specific customer.</p>
+<p sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="182">The <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="182">Web Service</strong> method is used, for example, for debugging or for verifying that an agent works. The operator must know exactly what they are doing. For agents started by the Task Scheduler, it means that the agent runs once in the user session.</p>
+</li>
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="184"><p sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="184">After filling in the fields, the page can be closed.</p>
+</li>
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="185"><p sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="185">If a user needs to run the agent manually, they can do so in the <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="185">Functions</strong> group:</p>
+<ul sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="186">
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="186"><strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="186">Run Spooler Agent</strong> starts the agent according to its start type.</li>
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="187"><strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="187">Run Spooler Agent Here</strong> runs the agent in the current session, after a confirmation.</li>
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="188"><strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="188">Stop Spooler Agent</strong> stops the agent.</li>
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="189"><strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="189">Show Last Error</strong> shows the error message of the last run.</li>
+</ul>
+</li>
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="190"><p sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="190">The <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="190">Tasks</strong> action opens the spooler tasks of the selected agent.</p>
+</li>
+</ol>
+<h2 id="spooler-tasks" sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="192">Spooler Tasks</h2>
+<ol sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="194">
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="194">Choose the <img src="media/ui-search/search_small.png" sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="194" alt="Lightbulb that opens the Tell Me feature." title="Tell me what you want to do"> icon, enter <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="194">Spooler Tasks</strong> and then choose the related link.</li>
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="195">On the <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="195">Spooler Tasks</strong> page, you can create a row for a new task that contains the following fields:</li>
+</ol>
+<ul sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="197">
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="197">The <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="197">Task ID</strong> field indicates the spooler task.</li>
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="198">The <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="198">Type</strong> field determines whether the task is for the IN Buffer (<strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="198">In</strong>) or the OUT Buffer (<strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="198">Out</strong>). When you change the type, the interaction method is cleared.</li>
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="199">The <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="199">Interaction Method</strong> field is used only for <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="199">Out</strong> tasks. For the methods <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="199">E-Mail</strong>, <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="199">Spooler SOAP WS</strong>, <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="199">Spooler OData WS</strong> and <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="199">Spooler API</strong>, the <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="199">Processing Codeunit ID</strong> is filled in automatically.</li>
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="200"><strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="200">Description</strong> is used to describe the task.</li>
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="201">The <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="201">Default Priority</strong> field indicates the order in which tasks are processed.</li>
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="202">The <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="202">Agent ID</strong> field determines which agent will handle the spooler task. For <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="202">In</strong> tasks it will be a <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="202">Processing</strong> agent and for <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="202">Out</strong> tasks an <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="202">Out</strong> agent.</li>
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="203">The <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="203">Processing Codeunit ID</strong> field indicates which codeunit the agent runs over the buffer entry.</li>
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="204">The <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="204">Process Type</strong> and <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="204">Document Type</strong> fields recognize the task. They are used to find the task according to the header of the XML document in the buffer.</li>
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="205">The <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="205">Default Destination System</strong> field can be filled in only for <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="205">Out</strong> tasks if the destination system is not specified directly in the XML document header.</li>
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="206">The <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="206">Last Document No.</strong> field is used by the system internally, is not set manually and is used only for <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="206">Out</strong> tasks.</li>
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="207"><strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="207">Next Task ID</strong> is used together with <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="207">Auto Expirate Handling</strong> = <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="207">Alternate Task</strong> on the agent. If an entry in the IN or OUT Buffer cannot be processed, after the number of attempts set in <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="207">Expirate After</strong> the task of the entry is changed to the <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="207">Next Task ID</strong>. If <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="207">Next Task ID</strong> is empty, the entry expires. It is useful, for example, when something arrives in the IN Buffer but it cannot be determined which task it belongs to - a chain of tasks can be defined that try to process it one after another.</li>
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="208">In the <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="208">Expirate After</strong> field, the number of unsuccessful attempts after which the entry expires (or is passed to the <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="208">Next Task ID</strong>) is entered.</li>
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="209">The <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="209">Log</strong> field determines whether and how the task is written to the application log. Values are <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="209">Never</strong>, <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="209">Always</strong> and <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="209">Errors Only</strong>. <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="209">Maximum Error Logs</strong> limits the number of the error log entries.</li>
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="210">The <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="210">Answer Type</strong> field is used only by <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="210">In</strong> tasks:
+<ul sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="211">
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="211"><strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="211">Confirmation</strong> - the task is inserted into the IN Buffer.</li>
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="212"><strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="212">Result</strong> - the task is inserted into the IN Buffer and processing starts immediately.</li>
+</ul>
+</li>
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="213">Use the <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="213">Wait After Number of Errors</strong> and <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="213">Wait After Error</strong> fields to specify after how many errors the Spooler waits and for how long before it tries to process the entry again.</li>
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="214"><strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="214">On Insert Codeunit ID</strong> allows you to run a codeunit when an entry is inserted into the buffer.</li>
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="215"><strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="215">Dont force sending order</strong> - if this field is checked, the task entries do not participate in the calculation that enforces the sending sequence. Check it only for tasks where enforcing the sequence is explicitly undesirable, for example for sending documents by e-mail (it does not have to be true that if one document is not sent, for example because of its size, the sending of the others must stop).</li>
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="216">The <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="216">XML Encoding</strong> field specifies how the XML document is encoded (<strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="216">UTF-8</strong>, <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="216">UTF-16</strong> or <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="216">Windows-1250</strong>).</li>
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="217">The <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="217">Dont Archive on Process</strong> and <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="217">Dont Archive on Expirate</strong> fields (hidden by default) determine when and whether the buffer entries are archived. These fields have a higher priority than the fields in the spooler setup.</li>
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="218">Use the <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="218">Dont Search IN Msg in Archive</strong>, <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="218">Dont Search Resp. in Archive</strong>, <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="218">Dont Search IN Msg</strong> and <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="218">Dont Search Resp</strong> fields to secure communications. See the description of the spooler setup.</li>
+</ul>
+<h3 id="task-destinations" sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="220">Task destinations</h3>
+<p sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="222">The destinations of the task are available on the <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="222">Spooler Tasks</strong> page in the <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="222">Task</strong> group, using the <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="222">Destination Systems</strong> action. This applies only to <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="222">Out</strong> tasks. The <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="222">Spooler Task Destinations</strong> page opens, where you specify with whom the task communicates and with what parameter:</p>
+<ul sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="224">
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="224"><strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="224">Destination System ID</strong> is the ID of the destination system from the <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="224">Destination Systems</strong> page. When you select it, the <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="224">Default Interaction Parametr</strong> of the destination system is copied to the line.</li>
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="225"><strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="225">Interaction Parametr</strong> is the parameter of the communication. You can change it for the task. See <a href="#interaction-parameters" sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="225">Interaction parameters</a>.</li>
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="226"><strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="226">Agent ID</strong> is the agent that sends the messages to this destination, if it differs from the agent set on the task. It is used when one task sends to many destination systems (for example to 40 different ones): each destination system, or a group of destination systems, can be served by a separate agent, which increases the throughput of the Spooler. It is used in installations with a very high Spooler traffic.</li>
+</ul>
+<h4 id="interaction-parameters" sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="228">Interaction parameters</h4>
+<p sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="230">The format of the parameter depends on the interaction method of the task:</p>
+<table sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="232">
+<thead>
+<tr sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="232">
+<th sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="232">Interaction Method</th>
+<th sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="232">Interaction Parametr</th>
+</tr>
+</thead>
+<tbody>
+<tr sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="234">
+<td sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="234"><strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="234">Spooler API</strong></td>
+<td sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="234"><code sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="234">URL,Credential</code></td>
+</tr>
+<tr sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="235">
+<td sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="235"><strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="235">Spooler OData WS</strong></td>
+<td sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="235"><code sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="235">URL,Credential</code></td>
+</tr>
+<tr sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="236">
+<td sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="236"><strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="236">Spooler SOAP WS</strong></td>
+<td sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="236"><code sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="236">URL,Credential</code></td>
+</tr>
+<tr sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="237">
+<td sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="237"><strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="237">E-Mail</strong></td>
+<td sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="237">The e-mail address of the recipient.</td>
+</tr>
+</tbody>
+</table>
+<ul sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="239">
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="239"><strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="239">URL</strong> is the address of the target service and it is mandatory.</li>
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="240"><strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="240">Credential</strong> is the <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="240">Code</strong> of the credentials from the <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="240">Spooler Credentials</strong> page and it is optional. Without it, the request is sent without authorization.</li>
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="241">For the <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="241">E-Mail</strong> method, the e-mail is sent using the <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="241">Default E-Mail Scenario</strong> from the <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="241">Spooler Setup</strong>. The default processing codeunit of the task (<code sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="241">SendOUT-E-Mail</code>) accepts one e-mail address. If you need more recipients, set the <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="241">Processing Codeunit ID</strong> of the task manually to the codeunit <code sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="241">SendOUT-E-MailWithBody</code>, which accepts several addresses separated by a semicolon. It is not assigned automatically.</li>
+</ul>
+<p sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="243">Example of a parameter of a task that sends to the Spooler API of another Business Central environment using OAuth 2.0 credentials with the code <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="243">API-CLIENT</strong> (see <a href="#url-of-the-receiving-spooler-agent" sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="243">URL of the receiving Spooler agent</a>):</p>
+<pre><code sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="245">https://api.businesscentral.dynamics.com/v2.0/&lt;tenant&gt;/&lt;environment&gt;/api/ac/spooler/v2.0/companies(&lt;company id&gt;)/agents(&lt;agent id&gt;)/Microsoft.NAV.sendMessageBase64WithFileName,API-CLIENT
+</code></pre>
+<p sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="249">When inserting a task into the OUT Buffer, it is possible to override the interaction parameter for a specific entry - if the parameter is filled in on the OUT Buffer entry, it is used instead of the parameter on the task destination. For e-mails, it is also possible to fill in the <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="249">OUT Buffer Document</strong> table to send multiple attachments in one e-mail from one OUT Buffer entry.</p>
+<h4 id="url-of-the-receiving-spooler-agent" sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="251">URL of the receiving Spooler agent</h4>
+<p sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="253">The methods <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="253">Spooler API</strong>, <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="253">Spooler OData WS</strong> and <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="253">Spooler SOAP WS</strong> send the message to a Business Central that has a Spooler <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="253">In</strong> agent with the same interaction method. The <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="253">URL</strong> in the interaction parameter is the address of this receiving agent.</p>
+<p sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="255">The easiest way to get the address is to copy it from the receiving system: open the <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="255">Spooler Agents</strong> page there, select the <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="255">In</strong> agent and copy the value of the <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="255">Web Service URL</strong> field. The address is generated for the current company and agent, so it already contains the correct company and agent. The address has the following format:</p>
+<table sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="257">
+<thead>
+<tr sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="257">
+<th sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="257">Interaction Method</th>
+<th sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="257">Address</th>
+</tr>
+</thead>
+<tbody>
+<tr sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="259">
+<td sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="259"><strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="259">Spooler API</strong></td>
+<td sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="259"><code sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="259">&lt;API base URL&gt;/ac/spooler/v2.0/companies(&lt;company id&gt;)/agents(&lt;agent id&gt;)/Microsoft.NAV.sendMessageBase64WithFileName</code></td>
+</tr>
+<tr sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="260">
+<td sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="260"><strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="260">Spooler OData WS</strong></td>
+<td sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="260"><code sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="260">&lt;OData base URL&gt;/spooler_SendMessageBase64WithFileName?company=&lt;company id&gt;</code></td>
+</tr>
+<tr sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="261">
+<td sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="261"><strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="261">Spooler SOAP WS</strong></td>
+<td sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="261">The SOAP address of the web service <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="261">spooler</strong>.</td>
+</tr>
+</tbody>
+</table>
+<p sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="263"><code sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="263">&lt;company id&gt;</code> is the system ID of the company in the receiving system and <code sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="263">&lt;agent id&gt;</code> is the system ID of the agent (GUID in lower case, without braces).</p>
+<div class="NOTE" sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="265">
+<h5>Note</h5>
+<p sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="266"><strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="266">Business Central online.</strong> The API base URL has the format <code sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="266">https://api.businesscentral.dynamics.com/v2.0/&lt;tenant&gt;/&lt;environment&gt;/api</code>, where <code sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="266">&lt;tenant&gt;</code> is the ID (or domain name) of the tenant and <code sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="266">&lt;environment&gt;</code> is the name of the environment of the <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="266">receiving</strong> system. Take it from the <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="266">Web Service URL</strong> field of the receiving agent.</p>
+<ul sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="268">
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="268">Online Business Central does not accept Basic authentication with a user name and password. Use credentials with the type <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="268">AAD OAuth2</strong> or <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="268">OAuth2 Application</strong> (see <a href="#credentials" sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="268">Credentials</a>). The application must be registered in the tenant of the receiving system and authorized in Business Central (page <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="268">Microsoft Entra Applications</strong>) with the permission set <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="268">Aricoma Spooler Usage</strong>. As the <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="268">Scope</strong> use <code sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="268">https://api.businesscentral.dynamics.com/.default</code>.</li>
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="269">In the <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="269">sending</strong> system, the extension must be allowed to send HTTP requests (<strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="269">Extension Management</strong> &gt; the extension &gt; <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="269">Configure</strong> &gt; <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="269">Allow HttpClient Requests</strong>). Otherwise the sending fails with the error <em sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="269">HTTP communication is blocked</em>.</li>
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="270">For <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="270">Spooler OData WS</strong> and <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="270">Spooler SOAP WS</strong>, the codeunit <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="270">Spooler Web Service</strong> (52068356) must be published manually in the receiving system on the <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="270">Web Services</strong> page with the service name <code sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="270">spooler</code>. The <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="270">Spooler API</strong> needs no publishing - the API page (52068376) is published automatically.</li>
+</ul>
+</div>
+<div class="NOTE" sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="272">
+<h5>Note</h5>
+<p sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="273"><strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="273">Business Central on-premises.</strong> The address consists of the server, the port and the name of the server instance, for example <code sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="273">https://&lt;server&gt;:&lt;port&gt;/&lt;instance&gt;/api/ac/spooler/v2.0/companies(&lt;company id&gt;)/agents(&lt;agent id&gt;)/Microsoft.NAV.sendMessageBase64WithFileName</code>. The server and port are taken from the configuration of the server instance (the API and OData services must be enabled).</p>
+<ul sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="275">
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="275">If the server is reached under another address than the one the server knows (for example through a reverse proxy or a public name), replace the server part of the copied address with the address that is reachable from the <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="275">sending</strong> system. The sending system must be able to reach the address (firewall) and must trust its HTTPS certificate.</li>
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="276">Use credentials of the type <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="276">Basic</strong> (a user of the receiving system with the permission set <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="276">Aricoma Spooler Usage</strong> and its password or web service access key, according to the authentication of the server instance), or <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="276">AAD OAuth2</strong> / <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="276">OAuth2 Application</strong> if the server instance uses Microsoft Entra ID authentication.</li>
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="277">For <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="277">Spooler OData WS</strong> and <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="277">Spooler SOAP WS</strong>, the codeunit <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="277">Spooler Web Service</strong> (52068356) must be published manually on the <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="277">Web Services</strong> page with the service name <code sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="277">spooler</code>. The <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="277">Spooler API</strong> is published automatically. The SOAP address then has the format <code sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="277">https://&lt;server&gt;:&lt;soap port&gt;/&lt;instance&gt;/WS/&lt;company name&gt;/Codeunit/spooler</code>.</li>
+</ul>
+</div>
+<ol start="3" sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="279">
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="279">After filling in the fields, the page can be closed.</li>
+</ol>
+<h2 id="permissions" sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="281">Permissions</h2>
+<p sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="283">The Spooler contains two permission sets:</p>
+<ul sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="285">
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="285"><strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="285">Aricoma Spooler Setup</strong> (<code sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="285">SPOOLER_SETUP_ach</code>) - for the users who set up the Spooler. It allows changing the setup, agents, tasks, destination systems, credentials and OAuth 2.0 applications. It includes <strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="285">Aricoma Spooler Usage</strong>.</li>
+<li sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="286"><strong sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="286">Aricoma Spooler Usage</strong> (<code sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="286">SPOOLER_USAGE_ach</code>) - for the users who work with the Spooler. It allows reading the setup and working with the buffers and archives.</li>
+</ul>
+<h2 id="see-also" sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="288">See also</h2>
+<p sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="289"><a href="spooler.html" sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="289">Spooler</a>
+<a href="productivity-pack.html" sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="290">Productivity Pack</a><br>
+<a href="solutions.html" sourcefile="Solutions/spooler-setup.md" sourcestartlinenumber="291">ARICOMA Solutions</a></p>
+</article>
+          </div>
+          
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <div class="contribution">
+                <ul class="nav">
+                  <li>
+                    <a href="https://github.com/ARICOMA-D365BC/AC-IB-dynamics365smb-docs/blob/master/business-central/Solutions/spooler-setup.md/#L1" class="contribution-link">Improve this document</a>
+                  </li>
+                </ul>
+              </div>
+              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>In this article</h5>
+                <div></div>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+            
+           <span><a href="https://www.aricoma.com/docs/en-us/dynamics365/business-central/Solutions/solutions.html"><strong>ENGLISH</strong><strong>/</strong><a href="https://www.aricoma.com/docs/cs-cz/dynamics365/business-central/Solutions/solutions.html"><strong>CZECH</strong></a></a></span>
+          </div>
+        </div>
+      </footer>
+    </div>
+    
+    <script type="text/javascript" src="../styles/docfx.vendor.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+  </body>
+</html>

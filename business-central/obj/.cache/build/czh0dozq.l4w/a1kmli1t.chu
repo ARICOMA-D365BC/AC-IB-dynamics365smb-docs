@@ -1,0 +1,269 @@
+﻿<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html>
+  
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <title>ARICOMA SOLUTIONS - SK eFaktura </title>
+    <meta name="viewport" content="width=device-width">
+    <meta name="title" content="ARICOMA SOLUTIONS - SK eFaktura ">
+    <meta name="generator" content="docfx 2.59.4.0">
+    
+    <link rel="shortcut icon" href="../favicon.ico">
+    <link rel="stylesheet" href="../styles/docfx.vendor.css">
+    <link rel="stylesheet" href="../styles/docfx.css">
+    <link rel="stylesheet" href="../styles/main.css">
+    <meta property="docfx:navrel" content="../TOC.html">
+    <meta property="docfx:tocrel" content="TOC.html">
+    
+    
+    
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+        
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+              
+              <a class="navbar-brand" href="../index.html">
+                <img id="logo" class="png" src="../logo.png" alt="">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search" autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+        
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div role="main" class="container body-content hide-when-search">
+        
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="">
+<h1 id="sk-efaktura">SK eFaktura</h1>
+
+<blockquote>
+<p>Updated 23.12.2026</p>
+</blockquote>
+<p>From 1 January 2027, entities in Slovakia are required to issue and receive electronic invoices. SK Legislative Pack extends the <strong>E-Documents</strong> module in Business Central with the Slovak e-invoice requirements in the <strong>Peppol BIS Billing 3.0</strong> format and with an integration to the <strong>Flowis</strong> e-mail/access point provider, which delivers and receives documents through the <strong>Peppol</strong> network.</p>
+<h2 id="benefits">Benefits</h2>
+<ul>
+<li>Automatic sending of the e-invoice immediately after the document is posted.</li>
+<li>Slovak e-invoice requirements, including advance tax documents and VAT in a foreign currency.</li>
+<li>Delivery status overview directly in Business Central.</li>
+<li>Receiving vendor e-invoices and creating purchase documents.</li>
+</ul>
+<h2 id="supported-documents">Supported documents</h2>
+<table>
+<thead>
+<tr>
+<th>Direction</th>
+<th>Documents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sending</td>
+<td>Sales invoice, sales credit memo, service invoice, sales advance tax document, sales advance credit memo, self-billing purchase invoice and credit memo (BC 29)</td>
+</tr>
+<tr>
+<td>Receiving</td>
+<td>Purchase invoice, purchase credit memo</td>
+</tr>
+</tbody>
+</table>
+<p>Before first use, you must complete the setup described on the page <a href="sk-efaktura-setup.html">SK eFaktura - setup</a>.</p>
+<h2 id="sending-a-document">Sending a document</h2>
+<p>Create and post sales documents in the usual way. After posting (using either <strong>Post</strong> or <strong>Post and Send</strong>), an electronic document is created automatically, the XML is generated, and it is sent to the Flowis service.</p>
+<p>The following fields are available on invoices and credit memos:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Peppol Document Type</strong></td>
+<td>Document type according to the <a href="https://docs.peppol.eu/poacc/billing/3.0/codelist/UNCL1001-inv/">UNCL1001</a> code list. It is prefilled with the default value (for example, 380 for an invoice). Change it only for specific documents.</td>
+</tr>
+<tr>
+<td><strong>Do Not Send SK eFaktura</strong></td>
+<td>Excludes the document from electronic invoicing (for example, internal corrections).</td>
+</tr>
+</tbody>
+</table>
+<p><img src="media/sk-efaktura-sales-invoice.png" alt="Sales invoice with SK eFaktura fields" title="Sales invoice - Peppol Document Type and Do Not Send SK eFaktura"></p>
+<div class="WARNING">
+<h5>Warning</h5>
+<p>Do not use the <strong>Do Not Send SK eFaktura</strong> toggle on VAT documents that are subject to mandatory e-invoicing. The document would not be sent, which is in conflict with Slovak legislation.</p>
+</div>
+<p>Correct a posted invoice using the standard actions <strong>Correct</strong>, <strong>Cancel</strong>, or <strong>Create Corrective Credit Memo</strong>. The resulting credit memo is sent in the same way as an invoice.</p>
+<h3 id="electronic-document-status">Electronic document status</h3>
+<p>Open the electronic document from the action bar of the posted document or from the <strong>Electronic Documents</strong> list. The card shows:</p>
+<ul>
+<li>The document <strong>Status</strong> in Business Central - <em>In Progress</em>, <em>Processed</em>, <em>Error</em>.</li>
+<li>The status with respect to the service in the information pane - for example <em>Exported</em>, <em>Sent</em>, <em>Approved</em>, <em>Sending error</em>.</li>
+<li><strong>Document Logs</strong> (XML creation and sending) and <strong>Integration Logs</strong> (communication with the Flowis service).</li>
+</ul>
+<p><img src="media/sk-efaktura-edocument.png" alt="Electronic document card" title="Electronic document card"></p>
+<p>The delivery confirmation is retrieved automatically by a job queue entry. You can retrieve it manually using the <strong>Get Approval</strong> action.</p>
+<p>If you run sending again on a posted document that has already been sent successfully, the system does not send it a second time and displays a warning.</p>
+<h2 id="advances">Advances</h2>
+<ul>
+<li>An advance tax document is created and sent after the advance payment is posted (with automatic VAT posting enabled). If you do not use automatic posting, post the tax document manually.</li>
+<li>The final invoice with the advances deducted is sent after the sales invoice with attached advances is posted. The XML contains a reference to the advance tax documents.</li>
+<li>Create the advance credit memo on the lines of the sales advance invoice using the <strong>Post Tax Credit Memo</strong> action.</li>
+</ul>
+<div class="NOTE">
+<h5>Note</h5>
+<p>Electronic documents do not support the <strong>Close Advance</strong> function; do not use it for an advance credit memo. Purchase advances and the refund of an overpaid purchase advance are not supported.</p>
+</div>
+<h2 id="e-invoice-issue-date">E-invoice issue date</h2>
+<p>The Financial Administration of the Slovak Republic requires that the issue date of an electronic invoice match the day it is sent.</p>
+<ul>
+<li><strong>Tax document for a received payment and credit memo for an advance</strong> - the issue date in the XML is always the sending day. The taxable supply date and the posting date do not change.</li>
+<li><strong>Invoices and credit memos</strong> - governed by the <strong>Sales Invoice Issue Date</strong> setting (document date or sending date).</li>
+<li>You can see the date actually sent on the electronic document in the <strong>Issue Date of Sent Document</strong> field. If it differs from the sending day, a warning is shown on the document. The warning does not block sending.</li>
+</ul>
+<h2 id="self-billing">Self-billing</h2>
+<p>From Business Central version 29, you can send self-billing documents. Create a self-billing invoice as a purchase invoice for a vendor with the self-billing agreement enabled, and a credit memo as a purchase credit memo (manually or using the <strong>Correct</strong> action). The document type (389 and 261 respectively) is filled in automatically.</p>
+<p>On a credit memo, always specify a reference to the original self-billing invoice. The vendor must have receiving of self-billing documents active with their access point provider.</p>
+<h2 id="receiving-documents">Receiving documents</h2>
+<p>Received documents are downloaded from the Flowis service automatically at the configured interval, or manually using the <strong>Receive</strong> action on the electronic document service. You can find them in the <strong>Electronic Documents</strong> list (filter <strong>Incoming</strong>).</p>
+<p>Further processing follows the standard behavior based on the service setup and the vendor card - a purchase invoice is created from the electronic document, or the document is matched to a purchase order. See the article <a href="https://learn.microsoft.com/en-us/dynamics365/business-central/finance-how-use-edocuments-purchase">Use electronic documents in purchasing</a> for the procedure.</p>
+<ul>
+<li><strong>Unknown vendor</strong> - the vendor is searched for by the vendor number stated in the XML, the GLN, and the VAT registration number (the <strong>VAT Registration No.</strong> field). Only if the XML contains neither a VAT registration number nor a GLN does the search use the IBAN, phone number, and finally the name and address. The company registration number (IČO) is not used in the search. If the vendor does not exist, the system does not create it. Create a vendor card with the VAT registration number from the invoice and run the <strong>Reprocess Document</strong> action on the electronic document.</li>
+<li><strong>Lines without items</strong> - the account is looked up first in <strong>Text-to-Account Mapping</strong> for the given vendor, then in the mapping without a vendor, and finally the default debit account from Purchases &amp; Payables Setup is used (for credit memos and negative lines, the credit account).</li>
+<li><strong>Matching to an order</strong> - an item line can be matched only to a quantity that has been received and not yet invoiced. Post the receipt before matching.</li>
+</ul>
+<div class="NOTE">
+<h5>Note</h5>
+<p>Tax documents for a received payment and self-billing documents cannot be received electronically. Check their receipt directly in the access point provider's portal.</p>
+</div>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<p>An <strong>export error</strong> means the XML was not created - the cause is almost always missing data in the setup or master data (see details in the error messages and Document Logs). With a <strong>sending error</strong>, the XML was created but the Flowis service or the Peppol network rejected it (see details in Integration Logs).</p>
+<p>Do not cancel the posted document. Fix the cause, run the <strong>Recreate Document</strong> action on the electronic document card, and then the <strong>Send Document</strong> action (the workflow is not triggered on re-creation).</p>
+<p>If the error message does not make clear which data is missing, download the XML from Document Logs and check it in a Peppol validator (for example <a href="https://epostak.sk/peppol-validator">https://epostak.sk/peppol-validator</a>).</p>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Solution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The electronic document was not created after posting</td>
+<td>Check the customer's sending profile, the <strong>Do Not Send SK eFaktura</strong> toggle on the document, and the filter in General Ledger Setup.</td>
+</tr>
+<tr>
+<td>Tax category or exemption reason is missing</td>
+<td>Fill in the <strong>Tax Category</strong> and <strong>VAT Clause</strong> in VAT Posting Setup.</td>
+</tr>
+<tr>
+<td>The XML contains an invalid unit of measure code</td>
+<td>Fill in the <strong>International Standard Code</strong> on the unit of measure.</td>
+</tr>
+<tr>
+<td>Recipient not found in the Peppol network</td>
+<td>Check the customer's <strong>Tax ID</strong> (10 digits without the SK prefix), or enable the fallback delivery by e-mail.</td>
+</tr>
+<tr>
+<td>Error caused by empty contact details</td>
+<td>Fill in the e-mail, phone number, and contact person in Company Information.</td>
+</tr>
+<tr>
+<td>Connection check fails or returns 403</td>
+<td>Check that the account ID and credentials belong to the selected environment (test/production) and to the company's VAT registration number. Then use <strong>Refresh Access Token</strong> and <strong>Verify Connection</strong>.</td>
+</tr>
+<tr>
+<td>422 invalid_xml after an update</td>
+<td>Update the data exchange definitions using the <strong>Import Configuration</strong> action.</td>
+</tr>
+<tr>
+<td>The sending or receiving job queue entry ends with an error</td>
+<td>The jobs must run under a user with the appropriate license and permissions.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="limitations">Limitations</h2>
+<ul>
+<li>E-invoice attachments can only be in PDF, XLSX, CSV, PNG, JPEG, or ODS format. The total XML size must not exceed 2 MB (attachments approx. up to 1.4 MB).</li>
+<li>A standalone text line cannot be sent as an invoice line. Text lines can be carried over into the note of the adjacent item line (the <strong>Merge Line Notes</strong> field in Flowis E-Postar Setup).</li>
+<li>Lines with the same item are merged into a single line in the XML.</li>
+<li>Batch export is not supported in the Peppol network. For deferred sending, modify the workflow so that it only exports the document, and then send the document manually using the <strong>Send Document</strong> action on the electronic document card.</li>
+</ul>
+<h2 id="see-also">See also</h2>
+<p><a href="sk-efaktura-setup.html">SK eFaktura - setup</a><br>
+<a href="sk-legislative-pack.html">SK Legislative Pack</a><br>
+<a href="solutions.html">ARICOMA Solutions</a><br>
+<a href="https://learn.microsoft.com/en-us/dynamics365/business-central/finance-edocuments-overview">Electronic documents overview (Microsoft Learn)</a></p>
+</article>
+          </div>
+          
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <div class="contribution">
+                <ul class="nav">
+                  <li>
+                    <a href="https://github.com/ARICOMA-D365BC/AC-IB-dynamics365smb-docs/blob/master/business-central/Solutions/sk-efaktura.md/#L1" class="contribution-link">Improve this document</a>
+                  </li>
+                </ul>
+              </div>
+              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>In this article</h5>
+                <div></div>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+            
+           <span><a href="https://www.aricoma.com/docs/en-us/dynamics365/business-central/Solutions/solutions.html"><strong>ENGLISH</strong><strong>/</strong><a href="https://www.aricoma.com/docs/cs-cz/dynamics365/business-central/Solutions/solutions.html"><strong>CZECH</strong></a></a></span>
+          </div>
+        </div>
+      </footer>
+    </div>
+    
+    <script type="text/javascript" src="../styles/docfx.vendor.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+  </body>
+</html>
