@@ -1,0 +1,268 @@
+﻿<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html>
+  
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <title>Spooler | Microsoft Docs </title>
+    <meta name="viewport" content="width=device-width">
+    <meta name="title" content="Spooler | Microsoft Docs ">
+    <meta name="generator" content="docfx 2.59.4.0">
+    
+    <link rel="shortcut icon" href="../favicon.ico">
+    <link rel="stylesheet" href="../styles/docfx.vendor.css">
+    <link rel="stylesheet" href="../styles/docfx.css">
+    <link rel="stylesheet" href="../styles/main.css">
+    <meta property="docfx:navrel" content="../TOC.html">
+    <meta property="docfx:tocrel" content="TOC.html">
+    
+    
+    
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+        
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+              
+              <a class="navbar-brand" href="../index.html">
+                <img id="logo" class="png" src="../logo.png" alt="">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search" autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+        
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div role="main" class="container body-content hide-when-search">
+        
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="">
+<h1 id="spooler">Spooler</h1>
+
+<blockquote>
+<p>Update 16.10.2026</p>
+</blockquote>
+<p>Spooler is used for communication of the Microsoft Dynamics Business Central system with external systems or data sources.</p>
+<p>It has two basic functions:</p>
+<ul>
+<li>Repository of unprocessed tasks and an archive of communication documents.</li>
+<li>A tool for various types of communications and for processing incoming documents.</li>
+</ul>
+<p>Communication can take place both from Business Central to an external system or vice versa from an external system to Business Central. The Spooler supports the following interaction methods: HTTP, E-Mail, Web Service, Spooler API, Spooler SOAP Web Service and Spooler OData Web Service. The supported methods are extended continuously.</p>
+<p>This module has a multifaceted use - in data synchronization between systems (catalogues, system settings within holdings), in query communication with external systems (e.g. for B2B or B2C systems), for archiving and processing of automatic electronic documents (order systems, electronic deliveries, invoicing, confirmations).</p>
+<p>In addition to the function of a general communication tool, in cooperation with the Electronic Invoicing module, it allows to provide fully paperless invoicing to customers, which is also recognized by state control authorities.</p>
+<p>This module is built separately and does not interfere with other modules.</p>
+<div class="NOTE">
+<h5>Note</h5>
+<p>The Spooler works only if it is enabled on the <strong>Spooler Setup</strong> page (the <strong>Enabled</strong> field). Otherwise, the functions of the buffers and agents show an error that the Spooler is not active. This applies, for example, to changing agents and tasks (including their type, interaction method and start type), starting and stopping agents, showing and exporting documents of the buffers, the <strong>Run Task</strong>, <strong>Expire</strong>, <strong>Move to Archive</strong>, <strong>Insert Task</strong> and <strong>Export Document</strong> actions on the OUT Buffer, and inserting and archiving of entries by the Spooler. The setup is described in <a href="spooler-setup.html">Spooler - Setup</a>.</p>
+</div>
+<h2 id="opening-the-spooler-pages">Opening the Spooler pages</h2>
+<p>The Spooler pages are available using the search (choose the <img src="media/ui-search/search_small.png" alt="Lightbulb that opens the Tell Me feature." title="Tell me what you want to do"> icon and enter the page name), and also from the <strong>ARICOMA Modules</strong> role center, in the <strong>Spooler</strong> group:</p>
+<ul>
+<li><strong>IN Buffer</strong>, <strong>OUT Buffer</strong> and <strong>Spooler Monitor</strong>,</li>
+<li><strong>Setup</strong> - Spooler Setup, Spooler Agents, Spooler Tasks, Spooler Credentials, Destination Systems and Exchange Mailboxes,</li>
+<li><strong>Archive</strong> - Spooler Log Entries, Archived IN Buffer and Archived OUT Buffer.</li>
+</ul>
+<h2 id="in-buffer-and-out-buffer">IN Buffer and OUT Buffer</h2>
+<p>The main part of the spooler are two tables in which individual records of communication, including files, are stored.</p>
+<p>The interface of both tables is almost the same. Each record in the IN Buffer and OUT Buffer is identified by the <strong>Entry No.</strong> and also has a unique <strong>Document ID</strong> (hidden by default). The record also shows the <strong>Process Type</strong> and <strong>Document Type</strong>, the task that is being processed (the <strong>Task ID</strong> field) and the agent that processes it (the <strong>Agent ID</strong> field). The status of the record is indicated by the <strong>Processed</strong> field. It takes the values <strong>No</strong>, <strong>Yes</strong>, <strong>Expirate</strong> and <strong>Delayed</strong>. The value <strong>Delayed</strong> means that the entry was postponed (for example because of a rename, a commit or an error). Delayed entries are not processed automatically by any agent, but you can process them manually using <strong>Run Task</strong> - which also helps to debug the problem.</p>
+<p>Other fields (most of them hidden by default, you can add them using personalization):</p>
+<ul>
+<li><strong>Source System ID</strong> - where the record comes from (in the IN Buffer it is always shown), <strong>Destination System ID</strong> - where the record goes to, and <strong>Response System ID</strong>.</li>
+<li><strong>Response to Document ID</strong> - the record this record is a response to.</li>
+<li><strong>No. of Errors</strong>, <strong>Last Error Date</strong> and <strong>Error Message</strong> - the processing errors of the record.</li>
+<li><strong>Receiving Date</strong> (IN Buffer) or <strong>Insert Date</strong> (OUT Buffer), <strong>Create Date</strong>, <strong>Processing start Date</strong>, <strong>Processing Date</strong> and <strong>Processing Time</strong>.</li>
+<li><strong>Expire Date</strong> and <strong>Expire ID</strong> - when and by whom the record was expired. <strong>Insert ID</strong> - who inserted the record.</li>
+<li><strong>Non XML</strong>, <strong>Document Size</strong>, <strong>Source Host</strong> (IN Buffer) and <strong>Interaction Parametr</strong> (OUT Buffer).</li>
+<li><strong>Replace Entry No.</strong> - the record that this record replaces (see <a href="#manually-insert-a-task-into-the-in-or-out-buffer">Manually insert a task</a>).</li>
+<li><strong>Comment</strong>.</li>
+</ul>
+<p>If the communication is an e-mail, the buffer lines also show the <strong>Subject</strong>, <strong>Recipients</strong>, <strong>CC Recipients</strong> (and <strong>BCC Recipients</strong> in the OUT Buffer), the <strong>File Name</strong> of the attachment and the <strong>Attachment No.</strong>. Use <strong>Show Attachment</strong> to open the attachment (IN Buffer).</p>
+<h3 id="searching-and-marking-records">Searching and marking records</h3>
+<p>Both buffers have the <strong>Searching</strong> section at the top of the page:</p>
+<ul>
+<li><strong>Find Text in Document</strong> is the text that is searched for in the content of the documents. Enter the text and use the actions in the <strong>Find</strong> group: <strong>Find All</strong>, <strong>Find First</strong>, <strong>Find Previous</strong>, <strong>Find Next</strong> and <strong>Find Last</strong> (shortcuts F5, F1, F2, F3 and F4).</li>
+<li><strong>Maximum number of records</strong> limits the number of records that are searched.</li>
+<li>The found records can be marked using <strong>Mark</strong> and shown using <strong>Marked only</strong>.</li>
+</ul>
+<h3 id="not-sending-out-buffer-entry">Not sending OUT Buffer entry</h3>
+<p>When sending documents from the OUT Buffer, the OUT Agent tries to keep the sending sequence as follows:</p>
+<ul>
+<li>If an entry fails to be sent, no other entries heading to the same destination will be sent in that run. The destination is determined by the <strong>Destination System ID</strong> and the <strong>Interaction Parametr</strong> of the entry, regardless of the task. The <strong>Interaction Parametr</strong> is taken from the OUT Buffer entry; if it is empty, the parameter from the task destination is used.</li>
+<li>Entries that have <strong>Dont force sending order</strong> set are not part of this calculation. The value is taken from the <strong>Dont force sending order</strong> field of the spooler task.</li>
+</ul>
+<p>Holding the sending sequence in a spooler has 2 basic reasons:</p>
+<ol>
+<li>It keeps the sequence of documents to be sent.</li>
+<li>It saves time for the application server in case of a malfunction of the connection - if it is necessary to send a larger number of documents to one place (for example, one URL) and the connection is not working, the attempt to send may take several seconds and it is undesirable for this attempt to be repeated with each item - in extreme cases it can stop the Application Server for several hours.</li>
+</ol>
+<p>It is a good idea to use <strong>Dont force sending order</strong> on the task only after careful consideration, for example for sending e-mails.</p>
+<h3 id="communication-of-in-and-out-buffer">Communication of IN and OUT Buffer</h3>
+<p>To view the communication tasks between the OUT Buffer and the IN Buffer, proceed as follows:</p>
+<ol>
+<li>Choose the <img src="media/ui-search/search_small.png" alt="Lightbulb that opens the Tell Me feature." title="Tell me what you want to do"> icon, enter <strong>IN Buffer</strong> and then choose the related link.</li>
+<li>The <strong>IN Buffer</strong> page opens. In the <strong>Entry</strong> group, you will find the following functions:
+<ul>
+<li><strong>Electronic Documents Entries</strong></li>
+<li><strong>OUT Buffer - Response</strong></li>
+<li><strong>OUT Buffer - Response (incl. Archive)</strong></li>
+<li><strong>OUT Buffer - Query</strong></li>
+<li><strong>OUT Buffer - Query (incl. Archive)</strong></li>
+</ul>
+</li>
+<li>For the OUT Buffer, the options are similar - the <strong>Entry</strong> group contains <strong>Electronic Documents Entries</strong>, <strong>Additional Documents</strong>, <strong>IN Buffer - Response</strong>, <strong>IN Buffer - Response (incl. Archive)</strong>, <strong>IN Buffer - Query</strong> and <strong>IN Buffer - Query (incl. Archive)</strong>.</li>
+<li>The displayed rows are sorted by <strong>Entry No.</strong>. The key on the <strong>Document ID</strong> is used for finding related entries and for tasks with an immediate response.</li>
+</ol>
+<h4 id="electronic-documents-entries">Electronic Documents Entries</h4>
+<p>The <strong>Electronic Documents Entries</strong> page shows the electronic documents (for example invoices) that are linked to the buffer entry. For each entry it shows the <strong>Entry Type</strong>, <strong>Buffer Entry No.</strong>, <strong>Source Type</strong>, <strong>Document Type</strong>, <strong>Source No.</strong>, <strong>Document No.</strong>, <strong>Posting Date</strong>, <strong>Document Date</strong>, <strong>Registration No.</strong>, <strong>VAT Registration No.</strong>, the address of the partner (<strong>Address</strong>, <strong>Address 2</strong>, <strong>City</strong>, <strong>Post Code</strong>), <strong>Amount</strong> and <strong>Amount incl. VAT</strong>. Use <strong>Show Document from Buffer</strong> to display the document of the selected line.</p>
+<h4 id="additional-documents">Additional Documents</h4>
+<p>In the OUT Buffer, use <strong>Additional Documents</strong> to see the additional documents (attachments) of the entry. They are additional documents to the one document (blob) of the entry and should be processed together with it, for example as multiple attachments of one e-mail. Customer-specific modifications may handle them differently. The <strong>OUT Buffer Documents</strong> page shows the <strong>Document Name</strong>; use <strong>Show</strong> to display the document and <strong>Export Document</strong> to save it.</p>
+<h3 id="export-a-communication-document">Export a communication document</h3>
+<p>It is possible to export a document from the IN Buffer, OUT Buffer and their archives. To export a document, follow these steps:</p>
+<ol>
+<li>Choose the <img src="media/ui-search/search_small.png" alt="Lightbulb that opens the Tell Me feature." title="Tell me what you want to do"> icon, enter <strong>OUT Buffer</strong> and then choose the related link.</li>
+<li>The <strong>OUT Buffer</strong> page opens, where you can use the <strong>Export Document</strong> function in the <strong>Functions</strong> group. The document is saved to a file.</li>
+</ol>
+<h3 id="functions-on-buffer-records">Functions on buffer records</h3>
+<p>In the <strong>Functions</strong> group of the <strong>IN Buffer</strong> and <strong>OUT Buffer</strong> pages, you will find the following functions. <strong>Expire</strong> and <strong>Move to Archive</strong> work with all selected records:</p>
+<ul>
+<li><strong>Run Task</strong> (shortcut F9) runs the task manually. It is available for records with <strong>Processed</strong> = <strong>No</strong> or <strong>Delayed</strong> (see <a href="#raw-record">Raw record</a>).</li>
+<li><strong>Expire</strong> expires the selected records after a confirmation. You can enter a comment. It is available only for records with <strong>Processed</strong> = <strong>No</strong>. The expired record gets <strong>Processed</strong> = <strong>Expirate</strong> and the date and user of the expiration are recorded.</li>
+<li><strong>Change Comment</strong> changes the comment of the record.</li>
+<li><strong>Move to Archive</strong> moves the selected records to the archive after a confirmation.</li>
+<li><strong>Insert Task</strong> inserts a new record to the buffer (see <a href="#manually-insert-a-task-into-the-in-or-out-buffer">Manually insert a task</a>).</li>
+<li><strong>Update Task</strong> (IN Buffer and OUT Buffer) finds the task for the selected records again according to the <strong>Process Type</strong> and <strong>Document Type</strong>. It is not intended for regular use. It is a tool for changing the task of entries, for example after correcting a wrong setup of the spooler tasks (the entries took wrong tasks and the correct ones must be set).</li>
+<li><strong>Export Document</strong> exports the document of the record.</li>
+</ul>
+<h3 id="raw-record">Raw record</h3>
+<p>If the given record is in the state <strong>Processed</strong> = <strong>No</strong> (or <strong>Delayed</strong>), it is possible to run the task manually from the form, in both the IN Buffer and the OUT Buffer.</p>
+<ol>
+<li>Choose the <img src="media/ui-search/search_small.png" alt="Lightbulb that opens the Tell Me feature." title="Tell me what you want to do"> icon, enter <strong>IN Buffer</strong> (or <strong>OUT Buffer</strong>) and then choose the related link.</li>
+<li>The page opens, where you can use the <strong>Run Task</strong> function.</li>
+</ol>
+<p>The program then allows you to view an error due to which the task did not process. The errors of the processing are also available in the <strong>Error Message</strong> field of the record and on the <strong>Spooler Log Entries</strong> page (see <a href="#spooler-log">Spooler log</a>). If the task did not process after manual execution, there may be a problem with the application server (e.g. user rights).</p>
+<h3 id="manually-insert-a-task-into-the-in-or-out-buffer">Manually insert a task into the IN or OUT Buffer</h3>
+<p>To insert a task into the IN or OUT Buffer, do the following:</p>
+<ol>
+<li>Choose the <img src="media/ui-search/search_small.png" alt="Lightbulb that opens the Tell Me feature." title="Tell me what you want to do"> icon, enter <strong>IN Buffer</strong> (or <strong>OUT Buffer</strong>) and then choose the related link.</li>
+<li>The page opens, where you select the <strong>Actions</strong> section, then <strong>Functions</strong>, and finally the <strong>Insert Task</strong> function.</li>
+<li>On the <strong>Insert In Buffer</strong> (<strong>Insert Out Buffer</strong>) page, fill in the following fields as needed:
+<ul>
+<li><strong>Document</strong> where the document of the task is selected. If a spooler task is found according to the document header, the data in the form is automatically set, e.g. <strong>Task ID</strong>, <strong>Agent ID</strong>, <strong>Process Type</strong>, <strong>Document Type</strong>. If not, it must be set manually.</li>
+<li><strong>Non XML</strong> informs whether the document is not XML.</li>
+<li><strong>Replace Entry No.</strong> is the number of the record that is replaced by the new one. It is filled in automatically if you insert the task from a record with <strong>Processed</strong> = <strong>Expirate</strong>; in that case the <strong>Task ID</strong>, <strong>Priority</strong>, <strong>Agent ID</strong>, <strong>Process Type</strong> and <strong>Source System ID</strong> are copied from that record.</li>
+<li><strong>Task ID</strong>, <strong>Agent ID</strong>, <strong>Process Type</strong> and <strong>Document Type</strong> determine how the record will be processed.</li>
+<li><strong>Source System ID</strong> and <strong>Destination System ID</strong> determine where the record comes from and where it goes to.</li>
+<li>The <strong>Priority</strong> field determines the order of processing.</li>
+<li><strong>Comment</strong> is a free text note of the record.</li>
+</ul>
+</li>
+</ol>
+<h2 id="spooler-log">Spooler log</h2>
+<p>The <strong>Spooler Log Entries</strong> page shows the history of the Spooler agents and is the main place for troubleshooting. To open it:</p>
+<ol>
+<li>Choose the <img src="media/ui-search/search_small.png" alt="Lightbulb that opens the Tell Me feature." title="Tell me what you want to do"> icon, enter <strong>Spooler Log Entries</strong> and then choose the related link.</li>
+<li>The page shows the entries with these fields: <strong>Agent Type</strong>, <strong>Agent ID</strong>, <strong>Entry Type</strong>, <strong>Buffer Entry No.</strong>, <strong>Date and Time</strong>, <strong>Error</strong>, <strong>Description</strong>, <strong>Error Text</strong>, <strong>Error Code</strong>, <strong>Server Instance ID</strong>, <strong>Session ID</strong>, <strong>Server Instance Name</strong>, <strong>Server Computer Name</strong>, <strong>User ID</strong>, <strong>Client Type</strong> and <strong>Client Computer Name</strong>.</li>
+<li>The <strong>Entry Type</strong> is one of:
+<ul>
+<li><strong>Start</strong> - the agent was started.</li>
+<li><strong>Stop</strong> - the agent was stopped.</li>
+<li><strong>Process</strong> - a tick of the agent.</li>
+<li><strong>Pause</strong> - the agent was paused.</li>
+<li><strong>Restart</strong> - the agent was restarted.</li>
+<li><strong>Long Run Time</strong> - the processing took too long.</li>
+<li><strong>Long Waiting Time</strong> - the delay between the ticks was too long.</li>
+<li><strong>Error</strong> - a processing error.</li>
+</ul>
+</li>
+<li>For the entries with an error, use <strong>Show Error</strong> to display the error.</li>
+</ol>
+<p>What is logged is determined by the <strong>Log</strong> fields of the agents and tasks, and by the <strong>Log Run Time Greater Than (s)</strong> and <strong>Log Wait Time Greater Than (s)</strong> fields of the agents. The setting on the agent is applied first; if it is <strong>By Task</strong>, the setting on the task is used instead. The log is used to monitor the Spooler run or to look for problems. See <a href="spooler-setup.html">Spooler - Setup</a>.</p>
+<h2 id="monitoring-the-agents">Monitoring the agents</h2>
+<p>The <strong>Spooler Monitor</strong> page shows the running Spooler agents and the Spooler Agent Starter: the server instance and session, the type, agent, company, status, first and last heartbeat, the user the agent runs under, the client type and whether the agent is scheduled. It often happens that the server instance is restarted while an agent is running and its line stays in the monitor. If there is no live session for the line, it is marked as crashed after some time. Use <strong>Delete Crashes</strong> to remove the lines of the crashed agents. You can also start (<strong>Run Spooler Agent</strong>) and stop (<strong>Stop Spooler Agent</strong>) the agent from the page. The <strong>Global Spooler Agents</strong> page shows the agents of all companies in one list.</p>
+<h2 id="archive---in-and-out-buffer">Archive - IN and OUT Buffer</h2>
+<p>To view the IN or OUT Buffer archive items, do the following:</p>
+<ol>
+<li>Choose the <img src="media/ui-search/search_small.png" alt="Lightbulb that opens the Tell Me feature." title="Tell me what you want to do"> icon, enter <strong>Archived IN Buffer</strong> (or <strong>Archived OUT Buffer</strong>) and then choose the related link.</li>
+<li>The archive pages have the same searching, marking and <strong>Entry</strong> functions as the buffers. In the <strong>Functions</strong> group, you can <strong>Export Document</strong>, <strong>Change Comment</strong> and, in the <strong>Archived IN Buffer</strong>, <strong>Show Attachment</strong>.</li>
+<li>To return the selected records from the archive to the buffer, use <strong>Move to IN Buffer</strong> (or <strong>Move to OUT Buffer</strong>). The system asks for a confirmation first. There are no collisions of the <strong>Entry No.</strong> - it is an auto-increment value in the buffer and it is carried over to the archive and back.</li>
+</ol>
+<p>An entry will be moved to the archive automatically during processing if this is set in the spooler task (<strong>Dont Archive on Process</strong>, <strong>Dont Archive on Expirate</strong>) or in the spooler settings (<strong>Archive IN Buffer on Process</strong> and <strong>Archive IN Buffer on Expirate</strong>, <strong>Archive OUT Buffer on Process</strong> and <strong>Archive OUT Buffer on Expirate</strong>). The settings on the task take precedence.</p>
+<p>Items can also be moved to the archive manually from the <strong>IN Buffer</strong> or <strong>OUT Buffer</strong> page using the <strong>Move to Archive</strong> function.</p>
+<p>Another way to get items into the archive is using the reports <strong>Move IN Buffer to Archive</strong> and <strong>Move OUT Buffer to Archive</strong>. In the report request page, set the <strong>Older Than</strong> option - the report moves the entries older than the specified period.</p>
+<h2 id="permissions">Permissions</h2>
+<p>To work with the Spooler (buffers, archives, logs), assign the permission set <strong>Aricoma Spooler Usage</strong> to the user. To set up the Spooler, assign <strong>Aricoma Spooler Setup</strong>. See <a href="spooler-setup.html">Spooler - Setup</a>.</p>
+<h2 id="see-also">See also</h2>
+<p><a href="spooler-setup.html">Spooler - Setup</a>
+<a href="productivity-pack.html">Productivity Pack</a><br>
+<a href="solutions.html">ARICOMA Solutions</a></p>
+</article>
+          </div>
+          
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <div class="contribution">
+                <ul class="nav">
+                  <li>
+                    <a href="https://github.com/ARICOMA-D365BC/AC-IB-dynamics365smb-docs/blob/master/business-central/Solutions/spooler.md/#L1" class="contribution-link">Improve this document</a>
+                  </li>
+                </ul>
+              </div>
+              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>In this article</h5>
+                <div></div>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+            
+           <span><a href="https://www.aricoma.com/docs/en-us/dynamics365/business-central/Solutions/solutions.html"><strong>ENGLISH</strong><strong>/</strong><a href="https://www.aricoma.com/docs/cs-cz/dynamics365/business-central/Solutions/solutions.html"><strong>CZECH</strong></a></a></span>
+          </div>
+        </div>
+      </footer>
+    </div>
+    
+    <script type="text/javascript" src="../styles/docfx.vendor.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+  </body>
+</html>

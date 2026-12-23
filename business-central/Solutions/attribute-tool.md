@@ -111,7 +111,7 @@ The values of selected attributes can be transferred to specific fields on the i
 | Field | Applies to | Meaning |
 |---|---|---|
 | **Missing Option Value** | Field to Attribute, attribute of type Option | Determines what happens when the field value does not exist among the attribute values: **Error** (an error is displayed), **Skip** (the item is not changed), **Create** (the value is created for the attribute). For attributes of other types, the missing value is always created. |
-| **Batch Source** | Bidirectional | Determines which side is correct during bulk synchronization: **Attribute** (the field is overwritten), or **Field** (the attribute is overwritten). |
+| **Batch Sync Source** | Bidirectional | Determines which side is correct during bulk synchronization: **Attribute** (the field is overwritten), or **Field** (the attribute is overwritten). |
 | **On Attribute Removal** | Attribute to Field, Bidirectional | When the attribute is removed from an item, the field value is cleared. The value **Keep Value** leaves the field unchanged. |
 | **Disable Immediate Sync** | Field to Attribute, Bidirectional | A change to the field on the item card is not transferred to the attribute immediately, but only during bulk synchronization. |
 
@@ -140,9 +140,9 @@ When a field on the item card is changed, the value is written immediately to th
 
 ### Bulk and manual synchronization
 
-- **On the item card** – the **Synchronize Item Attributes** action synchronizes a single item according to the setup of each line. The **Populate Attributes from Fields** action writes field values to attributes. It is displayed only if at least one line has the direction **Field to Attribute** or **Bidirectional**.
-- **In bulk** – the **Bulk Synchronize All Items** action on the **Item Attribute Sync Setup** page goes through all items according to the line setup. For bidirectional lines, **Batch Source** decides.
-- **Using a report** – the **Synchronize Item Attributes** report lets you restrict items by filters on item number, item category, type, vendor number, or manufacturer code. In the **Direction** field, select **According to Setup**, or only one direction (attribute to field, field to attribute). When a specific direction is selected, all lines that write in that direction are processed, including bidirectional ones. The report requires at least one setup line.
+- **On the item card** – the **Synchronize Item Attributes** action synchronizes a single item according to the setup of each line. The **Fill Attributes from Fields** action writes field values to attributes. It is displayed only if at least one line has the direction **Field to Attribute** or **Bidirectional**.
+- **In bulk** – the **Bulk Synchronize All Items** action on the **Item Attribute Sync Setup** page goes through all items according to the line setup. For bidirectional lines, **Batch Sync Source** decides.
+- **Using a report** – the **Synchronize Item Attributes** report lets you restrict items by filters on item number, item category, type, vendor number, or manufacturer code. In the **Direction** field, select **By Setup**, or only one direction (attribute to field, field to attribute). When a specific direction is selected, all lines that write in that direction are processed, including bidirectional ones. The report requires at least one setup line.
 - **Periodically** – the **Schedule Periodic Synchronization** action creates a job queue entry that synchronizes all items according to the setup every night (between 3:00 and 4:59). After it is created, the job queue entry can be displayed right away. In the **Parameter** field of the entry, you can restrict the direction with the value `ATTR2FIELD` (attribute to field) or `FIELD2ATTR` (field to attribute). An empty parameter means the direction according to the line setup, and any other value causes an error.
 
 An error on one item does not stop bulk synchronization. The item is processed separately and the error is logged. When finished, the number of processed items is displayed, and if there were errors, you can display their list with the item number, attribute, field, and the value that could not be written.

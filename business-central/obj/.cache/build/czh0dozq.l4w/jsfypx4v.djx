@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html>
+  
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <title>ARICOMA SOLUTIONS - SK eFaktura - Setup </title>
+    <meta name="viewport" content="width=device-width">
+    <meta name="title" content="ARICOMA SOLUTIONS - SK eFaktura - Setup ">
+    <meta name="generator" content="docfx 2.59.4.0">
+    
+    <link rel="shortcut icon" href="../favicon.ico">
+    <link rel="stylesheet" href="../styles/docfx.vendor.css">
+    <link rel="stylesheet" href="../styles/docfx.css">
+    <link rel="stylesheet" href="../styles/main.css">
+    <meta property="docfx:navrel" content="../TOC.html">
+    <meta property="docfx:tocrel" content="TOC.html">
+    
+    
+    
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+        
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+              
+              <a class="navbar-brand" href="../index.html">
+                <img id="logo" class="png" src="../logo.png" alt="">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search" autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+        
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div role="main" class="container body-content hide-when-search">
+        
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="">
+<h1 id="sk-efaktura---setup" sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="11">SK eFaktura - setup</h1>
+
+<blockquote sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="13">
+<p sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="13">Updated 23 December 2026</p>
+</blockquote>
+<p sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="15">This page describes the settings required for sending and receiving electronic invoices in accordance with Slovak legislation. For the procedure for working with documents, see the page <a href="sk-efaktura.html" sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="15">SK eFaktura</a>.</p>
+<h2 id="prerequisites" sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="17">Prerequisites</h2>
+<ul sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="19">
+<li sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="19">Business Central version 28 or 29 with the <strong sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="19">E-Documents</strong> module and the SK Legislative Pack extension installed.</li>
+<li sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="20">An account with the <strong sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="20">Flowis</strong> access point provider - in the test environment for testing (register at <a href="https://test.postarflowis.sk/register" sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="20">https://test.postarflowis.sk/register</a>), in the production environment for live operation. For production, register through the <a href="https://vpds.financnasprava.sk/vyber-certifikovaneho-poskytovatela?id=121" sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="20">selection of a certified delivery service provider</a> on the Financial Administration of the Slovak Republic portal. The registration procedure is described in the <a href="https://postarflowis.sk/wp-content/uploads/2026/06/Flowis_pouzivatelska-prirucka.pdf" sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="20">Flowis user guide</a>.</li>
+<li sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="21">An API key created in the Flowis portal (we recommend the OAuth2 authentication type) - you will obtain the <strong sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="21">Account ID</strong>, <strong sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="21">Client ID</strong>, and <strong sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="21">Client Secret</strong>.</li>
+</ul>
+<div class="WARNING" sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="23">
+<h5>Warning</h5>
+<p sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="24">Test databases often contain real customers and vendors. When testing, never send documents to the VAT registration numbers of real business partners - the document could be delivered to their live environment. Test only between companies whose VAT registration numbers you control (for example, two test companies registered in the Flowis test environment).</p>
+</div>
+<h2 id="enabling-extension-communication" sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="26">Enabling extension communication</h2>
+<ol sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="28">
+<li sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="28">Select the <img src="media/ui-search/search_small.png" sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="28" alt="Lightbulb that opens the Tell Me feature" title="Tell me what you want to do"> icon, enter <strong sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="28">Extension Management</strong>, and then select the related link.</li>
+<li sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="29">Select the <strong sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="29">SK Legislative Pack</strong> extension and open its details.</li>
+<li sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="30">Turn on the <strong sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="30">Allow HttpClient Requests</strong> toggle.</li>
+</ol>
+<div class="NOTE" sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="32">
+<h5>Note</h5>
+<p sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="33">In a sandbox environment, you must turn the toggle on again after every update.</p>
+</div>
+<h2 id="electronic-document-service" sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="35">Electronic document service</h2>
+<ol sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="37">
+<li sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="37">Select the <img src="media/ui-search/search_small.png" sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="37" alt="Lightbulb that opens the Tell Me feature" title="Tell me what you want to do"> icon, enter <strong sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="37">Electronic Document Services</strong>, and then select the related link.</li>
+<li sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="38">Create a new service (for example, FLOWIS) and in the <strong sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="38">Document Format</strong> field select <strong sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="38">Data Exchange</strong>. If you select the PEPPOL BIS 3 format, the Slovak specifics would not be applied.</li>
+<li sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="39">Run the <strong sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="39">Service Integration Setup</strong> action. The <strong sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="39">Flowis E-Postar Setup</strong> page opens.</li>
+<li sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="40">In the <strong sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="40">Environment</strong> field, select the test or production environment and fill in the <strong sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="40">Account ID</strong> and the credentials from the Flowis portal.</li>
+<li sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="41">Run the <strong sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="41">Verify Connection</strong> action. If needed, you can renew the access token using the <strong sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="41">Refresh Access Token</strong> action.</li>
+<li sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="42">Run the <strong sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="42">Import Configuration</strong> action. The action prepares the data exchange definitions and the list of supported documents for Slovak e-invoicing, and turns off <strong sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="42">Automatic Processing</strong> of received documents on the service.</li>
+<li sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="43">Run the <strong sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="43">Create Recurring Job Queue Entry for Approval Check</strong> action so that the status of sent documents is checked automatically.</li>
+</ol>
+<p sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="45"><img src="media/sk-efaktura-service.png" sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="45" alt="Electronic document service" title="FLOWIS electronic document service"></p>
+<p sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="47">On the Flowis E-Postar Setup page, you can also set the following:</p>
+<table sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="49">
+<thead>
+<tr sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="49">
+<th sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="49">Field</th>
+<th sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="49">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="51">
+<td sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="51"><strong sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="51">Send E-mail as Fallback</strong></td>
+<td sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="51">If the recipient is not available in the Peppol network, Flowis delivers the document by e-mail to the address from the customer card.</td>
+</tr>
+<tr sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="52">
+<td sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="52"><strong sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="52">Sales Invoice Issue Date</strong></td>
+<td sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="52"><em sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="52">Document Date</em> - the document date from BC is used in the XML. <em sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="52">Sending Date</em> - the sending day is used in the XML. For details, see <a href="sk-efaktura.html" sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="52">SK eFaktura</a>, section E-invoice issue date.</td>
+</tr>
+</tbody>
+</table>
+<p sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="54"><img src="media/sk-efaktura-flowis-setup.png" sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="54" alt="Flowis E-Postar Setup" title="Flowis E-Postar Setup"></p>
+<p sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="56">On the same page, you can set up the transfer of text lines of the document into notes in the XML (the <strong sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="56">Merge Line Notes</strong> and <strong sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="56">Line Note Placement</strong> fields).</p>
+<div class="IMPORTANT" sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="58">
+<h5>Important</h5>
+<p sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="59">Receiving documents is supported only in <strong sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="59">version 1.0</strong> of the import process. After every Business Central update, check that version 1.0 is still set on the service (you may need to show the field through page personalization). Also check the <strong sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="59">Supported Source Document Types</strong> list - an update may add document types that Slovak e-invoicing does not support, and these must be removed.</p>
+</div>
+<p sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="61">If you modify the data exchange definitions and want to use the Import Configuration action again, first delete the modified definitions (or back them up). The import overwrites the definitions back to their default state.</p>
+<h2 id="workflow-and-send-profile" sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="63">Workflow and send profile</h2>
+<ol sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="65">
+<li sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="65">Select the <img src="media/ui-search/search_small.png" sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="65" alt="Lightbulb that opens the Tell Me feature" title="Tell me what you want to do"> icon, enter <strong sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="65">Workflows</strong>, and then select the related link.</li>
+<li sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="66">Run the <strong sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="66">New Workflow from Template</strong> action and select the electronic document template <strong sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="66">Send to One Service</strong>. If you do not see the template, run the <strong sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="66">Refresh Microsoft Templates</strong> action on the Workflow Templates page.</li>
+<li sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="67">In the response, select the service you created (for example, FLOWIS) and turn the workflow on using the <strong sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="67">Enabled</strong> toggle.</li>
+<li sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="68">Open <strong sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="68">Document Sending Profiles</strong> and create a profile in which <strong sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="68">Printer</strong>, <strong sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="68">Email</strong>, and <strong sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="68">Disk</strong> are set to <em sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="68">No</em> and <strong sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="68">Electronic Document</strong> is set to <em sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="68">Through Document Exchange Service</em> (that is, the electronic document workflow). In the <strong sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="68">Electronic Document Workflow</strong> field, select the workflow from the previous step.</li>
+<li sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="69">If domestic customers predominate, set the profile as <strong sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="69">Default</strong>. For customers who are not sent an e-invoice, create a second profile without an electronic document and assign it to their card.</li>
+</ol>
+<p sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="71">For more information about workflows and sending profiles, see the article <a href="https://learn.microsoft.com/en-us/dynamics365/business-central/finance-how-setup-edocuments" sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="71">Set up electronic documents</a>.</p>
+<h2 id="general-ledger-setup" sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="73">General Ledger Setup</h2>
+<ol sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="75">
+<li sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="75">Select the <img src="media/ui-search/search_small.png" sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="75" alt="Lightbulb that opens the Tell Me feature" title="Tell me what you want to do"> icon, enter <strong sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="75">General Ledger Setup</strong>, and then select the related link.</li>
+<li sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="76">Turn on the <strong sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="76">SK eFaktura Required</strong> toggle.</li>
+<li sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="77">Optionally, set a filter of customers for whom an e-invoice is created (for example, <strong sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="77">Country/Region Code</strong> = SK). Documents of customers outside the filter are not included in e-invoicing.</li>
+</ol>
+<div class="NOTE" sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="79">
+<h5>Note</h5>
+<p sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="80">The filter may unintentionally exclude customers who should receive an e-invoice (for example, foreign VAT payers registered in Slovakia or entities without a VAT registration number). If you do not need any restrictions, leave the filter empty and exclude individual documents using the toggle directly on the document.</p>
+</div>
+<h2 id="master-data" sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="82">Master data</h2>
+<p sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="84">To create valid XML in the Peppol BIS Billing 3.0 format, check the following data:</p>
+<table sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="86">
+<thead>
+<tr sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="86">
+<th sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="86">Where</th>
+<th sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="86">What to set</th>
+</tr>
+</thead>
+<tbody>
+<tr sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="88">
+<td sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="88">Company Information, customers, vendors</td>
+<td sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="88"><strong sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="88">VAT Registration No.</strong> = IČ DPH with the SK prefix (for example, SK2120705829), <strong sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="88">Tax ID</strong> = the Slovak DIČ, 10 digits without a prefix or spaces (for example, 2120705829), <strong sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="88">Registration No.</strong> (IČO) = 8 digits. The Peppol ID in the form 0245:DIČ is composed from the Tax ID.</td>
+</tr>
+<tr sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="89">
+<td sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="89">Company Information</td>
+<td sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="89">A filled-in e-mail, phone number, and contact person, bank account, and address.</td>
+</tr>
+<tr sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="90">
+<td sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="90">Customers</td>
+<td sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="90">A filled-in e-mail (used for the fallback delivery by e-mail).</td>
+</tr>
+<tr sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="91">
+<td sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="91">Countries/Regions</td>
+<td sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="91">For Slovakia, <strong sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="91">VAT Scheme</strong> 0245, <strong sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="91">ISO Code</strong> SK, and <strong sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="91">ISO Numeric Code</strong> 703.</td>
+</tr>
+<tr sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="92">
+<td sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="92">VAT Posting Setup</td>
+<td sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="92">A filled-in <strong sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="92">Tax Category</strong> for every combination: S (rates 23%, 19%, 5%), AE (reverse charge), K (supply to the EU), G (export), E (exempt), O (outside the scope of tax). For categories AE, K, G, E, and O, assign a <strong sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="92">VAT Clause</strong> with the exemption reason. Code Z is not used in Slovakia.</td>
+</tr>
+<tr sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="93">
+<td sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="93">Payment Methods</td>
+<td sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="93">The Peppol code according to the <a href="https://docs.peppol.eu/poacc/billing/3.0/codelist/UNCL4461/" sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="93">UNCL4461</a> code list - for example, 30 bank transfer, 49 direct debit, 59 SEPA direct debit.</td>
+</tr>
+<tr sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="94">
+<td sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="94">Units of Measure</td>
+<td sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="94">The <strong sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="94">International Standard Code</strong> according to the <a href="https://docs.peppol.eu/poacc/billing/3.0/codelist/UNECERec20/" sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="94">UN/ECE Rec. 20</a> code list - for example, H87 or EA for pieces.</td>
+</tr>
+</tbody>
+</table>
+<div class="NOTE" sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="96">
+<h5>Note</h5>
+<p sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="97">The GLN field on the customer card and the Use GLN in Electronic Documents toggle are not used for SK eFaktura.</p>
+</div>
+<h2 id="receiving-documents" sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="99">Receiving documents</h2>
+<p sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="101">The receiving behavior is set on the electronic document service card on the <strong sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="101">Import</strong> FastTab (automatic import and its interval, automatic processing, receiving company verification, searching for items and accounts). For a description of the individual fields, see the article <a href="https://learn.microsoft.com/en-us/dynamics365/business-central/finance-how-setup-edocuments" sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="101">Set up electronic documents</a>.</p>
+<p sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="103">We recommend:</p>
+<ul sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="105">
+<li sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="105">On the <strong sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="105">Purchases &amp; Payables Setup</strong> page, fill in the default debit account for lines that do not contain an item, and also the credit account for credit memos and negative lines. Without them, a purchase document is not created from lines without an item.</li>
+<li sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="106">On the vendor card, check the <strong sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="106">Receive E-Document To</strong> field. The default value is <em sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="106">Purchase Order</em>, so switch vendors of services and overhead to <em sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="106">Purchase Invoice</em>. For purchasing goods on an order, leave <em sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="106">Purchase Order</em>.</li>
+<li sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="107">At the start of operation, leave <strong sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="107">Automatic Processing</strong> turned off (this is how it is set after the Import Configuration action). An accountant checks the received electronic document and creates the purchase document using the <strong sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="107">Reprocess Document</strong> action.</li>
+</ul>
+<div class="NOTE" sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="109">
+<h5>Note</h5>
+<p sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="110">Set the time and interval of the automatic import in the <strong sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="110">Import Start Time</strong> and <strong sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="110">Minutes Between Runs</strong> fields, which are displayed after you turn on <strong sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="110">Automatic Import</strong>. The Batch Start Time field belongs to batch export, which is not used for SK eFaktura.</p>
+</div>
+<h2 id="self-billing" sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="112">Self-billing</h2>
+<p sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="114">Self-billing is supported from Business Central version 29 and only for sending.</p>
+<ol sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="116">
+<li sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="116">If the service is already set up, run the <strong sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="116">Import Configuration</strong> action again on the Flowis E-Postar Setup page so that the definition for self-billing is loaded.</li>
+<li sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="117">On the vendor card, turn on <strong sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="117">Self-Billing Agreement</strong> and fill in the number series in the <strong sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="117">Self-Billing Invoice Nos.</strong> field.</li>
+<li sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="118">On the vendor card and in Company Information, open <strong sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="118">E-Document Service Participation</strong>, select the FLOWIS service, and enter the Tax ID (of the vendor and of your company, respectively) as the <strong sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="118">Participant Identifier</strong>.</li>
+<li sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="119">In <strong sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="119">Report Selection - Purchase</strong>, check the report for the usage <em sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="119">Self-Billing Invoice</em> with <strong sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="119">Use for E-mail Attachment</strong> turned on.</li>
+</ol>
+<h2 id="permissions" sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="121">Permissions</h2>
+<p sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="123">The permissions for e-invoicing are part of the SK Legislative Pack permission sets. For an overview of the sets, see the page <a href="sk-legislative-pack.html" sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="123">SK Legislative Pack</a>.</p>
+<h2 id="see-also" sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="125">See also</h2>
+<p sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="127"><a href="sk-efaktura.html" sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="127">SK eFaktura</a><br>
+<a href="sk-legislative-pack.html" sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="128">SK Legislative Pack</a><br>
+<a href="solutions.html" sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="129">ARICOMA Solutions</a><br>
+<a href="https://learn.microsoft.com/en-us/dynamics365/business-central/finance-how-setup-edocuments" sourcefile="Solutions/sk-efaktura-setup.md" sourcestartlinenumber="130">Set up electronic documents (Microsoft Learn)</a></p>
+</article>
+          </div>
+          
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <div class="contribution">
+                <ul class="nav">
+                  <li>
+                    <a href="https://github.com/ARICOMA-D365BC/AC-IB-dynamics365smb-docs/blob/master/business-central/Solutions/sk-efaktura-setup.md/#L1" class="contribution-link">Improve this document</a>
+                  </li>
+                </ul>
+              </div>
+              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>In this article</h5>
+                <div></div>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+            
+           <span><a href="https://www.aricoma.com/docs/en-us/dynamics365/business-central/Solutions/solutions.html"><strong>ENGLISH</strong><strong>/</strong><a href="https://www.aricoma.com/docs/cs-cz/dynamics365/business-central/Solutions/solutions.html"><strong>CZECH</strong></a></a></span>
+          </div>
+        </div>
+      </footer>
+    </div>
+    
+    <script type="text/javascript" src="../styles/docfx.vendor.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+  </body>
+</html>
