@@ -67,6 +67,8 @@
 ## [QR codes on sales documents](sk-qr-bysquare.md)
 ### [Settings - QR codes on sales documents](sk-qr-bysquare-setup.md)
 ## [SEPA payments](sk-sepa.md)
+## [SK eFaktura](sk-efaktura.md)
+### [Settings - SK eFaktura](sk-efaktura-setup.md)
 ## [SK Fiscal Printers Integration](SK-FiscalPrinters-Integration.md)
 ### [Settings - SK Fiscal Printers Integration](SK-FiscalPrinters-Integration-setup.md)
 ## [Tax depreciation](sk-tax-depreciation.md)

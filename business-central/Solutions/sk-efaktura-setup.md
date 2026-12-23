@@ -12,7 +12,7 @@ ms.search.keywords: Slovak, SK, e-invoicing, eFaktura, Peppol, Flowis, E-Documen
 
 > Updated 23 December 2026
 
-This page describes the settings required for sending and receiving electronic invoices in accordance with Slovak legislation. For the procedure for working with documents, see the page [SK eFaktura](sk-efaktura.md).
+This page describes the settings required for sending and receiving electronic invoices in accordance with Slovak legislation. For the procedure for working with documents, see the page [SK eFaktura](sk-sk-efaktura.md).
 
 ## Prerequisites
 
