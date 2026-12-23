@@ -1,11 +1,11 @@
 ---
 title: ARICOMA SOLUTIONS - SK Legislative Pack
 description: This section describes ARICOMA Solutions - Slovak legislation
-author: kunes
-date: 07/31/2025
+author: janousek
+date: 12/22/2025
 reviewer: janousek
 ms.service: dynamics-365-business-central
-ms.search.keywords: Slovak, , additional functions, sale, VAT
+ms.search.keywords: Slovak, , additional functions, sale, VAT, eFaktura
 ---
 
 # Slovak Localization
@@ -30,6 +30,7 @@ Slovak Localization complements the Dynamics 365 Business Central CZ system with
 |Reconciliation of customer and vendor balance|[Reconciliation of the balance](sk-balance-reconciliation.md)|
 |Application of tax depreciation according to the number of calendar months according to the Income Tax Act.|[Tax depreciation](sk-tax-depreciation.md)|
 |SK Fiscal Printers Integration provides direct integration with fiscal printers from VAROS company.|[SK Fiscal Printers Integration](SK-FiscalPrinters-Integration.md)|
+|Sending and receiving electronic invoices (SK eFaktura) via the Peppol network and the Flowis eMailbox.|[SK eFaktura](sk-efaktura.md)|
 
 > [!IMPORTANT]
 > To prevent users from encountering issues when using Business Central, be sure to configure the module’s permissions before activating its functionality.
@@ -43,5 +44,3 @@ Slovak Localization complements the Dynamics 365 Business Central CZ system with
 ## See also
 
 [ARICOMA Solution](solutions.md)  
-[Financial Pack](finance-pack.md)  
-[Productivity Pack](productivity-pack.md)
